@@ -17,10 +17,11 @@ import zipfile
 
 BUILDS_URL = "https://minervha.shop/api/datatables/manifest"
 
-REQUIRED = ("FormatVersion", "ModID", "ModName", "ModVersion",
+REQUIRED = ("FormatVersion", "ModName", "ModVersion",
             "SupportedWLVersions", "Categories", "Characters")
 MAY_BE_EMPTY = {"Characters"}
-MOD_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*\.[a-z0-9][a-z0-9-]*$")
+MOD_ID_RE = re.compile(  # a version 4 UUID
+    r"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$", re.IGNORECASE)
 VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
 CATEGORIES = {"outfit", "hair", "beard", "skin", "pubic hair", "eyes", "eyeliner",
               "eyeshadow", "lipstick", "tanlines", "fur", "audio", "character", "other"}
@@ -149,9 +150,11 @@ def check_fields(fields, names, builds, rep):
         rep.note("newer_format", f"made for format {fields['FormatVersion']}, checked as format 1")
 
     mod_id = fields.get("ModID", "")
-    if mod_id and (not MOD_ID_RE.match(mod_id) or len(mod_id) > 64):
-        rep.error("bad_mod_id", f'"{mod_id}" must look like author.mod-name '
-                                "(lowercase letters, digits and -, 64 characters at most)")
+    if not mod_id:
+        rep.warn("no_mod_id", "no ModID: applications cannot follow this mod's updates by identifier")
+    elif not MOD_ID_RE.match(mod_id):
+        rep.warn("unconventional_mod_id",
+                 f'"{mod_id}" is not a version 4 UUID: readers ignore it, as if ModID were empty')
     version = fields.get("ModVersion", "")
     if version and not VERSION_RE.match(version):
         rep.error("bad_mod_version", f'"{version}" must be three numbers, for example 1.0.0')
@@ -178,7 +181,7 @@ def check_fields(fields, names, builds, rep):
     for key in ("Dependencies", "Incompatibilities"):
         for item in split_list(fields.get(key, "")):
             if not MOD_ID_RE.match(item):
-                rep.warn("bad_reference", f'{key}: "{item}" is not a ModID')
+                rep.warn("bad_reference", f'{key}: "{item}" is not a ModID (version 4 UUID), readers ignore it')
 
     if not any(n.startswith("WildLifeC/") for n in names):
         rep.error("missing_wildlifec", "no file under WildLifeC/")

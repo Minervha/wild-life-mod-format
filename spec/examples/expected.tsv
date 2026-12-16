@@ -5,10 +5,11 @@ valid-unknown-key.mod	valid
 warning-unknown-build.mod	valid-with-warnings
 valid-assets-only.mod	valid
 warning-outfit-without-rules.mod	valid-with-warnings
+warning-no-mod-id.mod	valid-with-warnings
+warning-unconventional-mod-id.mod	valid-with-warnings
 legacy-no-format-version.mod	legacy
 invalid-contains-pak.mod	invalid:contains_pak
 invalid-row-datatable.mod	invalid:ships_row_datatable
-invalid-bad-mod-id.mod	invalid:bad_mod_id
 invalid-bad-mod-version.mod	invalid:bad_mod_version
 invalid-missing-key.mod	invalid:mod_dat_missing_key
 invalid-missing-mod-dat.mod	invalid:missing_mod_dat

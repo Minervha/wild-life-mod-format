@@ -19,7 +19,7 @@ cooked (the `.uasset` / `.uexp` files produced by Unreal Engine).
 
    ```
    FormatVersion = 1
-   ModID = yourname.my-outfit
+   ModID = 3f2b8c1e-9a4d-4e7b-b6f0-2d5c8a1e7f93
    ModName = My Outfit
    ModAuthor = Your Name
    ModVersion = 1.0.0
@@ -41,7 +41,7 @@ That is a complete mod. Any compatible manager can install it.
 | Key | What to put |
 |---|---|
 | `FormatVersion` | `1`. |
-| `ModID` | Your identifier for this mod: `yourname.mod-name`, lowercase letters, digits and `-`. Choose it once. **Never change it**, even if you rename the mod: it is how applications know an update from a new mod. |
+| `ModID` | The identity of your mod: a random UUID, generated **once**. Your tool does it for you; by hand, see below. **Never change it and never copy it from another mod**: it is how applications tell an update from a new mod. Optional: leave it empty and your mod still works, it just cannot be followed for updates. |
 | `ModName` | The name players see. Change it whenever you like. |
 | `ModAuthor` | Your name. |
 | `ModVersion` | `1.0.0` style. Raise it every time you publish a new file. |
@@ -51,6 +51,14 @@ That is a complete mod. Any compatible manager can install it.
 | `Characters` | The characters it applies to, or `All`. Empty if the mod adds a new character. |
 | `Dependencies` | The `ModID` of mods yours needs. |
 | `Incompatibilities` | The `ModID` of mods yours cannot be used with. |
+
+### How do I get a `ModID`?
+
+- A mod manager or the publishing site generates it for you. On minervha.shop, a mod uploaded without one receives
+  one automatically.
+- By hand: any "UUID v4 generator" web page, or in Windows PowerShell: `[guid]::NewGuid()`.
+
+Generate it once, keep it in your `mod.dat` for every later version.
 
 ### Which build names?
 
@@ -84,7 +92,7 @@ python wlmod_validate.py MyMod.mod
 
 ```
 INVALID              MyMod.mod
-  ERROR    bad_mod_id: "My Mod" must look like author.mod-name (lowercase letters, digits and -, 64 characters at most)
+  ERROR    bad_mod_version: "v1" must be three numbers, for example 1.0.0
   WARNING  unknown_build: 2027.01.10_Shipping_Full_Build_1 is not in the public build list
 ```
 
@@ -100,6 +108,6 @@ Keep the same `ModID`, raise `ModVersion`, publish the new file. Players' applic
 | Symptom | Cause |
 |---|---|
 | The mod installs but nothing appears in game | An outfit, hair or character without its rule file. |
-| Players get a duplicate instead of an update | `ModID` changed between two versions. |
+| Players get a duplicate instead of an update | `ModID` changed, or was empty, between two versions. |
 | "Made for another build" warning | The installed build is not in `SupportedWLVersions`. Test, then add it. |
 | Other mods' outfits disappear | The mod ships a shared game table. Remove it. |

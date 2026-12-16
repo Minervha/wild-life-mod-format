@@ -1,6 +1,6 @@
 # Wild Life Mod Format 1
 
-**Status:** draft 2, 2026-12-16.
+**Status:** draft 3, 2026-12-17.
 **Scope:** how a Wild Life mod is packaged and described, so that any mod manager can read the same file.
 
 The key words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119.
@@ -104,7 +104,7 @@ Key = Value
 | Key | Required | Type | Rule |
 |---|---|---|---|
 | `FormatVersion` | yes | integer | `1` for this document |
-| `ModID` | yes | identifier | see 4.2 |
+| `ModID` | no | UUID | see 4.2 ; the key is written, the value MAY be empty |
 | `ModName` | yes | text | name shown to players |
 | `ModAuthor` | no | text | |
 | `ModVersion` | yes | version | see 4.3 |
@@ -112,25 +112,35 @@ Key = Value
 | `ModURL` | no | URL | page of the mod |
 | `Categories` | yes | list | see 4.5 |
 | `Characters` | yes | list | see 4.6 ; the key is required, the value MAY be empty |
-| `Dependencies` | no | list of `ModID` | mods that must also be installed |
+| `Dependencies` | no | list of `ModID` | mods that must also be installed ; items that are not a UUID are ignored |
 | `Incompatibilities` | no | list of `ModID` | mods that must not be enabled together with this one |
 
 ### 4.2 `ModID`
 
-The identity of the mod. It never changes during the life of the mod, even when the mod is renamed or its file is
-renamed. Two versions of the same mod share the same `ModID`. Two different mods never do.
+The identity of the mod: what tells an application that two files are two versions of the same mod.
 
-- Form: `author.mod-name`.
-- Each part: lowercase letters, digits and `-`, starting with a letter or a digit.
-- Total length: 64 characters at most.
-- Pattern: `^[a-z0-9][a-z0-9-]*\.[a-z0-9][a-z0-9-]*$`
+- **Form:** a random UUID, version 4, written in its usual text form:
+  `xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx` (hexadecimal digits, `y` is `8`, `9`, `a` or `b`).
+  Pattern: `^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$`
+- Writers SHOULD write it in lowercase. Readers compare it case-insensitively.
+- It is **generated once**, when the mod is created, by any tool: every programming language, every operating
+  system and many web pages can produce one. No registry and no coordination are needed.
+- It **never changes** during the life of the mod, even when the mod or its file is renamed. Two versions of the
+  same mod share it. Two different mods never do: do not copy it from another mod.
 
-Example: `minervha.black-dress`.
+Example: `3f2b8c1e-9a4d-4e7b-b6f0-2d5c8a1e7f93`.
+
+**`ModID` is optional.** A mod with an empty `ModID` is valid; applications simply cannot follow its updates by
+identifier. A value that is not a version 4 UUID is *not conventional*: readers MUST treat it as empty, and MUST
+NOT refuse to install the mod because of it.
+
+A `ModID` is unique, not secret: anyone can copy one. It identifies a mod, it does not prove who made it.
+See section 5, rule 6.
 
 ### 4.3 `ModVersion`
 
 Three integers, `MAJOR.MINOR.PATCH`, for example `1.0.0`. Versions are compared number by number, left to right.
-A new file for the same `ModID` MUST have a higher version.
+A new file for the same mod MUST have a higher version.
 
 ### 4.4 `SupportedWLVersions`
 
@@ -169,14 +179,19 @@ These rules are what keeps the format durable.
 2. **`FormatVersion` higher than the reader knows:** the reader SHOULD still load the mod using the keys it
    understands, and SHOULD tell the player the file was made for a newer format.
 3. **No `FormatVersion`: legacy mod.** Readers MUST still accept it. For a legacy mod:
-   - `ModID` is the value of the `ModID` key when present, otherwise the file name without its extension;
+   - `ModID` follows the same rule as in format 1: a version 4 UUID is used, anything else counts as empty;
    - `ModVersion`, `SupportedWLVersions` may be missing or free-form; a value that cannot be read is "unknown";
    - `SupportedWLVersions = All Versions` means `All`; an engine version such as `UE5.4` means "unknown";
    - the icon may be `icon.png`, `icon.jpeg` or `icon.webp`;
    - `Dependencies` and `Incompatibilities` may hold mod names instead of `ModID`s.
 4. **Dependencies:** a missing dependency SHOULD be reported to the player. Whether the manager blocks or installs
    it automatically is the manager's choice.
-5. **Validation outcome:** a file is *valid*, *valid with warnings*, *legacy*, or *invalid*. Only a violation of a
+5. **Mods without a usable `ModID`** are installed like any other. An application follows them by its own means
+   (for example the place it downloaded them from) or not at all.
+6. **Updates and trust.** Same `ModID` and a higher `ModVersion` means a newer version of the same mod. Because a
+   `ModID` can be copied, an application SHOULD only accept an update from the source the mod came from, or from a
+   library that ties each `ModID` to the account that first published it.
+7. **Validation outcome:** a file is *valid*, *valid with warnings*, *legacy*, or *invalid*. Only a violation of a
    MUST in sections 2 to 4, on a file that declares `FormatVersion`, makes it invalid.
 
 ## 6. Game builds
@@ -210,7 +225,7 @@ against the list is the exact method; it is not yet exposed in the public build 
 
 ```
 FormatVersion = 1
-ModID = minervha.black-dress
+ModID = 3f2b8c1e-9a4d-4e7b-b6f0-2d5c8a1e7f93
 ModName = Black Dress
 ModAuthor = Minervha
 ModVersion = 1.0.0

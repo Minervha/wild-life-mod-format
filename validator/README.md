@@ -13,7 +13,7 @@ Python 3.9 or later, standard library only. Exit code `1` when at least one file
 | Verdict | Meaning |
 |---|---|
 | `valid` | Follows the format. |
-| `valid-with-warnings` | Follows the format; something deserves a look (unknown build, missing rule file…). |
+| `valid-with-warnings` | Follows the format; something deserves a look (unknown build, missing rule file, no `ModID`…). |
 | `legacy` | No `FormatVersion`: an older mod, still accepted by readers. Add the format 1 keys to make it `valid`. |
 | `invalid` | Breaks a rule of the specification. Each `ERROR` line names the rule. |
 

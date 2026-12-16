@@ -38,6 +38,17 @@ automatically is your choice (spec 5).
 Change `ModName` and the file name freely. Never change `ModID`: it is what tells applications that this is the
 same mod, so that players get the update instead of a duplicate (spec 4.2).
 
+## My mod has no `ModID`, or one that is not a UUID
+
+It installs and works everywhere. Applications cannot follow its updates by identifier (spec 4.2). To fix it,
+generate a UUID once and keep it. A publishing site may add one for you.
+
+## Someone reuses my `ModID`
+
+A `ModID` is not secret. Applications are asked to accept updates only from the source a mod came from
+(spec 5, rule 6), and a library can refuse a `ModID` that already belongs to another account. Report the copy to
+the library it was published on.
+
 ## I publish an update
 
 Same `ModID`, higher `ModVersion` (spec 4.3). Applications compare versions number by number.
@@ -48,7 +59,7 @@ Leave `Characters` empty: the mod targets no existing character (spec 4.6). The 
 
 ## An application meets an old `.mod`
 
-No `FormatVersion` means *legacy*: accept it, take the identity from `ModID` or from the file name, and treat
+No `FormatVersion` means *legacy*: accept it, use `ModID` only if it is a UUID, and treat
 unreadable versions as unknown (spec 5).
 
 ## An application uses its own internal package

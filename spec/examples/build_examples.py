@@ -15,7 +15,7 @@ JPEG = bytes.fromhex("ffd8ffd9")  # empty JPEG, enough for a structural check
 
 FULL = {
     "FormatVersion": "1",
-    "ModID": "example.black-dress",
+    "ModID": "3f2b8c1e-9a4d-4e7b-b6f0-2d5c8a1e7f93",
     "ModName": "Black Dress",
     "ModAuthor": "Example",
     "ModVersion": "1.0.0",
@@ -26,8 +26,10 @@ FULL = {
     "Dependencies": "",
     "Incompatibilities": "",
 }
+# The smallest mod without any warning: ModID is optional, but its absence is reported.
 MINIMAL = {k: FULL[k] for k in (
-    "FormatVersion", "ModID", "ModName", "ModVersion",
+    "ModID",
+    "FormatVersion", "ModName", "ModVersion",
     "SupportedWLVersions", "Categories", "Characters")}
 
 
@@ -64,10 +66,11 @@ EXPECTED = {
     "warning-unknown-build.mod": "valid-with-warnings",
     "valid-assets-only.mod": "valid",
     "warning-outfit-without-rules.mod": "valid-with-warnings",
+    "warning-no-mod-id.mod": "valid-with-warnings",
+    "warning-unconventional-mod-id.mod": "valid-with-warnings",
     "legacy-no-format-version.mod": "legacy",
     "invalid-contains-pak.mod": "invalid:contains_pak",
     "invalid-row-datatable.mod": "invalid:ships_row_datatable",
-    "invalid-bad-mod-id.mod": "invalid:bad_mod_id",
     "invalid-bad-mod-version.mod": "invalid:bad_mod_version",
     "invalid-missing-key.mod": "invalid:mod_dat_missing_key",
     "invalid-missing-mod-dat.mod": "invalid:missing_mod_dat",
@@ -86,9 +89,10 @@ write("legacy-no-format-version.mod", {
 write("invalid-contains-pak.mod", FULL, extra={"Paks/Example_P.pak": b"pak"})
 write("invalid-row-datatable.mod", FULL,
       extra={"WildLifeC/Content/DataTables/DT_ClothesOutfit.uasset": b"table"})
-write("invalid-bad-mod-id.mod", but(FULL, ModID="Black Dress"))
+write("warning-no-mod-id.mod", but(FULL, ModID=""))
+write("warning-unconventional-mod-id.mod", but(FULL, ModID="BlackDress"))
 write("invalid-bad-mod-version.mod", but(FULL, ModVersion="v1"))
-write("invalid-missing-key.mod", but(FULL, ModID=None))
+write("invalid-missing-key.mod", but(FULL, ModVersion=None))
 write("invalid-missing-mod-dat.mod", FULL, drop=("mod.dat",))
 write("valid-assets-only.mod", but(FULL, Categories="Other", Characters=""), drop=(RULE,))
 write("warning-outfit-without-rules.mod", FULL, drop=(RULE,))

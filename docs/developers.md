@@ -9,7 +9,7 @@ How to read, install and distribute `.mod` files in your application. The normat
    (entry count, total size, compression ratio): a `.mod` comes from the internet.
 2. Read `mod.dat` as UTF-8: one `Key = Value` per line, any spacing around `=`, `#` for comments.
 3. Keep keys you do not know. Never fail on them.
-4. No `FormatVersion` → a *legacy* mod. Accept it: identity from `ModID` if present, else from the file name;
+4. No `FormatVersion` → a *legacy* mod. Accept it: same `ModID` rule as below;
    unreadable version or builds are "unknown".
 
 A good reader ends with one of four outcomes: valid, valid with warnings, legacy, invalid. Run yours against the
@@ -46,14 +46,22 @@ Compare the installed build name with the mod's `SupportedWLVersions` by exact e
 
 ## 4. Dependencies and conflicts
 
-- `Dependencies`: list of `ModID`. Report a missing one; installing it automatically is your choice.
+- `Dependencies`: list of `ModID`. Report a missing one; installing it automatically is your choice. Ignore items
+  that are not a UUID.
 - `Incompatibilities`: list of `ModID`. Do not enable both silently.
 - Two enabled mods providing the same path under `WildLifeC/`: only one wins. Tell the player.
 
 ## 5. Updates
 
-Same `ModID` + higher `ModVersion` (compared number by number) = an update. Replace, do not duplicate.
-A renamed file or a new `ModName` with the same `ModID` is still the same mod.
+`ModID` is a version 4 UUID. Compare it case-insensitively.
+
+- Same `ModID` + higher `ModVersion` (compared number by number) = an update. Replace, do not duplicate.
+- A renamed file or a new `ModName` with the same `ModID` is still the same mod.
+- **Empty or not a UUID → no identifier.** Install the mod anyway. Never refuse a mod for its `ModID`. Follow it by
+  your own means, or not at all.
+- **A `ModID` can be copied.** Only accept an update from the source the mod came from, or from a library that
+  ties each `ModID` to the account that first published it. Do not replace an installed mod with a file from
+  somewhere else just because the `ModID` matches.
 
 ## 6. Your own internal format
 
