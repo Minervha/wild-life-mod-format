@@ -27,6 +27,7 @@ You can make one with any ZIP tool and a text editor.
 | Read, install or distribute `.mod` files in your application | [For app developers](docs/developers.md) |
 | Know what to do in a specific situation | [Scenarios](docs/scenarios.md) |
 | Understand why the format is the way it is | [Design decisions](docs/design-decisions.md) |
+| Check a `.mod` file | [Reference validator](validator/) |
 | Check the exact rules | [Specification](spec/wild-life-mod-format-1.md) and its [sample files](spec/examples/) |
 
 ## How the pages relate

@@ -76,13 +76,20 @@ or sounds. Such a mod is *assets-only*: the manager just puts your files in the 
 
 ## Check your mod
 
-Compare with the [sample files](../spec/examples/): each one is named after what it shows. A reference validator
-is planned; until then the checklist is:
+Run the [reference validator](../validator/) (Python 3.9 or later, nothing to install):
 
-- `mod.dat` is at the top of the archive, with all required keys.
-- `ModID` is lowercase `author.name`; `ModVersion` is three numbers.
-- Every build name is copied from the public list.
-- Nothing from the "must not" list is inside.
+```
+python wlmod_validate.py MyMod.mod
+```
+
+```
+INVALID              MyMod.mod
+  ERROR    bad_mod_id: "My Mod" must look like author.mod-name (lowercase letters, digits and -, 64 characters at most)
+  WARNING  unknown_build: 2027.01.10_Shipping_Full_Build_1 is not in the public build list
+```
+
+Fix every `ERROR`. A `WARNING` does not stop your mod from installing, but read it: it usually points at a real
+mistake. The [sample files](../spec/examples/) show one case each.
 
 ## Publish an update
 

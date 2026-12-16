@@ -13,7 +13,8 @@ How to read, install and distribute `.mod` files in your application. The normat
    unreadable version or builds are "unknown".
 
 A good reader ends with one of four outcomes: valid, valid with warnings, legacy, invalid. Run yours against the
-[sample files](../spec/examples/); `expected.tsv` gives the expected outcome for each.
+[sample files](../spec/examples/); `expected.tsv` gives the expected outcome for each. The
+[reference validator](../validator/) is a small, readable implementation of these rules.
 
 ## 2. Install
 
