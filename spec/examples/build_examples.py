@@ -37,6 +37,10 @@ def dat(fields):
     return "".join(f"{k} = {v}\n" for k, v in fields.items())
 
 
+# Samples also written as plain folders under unpacked/, to be read without unzipping.
+UNPACKED = {"valid-minimal.mod", "valid-full.mod", "valid-assets-only.mod"}
+
+
 def write(name, fields, extra=None, drop=()):
     entries = {"mod.dat": dat(fields), RULE: RULE_TEXT, ASSET: b"placeholder"}
     entries.update(extra or {})
@@ -45,6 +49,11 @@ def write(name, fields, extra=None, drop=()):
     with zipfile.ZipFile(HERE / name, "w", zipfile.ZIP_DEFLATED) as zf:
         for path, data in entries.items():
             zf.writestr(path, data)
+    if name in UNPACKED:
+        for path, data in entries.items():
+            target = HERE / "unpacked" / name[:-4] / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data if isinstance(data, bytes) else data.encode("utf-8"))
 
 
 def but(fields, **changes):

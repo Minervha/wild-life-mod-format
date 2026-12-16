@@ -1,8 +1,14 @@
 # Rule files
 
-A rule file is a `.txt` at the root of the mod. It tells a manager which entries to add to the game's tables.
-The Wild Life Mod Format only says where rule files go; this page documents their content **as read by Minervha's
-table builder**. Other managers read the same files; the variants they support can differ.
+> **For:** mod creators and app developers
+
+**In short**
+
+- A rule file is a `.txt` at the root of the mod. It tells a manager which entries to add to the game's tables.
+- A mod that adds nothing to those tables has no rule file at all.
+- This page documents rule files as read by Minervha's table builder; the variants other managers support can differ.
+
+The Wild Life Mod Format only says where rule files go. Their content is described here for convenience.
 
 ## Syntax
 
@@ -173,3 +179,7 @@ A sum of these values:
 - What `[SLOT_AROUSALBLEND]` does. It is a number; the game uses values from `0` to `4`.
 - When the game switches to the sex mesh.
 - The effect of `[TATTOO_TRADER_TYPE]`, and of a tattoo whose UV set differs from the character's.
+
+---
+
+**Next:** [Game builds](game-builds.md) · **Related:** [Installing mods](installing.md)

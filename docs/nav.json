@@ -1,0 +1,26 @@
+{
+  "comment": "Order and grouping of the documentation pages. Read by sites that publish these pages.",
+  "sections": [
+    { "title": "Overview", "pages": ["docs/index.md"] },
+    { "title": "Getting started", "pages": [
+      "docs/getting-started/create-your-first-mod.md",
+      "docs/getting-started/read-your-first-mod.md"
+    ] },
+    { "title": "Guides", "pages": [
+      "docs/guides/mod-dat.md",
+      "docs/guides/rule-files.md",
+      "docs/guides/game-builds.md",
+      "docs/guides/mod-id-and-updates.md",
+      "docs/guides/publishing.md",
+      "docs/guides/installing.md"
+    ] },
+    { "title": "Situations and reasons", "pages": ["docs/scenarios.md", "docs/design-decisions.md"] },
+    { "title": "Reference", "pages": [
+      "spec/wild-life-mod-format-1.md",
+      "docs/reference/validator-codes.md",
+      "docs/reference/glossary.md",
+      "docs/reference/faq.md",
+      "CHANGELOG.md"
+    ] }
+  ]
+}

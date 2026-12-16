@@ -1,0 +1,11 @@
+FormatVersion = 1
+ModID = 3f2b8c1e-9a4d-4e7b-b6f0-2d5c8a1e7f93
+ModName = Black Dress
+ModAuthor = Example
+ModVersion = 1.0.0
+SupportedWLVersions = 2026.03.26_Shipping_Full_Build_1
+ModURL = https://example.com/black-dress
+Categories = Outfit
+Characters = Maya,Tanya
+Dependencies = 
+Incompatibilities = 

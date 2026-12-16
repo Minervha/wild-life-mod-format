@@ -1,0 +1,67 @@
+# Read your first mod
+
+> **For:** app developers · **Time:** fifteen minutes · **You need:** a ZIP library and a text parser
+
+**In short**
+
+- A `.mod` is a ZIP. Its metadata is `mod.dat`, a `Key = Value` text file at the root.
+- Be tolerant: ignore what you do not know, accept older mods, never refuse a mod for a detail.
+- The sample files and the reference validator tell you whether your reader behaves like everyone else's.
+
+## 1. Open the archive safely
+
+A `.mod` comes from the internet. Before extracting anything:
+
+- reject entries with `..`, an absolute path or a drive letter;
+- bound the number of entries, the total size and the compression ratio.
+
+## 2. Read `mod.dat`
+
+```python
+def read_mod_dat(text):
+    fields = {}
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        fields[key.strip()] = value.strip()
+    return fields
+```
+
+That is the whole grammar: UTF-8, one entry per line, any spacing around `=`, `#` for comments. Lists are
+comma-separated. The keys are described in [`mod.dat`, key by key](../guides/mod-dat.md).
+
+## 3. Decide what kind of mod it is
+
+| You find | It is | What to do |
+|---|---|---|
+| `FormatVersion = 1` | A format 1 mod | Apply the rules of the specification |
+| No `FormatVersion` | A *legacy* mod | Accept it. Missing or free-form values are "unknown" |
+| `FormatVersion` higher than you know | A newer mod | Load it with the keys you understand, and tell the player |
+
+**Keep every key you do not know.** If you rewrite `mod.dat`, write them back.
+
+## 4. Use the metadata
+
+| Key | Use |
+|---|---|
+| `ModID` | Recognise the same mod again: updates and duplicates. Only when it is a version 4 UUID; otherwise treat it as empty. See [ModID and updates](../guides/mod-id-and-updates.md) |
+| `ModVersion` | Compare `MAJOR.MINOR.PATCH` number by number |
+| `SupportedWLVersions` | Compare with the installed build by exact equality; `All` matches everything. **No match is a warning, never a block.** See [Game builds](../guides/game-builds.md) |
+| `Dependencies`, `Incompatibilities` | Lists of `ModID`. Report what is missing or clashing |
+
+## 5. Install
+
+The game files are **loose files** under `WildLifeC/`. Turning them into what the game loads is your
+application's job: see [Installing mods](../guides/installing.md).
+
+## 6. Check your reader
+
+Run it against the [sample files](../../spec/examples/). `expected.tsv` gives the verdict each file must reach:
+`valid`, `valid-with-warnings`, `legacy` or `invalid:<code>`. The [reference validator](../../validator/) is a
+short, readable implementation of the same rules.
+
+---
+
+**Next:** [Installing mods](../guides/installing.md) · **Also useful:** [Specification](../../spec/wild-life-mod-format-1.md)

@@ -1,0 +1,49 @@
+# Sample files
+
+Small mods that each show one case of the format. They are structural samples: the game files and rule files are
+placeholders, these mods do nothing in the game.
+
+Use them to check a reader: every file must reach the verdict listed in [`expected.tsv`](expected.tsv).
+
+## Read them without unzipping
+
+Three valid samples are also available as plain folders in [`unpacked/`](unpacked/):
+
+| Folder | Shows |
+|---|---|
+| [`unpacked/valid-minimal/`](unpacked/valid-minimal/) | The smallest mod without any warning |
+| [`unpacked/valid-full/`](unpacked/valid-full/) | Every key of `mod.dat`, an icon, a rule file |
+| [`unpacked/valid-assets-only/`](unpacked/valid-assets-only/) | A mod without rule file |
+
+## The files
+
+| File | Expected verdict | Shows |
+|---|---|---|
+| `valid-minimal.mod` | valid | Required keys and a `ModID` |
+| `valid-full.mod` | valid | Every key, with an icon |
+| `valid-all-builds.mod` | valid | `SupportedWLVersions = All` |
+| `valid-unknown-key.mod` | valid | A key the format does not define: ignored, never an error |
+| `valid-assets-only.mod` | valid | No rule file, category `Other` |
+| `warning-unknown-build.mod` | valid-with-warnings | A build name that is not in the public list |
+| `warning-outfit-without-rules.mod` | valid-with-warnings | An outfit without its rule file |
+| `warning-no-mod-id.mod` | valid-with-warnings | An empty `ModID` |
+| `warning-unconventional-mod-id.mod` | valid-with-warnings | A `ModID` that is not a UUID |
+| `legacy-no-format-version.mod` | legacy | An older mod, without `FormatVersion` |
+| `invalid-contains-pak.mod` | invalid | A `.pak` inside the mod |
+| `invalid-row-datatable.mod` | invalid | A copy of a shared game table |
+| `invalid-bad-mod-version.mod` | invalid | `ModVersion = v1` |
+| `invalid-missing-key.mod` | invalid | No `ModVersion` |
+| `invalid-missing-mod-dat.mod` | invalid | No `mod.dat` |
+| `invalid-manager-state.mod` | invalid | `Enabled.dat` left in the archive |
+| `invalid-no-game-files.mod` | invalid | Nothing under `WildLifeC/` |
+
+Each message is explained in [Validator messages](../../docs/reference/validator-codes.md).
+
+## Regenerating
+
+The files are generated: change [`build_examples.py`](build_examples.py), then
+
+```
+python spec/examples/build_examples.py
+python validator/test_examples.py
+```

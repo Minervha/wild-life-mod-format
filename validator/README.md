@@ -25,5 +25,6 @@ or with `--offline`, that single check is skipped and reported as a note.
 `test_examples.py` runs the validator on every [sample file](../spec/examples/) and compares the result with
 `expected.tsv`. Run your own reader against the same files: it should reach the same verdicts.
 
-Error and warning codes are stable identifiers. If the validator and the specification disagree, the
-specification is right: please open an issue.
+Every message is explained in [Validator messages](../docs/reference/validator-codes.md). Error and warning codes are
+stable identifiers. If the validator and the specification disagree, the specification is right: please open an
+issue.

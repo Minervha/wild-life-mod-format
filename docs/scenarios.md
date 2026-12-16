@@ -1,7 +1,9 @@
 # Scenarios
 
-What to do in a given situation. Each answer points to the rule in the
-[specification](../spec/wild-life-mod-format-1.md).
+> **For:** mod creators and app developers
+
+What to do in a given situation, one short answer each. Every answer points to the rule in the
+[specification](../spec/wild-life-mod-format-1.md) ("spec 4.2" means section 4.2).
 
 ## The game was just updated
 
@@ -65,3 +67,7 @@ unreadable versions as unknown (spec 5).
 ## An application uses its own internal package
 
 Converting a `.mod` to an internal format is fine, as long as no key of `mod.dat` is lost on the way (spec 8).
+
+---
+
+**Related:** [Design decisions](design-decisions.md) · [FAQ](reference/faq.md)

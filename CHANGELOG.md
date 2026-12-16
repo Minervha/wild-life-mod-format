@@ -1,0 +1,30 @@
+# Changelog
+
+Changes to the Wild Life Mod Format and to this repository.
+
+The format has a version (`FormatVersion`). While format 1 is a draft, its rules can still change; each draft is
+listed here. Once format 1 is final, only additions that older readers can ignore will be made to it.
+
+## Format 1
+
+### Draft 3 — 2026-12-17
+
+- `ModID` is now a random UUID (version 4) and is **optional**. It replaces the readable `author.mod-name` form,
+  which could not be unique without a central registry.
+- A `ModID` that is not a UUID is ignored instead of refused.
+- Readers must not refuse to install a mod because of its `ModID`.
+- New rule on updates and trust: accept an update only from the source the mod came from.
+
+### Draft 2 — 2026-12-16
+
+- Rule files (`.txt`) are optional. A mod without any is *assets-only*.
+- No `.collection` file in the format.
+
+### Draft 1 — 2026-12-16
+
+- First written version: container, layout, `mod.dat` grammar and keys, reader rules, game builds.
+
+## Repository
+
+- 2026-12-17 — Documentation reorganised: getting started, guides, reference, glossary, FAQ.
+- 2026-12-16 — Reference validator and sample files.

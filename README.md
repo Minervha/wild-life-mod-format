@@ -1,44 +1,55 @@
 # Wild Life Mod Format
 
-An open, documented format for Wild Life mods: the **`.mod`** file.
+**An open, documented format for Wild Life mods: the `.mod` file.**
 
 One mod, one file, readable by every mod manager. Creators publish once. Players pick the application they like.
 Applications compete on what they do for players, not on which files they can open.
 
-## What a `.mod` is
-
-A ZIP archive with a small text file that describes the mod, and the mod's game files next to it:
-
 ```
-MyMod.mod
-├─ mod.dat          who made it, which version, for which game builds
-├─ icon.jpg         optional picture
-├─ *.txt            optional rule files
-└─ WildLifeC/…      the cooked game files
+MyMod.mod                  a plain ZIP archive
+├─ mod.dat                 who made it, which version, for which game builds
+├─ icon.jpg                optional picture
+├─ *.txt                   optional rule files
+└─ WildLifeC/…             the mod's cooked game files
 ```
 
 You can make one with any ZIP tool and a text editor.
 
-## Where to go
+## Start here
 
-| You want to… | Read |
+| You are… | Start with |
 |---|---|
-| Make and publish a mod | [For mod creators](docs/creators.md), then [Rule files](docs/rule-files.md) |
-| Read, install or distribute `.mod` files in your application | [For app developers](docs/developers.md) |
-| Know what to do in a specific situation | [Scenarios](docs/scenarios.md) |
-| Understand why the format is the way it is | [Design decisions](docs/design-decisions.md) |
-| Check a `.mod` file | [Reference validator](validator/) |
-| Check the exact rules | [Specification](spec/wild-life-mod-format-1.md) and its [sample files](spec/examples/) |
+| A **mod creator** who wants to package and publish a mod | [Create your first mod](docs/getting-started/create-your-first-mod.md) |
+| An **app developer** who wants to read, install or distribute `.mod` files | [Read your first mod](docs/getting-started/read-your-first-mod.md) |
+| Looking for something specific | [Documentation index](docs/index.md) |
 
-## How the pages relate
+## What is in this repository
 
-The **specification** is the only normative text. Everything else explains it. If a page and the specification
-disagree, the specification is right and the page has a bug: please report it.
+| Folder | Content |
+|---|---|
+| [`docs/`](docs/index.md) | Guides, scenarios, design decisions, reference |
+| [`spec/`](spec/wild-life-mod-format-1.md) | The specification: the only normative text |
+| [`spec/examples/`](spec/examples/) | Sample mods, valid and invalid, with their expected verdict |
+| [`validator/`](validator/) | A reference validator: checks a `.mod` and explains what is wrong |
+
+## The format in one minute
+
+- **A ZIP with loose files.** No `.pak` inside: each application builds its own from the mod's files.
+- **`mod.dat`** describes the mod in plain `Key = Value` lines.
+- **`ModID`** is a random UUID that never changes: it is how applications recognise an update.
+- **`SupportedWLVersions`** lists the exact game builds the mod was tested on. A build that is not listed is a
+  warning for the player, never a block.
+- **Rule files** are optional: a mod that only replaces or adds files needs none.
+- **Readers are tolerant.** Unknown keys are ignored, older mods keep working.
 
 ## Status
 
-Format 1, draft. Proposed by Minervha and discussed with other mod manager authors. Corrections and proposals are
-welcome: open an issue or a pull request.
+Format 1 is a **draft**, open for review. See the [changelog](CHANGELOG.md).
+Proposed by Minervha and discussed with other mod manager authors.
+
+## Contributing
+
+Corrections and proposals are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

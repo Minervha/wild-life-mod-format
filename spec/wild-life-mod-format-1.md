@@ -237,7 +237,8 @@ Dependencies =
 Incompatibilities =
 ```
 
-Sample files, valid and invalid, are in [`examples/`](examples/).
+Sample files, valid and invalid, are in [`examples/`](examples/). Guides, scenarios and the reasons behind each rule
+are in the [documentation](../docs/index.md).
 
 ## 8. Evolution
 
