@@ -13,3 +13,4 @@ invalid-bad-mod-version.mod	invalid:bad_mod_version
 invalid-missing-key.mod	invalid:mod_dat_missing_key
 invalid-missing-mod-dat.mod	invalid:missing_mod_dat
 invalid-manager-state.mod	invalid:contains_manager_state
+invalid-no-game-files.mod	invalid:missing_wildlifec

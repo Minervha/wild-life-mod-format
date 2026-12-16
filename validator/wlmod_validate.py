@@ -181,7 +181,7 @@ def check_fields(fields, names, builds, rep):
                 rep.warn("bad_reference", f'{key}: "{item}" is not a ModID')
 
     if not any(n.startswith("WildLifeC/") for n in names):
-        rep.warn("no_game_files", "no file under WildLifeC/")
+        rep.error("missing_wildlifec", "no file under WildLifeC/")
     icons = [n for n in names if "/" not in n and n.lower().startswith("icon.")]
     if any(n != "icon.jpg" for n in icons):
         rep.warn("icon_name", "the icon must be named icon.jpg")

@@ -72,6 +72,7 @@ EXPECTED = {
     "invalid-missing-key.mod": "invalid:mod_dat_missing_key",
     "invalid-missing-mod-dat.mod": "invalid:missing_mod_dat",
     "invalid-manager-state.mod": "invalid:contains_manager_state",
+    "invalid-no-game-files.mod": "invalid:missing_wildlifec",
 }
 
 write("valid-minimal.mod", MINIMAL)
@@ -92,6 +93,7 @@ write("invalid-missing-mod-dat.mod", FULL, drop=("mod.dat",))
 write("valid-assets-only.mod", but(FULL, Categories="Other", Characters=""), drop=(RULE,))
 write("warning-outfit-without-rules.mod", FULL, drop=(RULE,))
 write("invalid-manager-state.mod", FULL, extra={"Enabled.dat": "Checked"})
+write("invalid-no-game-files.mod", FULL, drop=(ASSET,))
 
 (HERE / "expected.tsv").write_text(
     "".join(f"{n}\t{v}\n" for n, v in EXPECTED.items()), encoding="utf-8", newline="\n")
