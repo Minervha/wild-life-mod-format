@@ -1,0 +1,98 @@
+"""Build the sample .mod files of Wild Life Mod Format 1 next to this script.
+
+Structural fixtures only: the rule file and the asset are placeholders, these
+mods do nothing in the game. Run: python build_examples.py
+"""
+import zipfile
+from pathlib import Path
+
+HERE = Path(__file__).parent
+BUILD = "2026.03.26_Shipping_Full_Build_1"
+ASSET = "WildLifeC/Content/Mods/Example/SK_Example.uasset"
+RULE = "Example.txt"
+RULE_TEXT = "# placeholder rule file\n"
+JPEG = bytes.fromhex("ffd8ffd9")  # empty JPEG, enough for a structural check
+
+FULL = {
+    "FormatVersion": "1",
+    "ModID": "example.black-dress",
+    "ModName": "Black Dress",
+    "ModAuthor": "Example",
+    "ModVersion": "1.0.0",
+    "SupportedWLVersions": BUILD,
+    "ModURL": "https://example.com/black-dress",
+    "Categories": "Outfit",
+    "Characters": "Maya,Tanya",
+    "Dependencies": "",
+    "Incompatibilities": "",
+}
+MINIMAL = {k: FULL[k] for k in (
+    "FormatVersion", "ModID", "ModName", "ModVersion",
+    "SupportedWLVersions", "Categories", "Characters")}
+
+
+def dat(fields):
+    return "".join(f"{k} = {v}\n" for k, v in fields.items())
+
+
+def write(name, fields, extra=None, drop=()):
+    entries = {"mod.dat": dat(fields), RULE: RULE_TEXT, ASSET: b"placeholder"}
+    entries.update(extra or {})
+    for d in drop:
+        entries.pop(d)
+    with zipfile.ZipFile(HERE / name, "w", zipfile.ZIP_DEFLATED) as zf:
+        for path, data in entries.items():
+            zf.writestr(path, data)
+
+
+def but(fields, **changes):
+    out = dict(fields)
+    for k, v in changes.items():
+        if v is None:
+            out.pop(k)
+        else:
+            out[k] = v
+    return out
+
+
+# name -> expected verdict (and error code for invalid ones)
+EXPECTED = {
+    "valid-minimal.mod": "valid",
+    "valid-full.mod": "valid",
+    "valid-all-builds.mod": "valid",
+    "valid-unknown-key.mod": "valid",
+    "warning-unknown-build.mod": "valid-with-warnings",
+    "valid-assets-only.mod": "valid",
+    "warning-outfit-without-rules.mod": "valid-with-warnings",
+    "legacy-no-format-version.mod": "legacy",
+    "invalid-contains-pak.mod": "invalid:contains_pak",
+    "invalid-row-datatable.mod": "invalid:ships_row_datatable",
+    "invalid-bad-mod-id.mod": "invalid:bad_mod_id",
+    "invalid-bad-mod-version.mod": "invalid:bad_mod_version",
+    "invalid-missing-key.mod": "invalid:mod_dat_missing_key",
+    "invalid-missing-mod-dat.mod": "invalid:missing_mod_dat",
+    "invalid-manager-state.mod": "invalid:contains_manager_state",
+}
+
+write("valid-minimal.mod", MINIMAL)
+write("valid-full.mod", FULL, extra={"icon.jpg": JPEG})
+write("valid-all-builds.mod", but(FULL, SupportedWLVersions="All"))
+write("valid-unknown-key.mod", but(FULL, SomeFutureKey="kept by readers"))
+write("warning-unknown-build.mod", but(FULL, SupportedWLVersions="1999.01.01_Shipping_Full_Build_1"))
+write("legacy-no-format-version.mod", {
+    "ModName": "Black Dress", "ModAuthor": "Example", "ModVersion": "",
+    "SupportedWLVersions": "", "Categories": "Outfit", "Characters": "Maya"})
+write("invalid-contains-pak.mod", FULL, extra={"Paks/Example_P.pak": b"pak"})
+write("invalid-row-datatable.mod", FULL,
+      extra={"WildLifeC/Content/DataTables/DT_ClothesOutfit.uasset": b"table"})
+write("invalid-bad-mod-id.mod", but(FULL, ModID="Black Dress"))
+write("invalid-bad-mod-version.mod", but(FULL, ModVersion="v1"))
+write("invalid-missing-key.mod", but(FULL, ModID=None))
+write("invalid-missing-mod-dat.mod", FULL, drop=("mod.dat",))
+write("valid-assets-only.mod", but(FULL, Categories="Other", Characters=""), drop=(RULE,))
+write("warning-outfit-without-rules.mod", FULL, drop=(RULE,))
+write("invalid-manager-state.mod", FULL, extra={"Enabled.dat": "Checked"})
+
+(HERE / "expected.tsv").write_text(
+    "".join(f"{n}\t{v}\n" for n, v in EXPECTED.items()), encoding="utf-8", newline="\n")
+print(f"{len(EXPECTED)} examples written to {HERE}")

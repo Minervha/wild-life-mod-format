@@ -1,0 +1,231 @@
+# Wild Life Mod Format 1
+
+**Status:** draft 2, 2026-12-16.
+**Scope:** how a Wild Life mod is packaged and described, so that any mod manager can read the same file.
+
+The key words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119.
+
+## 1. Goals
+
+- One file per mod, readable by every manager (Minervha Studio, WLMM, WILMA, others).
+- Content that can be inspected and checked before it reaches a player's game.
+- A stable identity and a comparable version, so libraries and auto-updates work across applications.
+- Room to evolve without breaking old files or old readers.
+
+The format describes the package. It does not redefine the content of the rule files (`.txt`, known as AutoMod
+rules) nor how a manager builds its `.pak` for the game. There is no `.collection` file in this format.
+
+## 2. Container
+
+A mod is a single ZIP archive with the extension **`.mod`**.
+
+- Compression: stored or deflate. No encryption, no multi-volume archive.
+- Entry names use `/` as separator, are relative, and MUST NOT contain `..`, a drive letter or a leading `/`.
+- Entry names are case-sensitive as written. Two entries MUST NOT differ only by case.
+- The file name is free. It is not the mod's identity (see `ModID`).
+
+## 3. Layout
+
+```
+MyMod.mod
+├─ mod.dat          required   metadata
+├─ icon.jpg         optional   picture shown by managers
+├─ *.txt            optional   rule files, at the root
+└─ WildLifeC/…      required   cooked assets, as loose files
+```
+
+- `mod.dat` MUST be at the root, with that exact name.
+- Rule files (`.txt`) are at the root. They MUST NOT be placed in sub-folders. A mod MAY have none (see 3.2).
+- `WildLifeC/` holds the cooked assets at the path they have in the game, for example
+  `WildLifeC/Content/…/SK_MyOutfit.uasset`. Assets are **loose files**.
+- `icon.jpg`, when present, MUST be a JPEG at the root. It SHOULD be square and at least 512 × 512 px.
+
+A mod MUST NOT contain:
+
+| Forbidden | Why |
+|---|---|
+| `.pak`, `.utoc`, `.ucas` files | Opaque content. Each manager builds its own pak from the loose files. |
+| Executables and scripts (`.exe`, `.dll`, `.bat`, `.ps1`, …) | A mod is data. |
+| Nested archives | Same reason as paks. |
+| The game's merged row tables (see 3.1) | They would erase every other mod's entries. |
+| Manager state (`Enabled.dat`, `meta.json`, load order, …) | It belongs to the player's install, not to the mod. |
+
+Any other file at the root SHOULD be ignored by readers.
+
+### 3.1 Merged row tables
+
+Managers build these tables from the rules of every installed mod. A mod MUST NOT ship its own copy at these paths
+(any extension, case-insensitive):
+
+```
+WildLifeC/Content/DataTables/DT_ClothesOutfit
+WildLifeC/Content/DataTables/DT_Tattoo
+WildLifeC/Content/DataTables/NPC/DT_GameCharacterOutfits
+WildLifeC/Content/DataTables/NPC/DT_GameCharacterCustomization
+WildLifeC/Content/DataTables/NPC/DT_NPCStaticData
+WildLifeC/Content/DataTables/NPC/DT_NPCData_Sandbox
+```
+
+A mod describes its entries in its `.txt` rules instead.
+
+### 3.2 Mods without rule files
+
+Rule files tell a manager which entries to add to the game's tables: a new outfit, a hairstyle, a character.
+Some mods add nothing to those tables: an in-game interface, replaced textures or sounds, an old mod that only
+exists as cooked files. Such a mod has **no `.txt`** and is called *assets-only*.
+
+- A manager packs the files of an assets-only mod as they are and changes no table for it.
+- There is no "ignore me" rule file. The absence of rule files is the signal.
+- A mod without rule files whose `Categories` normally need rules (`Outfit`, `Hair`, `Beard`, `Skin`,
+  `Pubic Hair`, `Eyes`, `Eyeliner`, `Eyeshadow`, `Lipstick`, `Tanlines`, `Fur`, `Character`) is *valid with
+  warnings*: the author most likely forgot the file.
+- An assets-only mod usually replaces files of the game. When two enabled mods provide the same path under
+  `WildLifeC/`, only one can win: a manager SHOULD tell the player.
+
+## 4. `mod.dat`
+
+Plain text, **UTF-8 without BOM**, one entry per line:
+
+```
+Key = Value
+```
+
+- The key is everything before the first `=`. Spaces around the key and the value are trimmed.
+- Writers MUST write `Key = Value` with one space on each side of `=`. Readers MUST accept any spacing.
+- Keys are case-sensitive. A key MUST NOT appear twice.
+- Empty lines and lines starting with `#` are ignored.
+- A value is a single line. It cannot contain a line break.
+- A **list** is values separated by `,`. Spaces around each item are trimmed, empty items are ignored.
+  A list item cannot contain a comma.
+- Writers SHOULD write every key of the table below, even when its value is empty, in the order given.
+
+### 4.1 Keys
+
+| Key | Required | Type | Rule |
+|---|---|---|---|
+| `FormatVersion` | yes | integer | `1` for this document |
+| `ModID` | yes | identifier | see 4.2 |
+| `ModName` | yes | text | name shown to players |
+| `ModAuthor` | no | text | |
+| `ModVersion` | yes | version | see 4.3 |
+| `SupportedWLVersions` | yes | list | see 4.4 |
+| `ModURL` | no | URL | page of the mod |
+| `Categories` | yes | list | see 4.5 |
+| `Characters` | yes | list | see 4.6 ; the key is required, the value MAY be empty |
+| `Dependencies` | no | list of `ModID` | mods that must also be installed |
+| `Incompatibilities` | no | list of `ModID` | mods that must not be enabled together with this one |
+
+### 4.2 `ModID`
+
+The identity of the mod. It never changes during the life of the mod, even when the mod is renamed or its file is
+renamed. Two versions of the same mod share the same `ModID`. Two different mods never do.
+
+- Form: `author.mod-name`.
+- Each part: lowercase letters, digits and `-`, starting with a letter or a digit.
+- Total length: 64 characters at most.
+- Pattern: `^[a-z0-9][a-z0-9-]*\.[a-z0-9][a-z0-9-]*$`
+
+Example: `minervha.black-dress`.
+
+### 4.3 `ModVersion`
+
+Three integers, `MAJOR.MINOR.PATCH`, for example `1.0.0`. Versions are compared number by number, left to right.
+A new file for the same `ModID` MUST have a higher version.
+
+### 4.4 `SupportedWLVersions`
+
+The game builds the author has tested the mod on.
+
+- Either the single value `All`,
+- or a list of **exact build names**, as published in the build list (section 6), for example
+  `2026.03.26_Shipping_Full_Build_1`.
+
+A reader compares each item with the installed build by **exact equality**. There is no engine version and no
+wildcard other than `All`.
+
+When the installed build is not in the list, the manager **SHOULD warn** the player and **MUST NOT refuse** to
+install or enable the mod for that reason alone. A build released after the mod is not, by itself, a sign that the
+mod is broken.
+
+### 4.5 `Categories`
+
+What the mod is. Compared case-insensitively. Known values:
+
+`Outfit`, `Hair`, `Beard`, `Skin`, `Pubic Hair`, `Eyes`, `Eyeliner`, `Eyeshadow`, `Lipstick`, `Tanlines`, `Fur`,
+`Audio`, `Character`, `Other`
+
+A reader that meets a value it does not know treats it as `Other`.
+
+### 4.6 `Characters`
+
+The characters the mod applies to, by their name in the game data of the build, or the single value `All`.
+The value is empty for a mod that adds a new character instead of targeting existing ones.
+
+## 5. Reader rules
+
+These rules are what keeps the format durable.
+
+1. **Unknown keys** in `mod.dat` MUST be ignored, never treated as an error. A tool that rewrites `mod.dat` MUST keep them.
+2. **`FormatVersion` higher than the reader knows:** the reader SHOULD still load the mod using the keys it
+   understands, and SHOULD tell the player the file was made for a newer format.
+3. **No `FormatVersion`: legacy mod.** Readers MUST still accept it. For a legacy mod:
+   - `ModID` is the value of the `ModID` key when present, otherwise the file name without its extension;
+   - `ModVersion`, `SupportedWLVersions` may be missing or free-form; a value that cannot be read is "unknown";
+   - `SupportedWLVersions = All Versions` means `All`; an engine version such as `UE5.4` means "unknown";
+   - the icon may be `icon.png`, `icon.jpeg` or `icon.webp`;
+   - `Dependencies` and `Incompatibilities` may hold mod names instead of `ModID`s.
+4. **Dependencies:** a missing dependency SHOULD be reported to the player. Whether the manager blocks or installs
+   it automatically is the manager's choice.
+5. **Validation outcome:** a file is *valid*, *valid with warnings*, *legacy*, or *invalid*. Only a violation of a
+   MUST in sections 2 to 4, on a file that declares `FormatVersion`, makes it invalid.
+
+## 6. Game builds
+
+The reference list of build names is public:
+
+```
+GET https://minervha.shop/api/datatables/manifest
+```
+
+```json
+{ "builds": [ { "name": "2026.03.26_Shipping_Full_Build_1", "size": 6607964,
+                "checksum": "sha256:…", "created_at": "2026-03-27T12:58:46Z" } ] }
+```
+
+Each build's game data tables can be downloaded at `https://minervha.shop/api/datatables/<name>.zip` and checked
+against `checksum`. Any application may use them.
+
+A build name starts with the build date, `YYYY.MM.DD`.
+
+### 6.1 Finding the installed build (informative)
+
+Minervha Studio reads `Manifest_UFSFiles_Win64.txt`, next to the game's executable, and takes the date of its last
+dated line (the `WildLifeC/Content/Paks/WildLifeC-Windows.pak` entry). The installed build is the build of the list
+whose name starts with that date. When the file is missing, the modification date of the executable is used.
+
+When several builds share the same date, the date alone is not enough. Matching the full timestamp of that line
+against the list is the exact method; it is not yet exposed in the public build list.
+
+## 7. Example
+
+```
+FormatVersion = 1
+ModID = minervha.black-dress
+ModName = Black Dress
+ModAuthor = Minervha
+ModVersion = 1.0.0
+SupportedWLVersions = 2026.03.26_Shipping_Full_Build_1
+ModURL = https://minervha.shop
+Categories = Outfit
+Characters = Maya,Tanya
+Dependencies =
+Incompatibilities =
+```
+
+Sample files, valid and invalid, are in [`examples/`](examples/).
+
+## 8. Evolution
+
+- New optional keys can be added to format 1 at any time: old readers ignore them.
+- A change that old readers cannot ignore requires `FormatVersion = 2` and a new document.
+- A manager converting to its own internal format (for example a `.pak` based one) MUST NOT lose the keys of `mod.dat`.

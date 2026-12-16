@@ -1,0 +1,98 @@
+# For mod creators
+
+How to package a mod as a `.mod` file, check it and publish it. This page assumes your game files are already
+cooked (the `.uasset` / `.uexp` files produced by Unreal Engine).
+
+## Your first mod
+
+1. **Make a folder** with this content:
+
+   ```
+   MyMod/
+   ├─ mod.dat
+   ├─ icon.jpg                 optional
+   ├─ MyOutfit.txt             optional, see "Rule files"
+   └─ WildLifeC/Content/…      your cooked files, at their path in the game
+   ```
+
+2. **Write `mod.dat`** in a text editor, saved as UTF-8:
+
+   ```
+   FormatVersion = 1
+   ModID = yourname.my-outfit
+   ModName = My Outfit
+   ModAuthor = Your Name
+   ModVersion = 1.0.0
+   SupportedWLVersions = 2026.03.26_Shipping_Full_Build_1
+   ModURL =
+   Categories = Outfit
+   Characters = Maya
+   Dependencies =
+   Incompatibilities =
+   ```
+
+3. **Zip the content of the folder** (not the folder itself: `mod.dat` must be at the top of the archive) and
+   rename the archive to `MyMod.mod`.
+
+That is a complete mod. Any compatible manager can install it.
+
+## `mod.dat`, key by key
+
+| Key | What to put |
+|---|---|
+| `FormatVersion` | `1`. |
+| `ModID` | Your identifier for this mod: `yourname.mod-name`, lowercase letters, digits and `-`. Choose it once. **Never change it**, even if you rename the mod: it is how applications know an update from a new mod. |
+| `ModName` | The name players see. Change it whenever you like. |
+| `ModAuthor` | Your name. |
+| `ModVersion` | `1.0.0` style. Raise it every time you publish a new file. |
+| `SupportedWLVersions` | The game builds you tested on, separated by commas, or `All`. |
+| `ModURL` | A page for your mod, if you have one. |
+| `Categories` | What the mod is: `Outfit`, `Hair`, `Beard`, `Skin`, `Pubic Hair`, `Eyes`, `Eyeliner`, `Eyeshadow`, `Lipstick`, `Tanlines`, `Fur`, `Audio`, `Character`, `Other`. |
+| `Characters` | The characters it applies to, or `All`. Empty if the mod adds a new character. |
+| `Dependencies` | The `ModID` of mods yours needs. |
+| `Incompatibilities` | The `ModID` of mods yours cannot be used with. |
+
+### Which build names?
+
+The public list is at `https://minervha.shop/api/datatables/manifest`. Copy the `name` of each build you tested,
+exactly. List only builds you really tested: a manager warns players about other builds, it does not block them.
+
+## Rule files
+
+A rule file (`.txt`) tells the manager what to add to the game: "this is an outfit for Maya, here are its meshes".
+See [Rule files](rule-files.md).
+
+You need **no rule file** when your mod adds nothing to the game's lists: an in-game interface, replaced textures
+or sounds. Such a mod is *assets-only*: the manager just puts your files in the game.
+
+## What must not be in a `.mod`
+
+- `.pak`, `.utoc`, `.ucas` files: ship the loose cooked files, the manager builds the pak.
+- Programs or scripts.
+- Other archives.
+- Your own copy of the game's shared tables (`DT_ClothesOutfit`, `DT_GameCharacterOutfits`, …): it would erase
+  every other mod's entries. Describe your entries in a rule file instead.
+- Files a manager writes for itself (`Enabled.dat`, `meta.json`).
+
+## Check your mod
+
+Compare with the [sample files](../spec/examples/): each one is named after what it shows. A reference validator
+is planned; until then the checklist is:
+
+- `mod.dat` is at the top of the archive, with all required keys.
+- `ModID` is lowercase `author.name`; `ModVersion` is three numbers.
+- Every build name is copied from the public list.
+- Nothing from the "must not" list is inside.
+
+## Publish an update
+
+Keep the same `ModID`, raise `ModVersion`, publish the new file. Players' applications see it as an update.
+
+## Common mistakes
+
+| Symptom | Cause |
+|---|---|
+| The mod installs but nothing appears in game | An outfit, hair or character without its rule file. |
+| Players get a duplicate instead of an update | `ModID` changed between two versions. |
+| "Made for another build" warning | The installed build is not in `SupportedWLVersions`. Test, then add it. |
+| Other mods' outfits disappear | The mod ships a shared game table. Remove it. |
