@@ -19,6 +19,7 @@ You can make one with any ZIP tool and a text editor.
 
 | You are… | Start with |
 |---|---|
+| **New to all this** | [What is a `.mod`?](docs/what-is-a-mod.md) |
 | A **mod creator** who wants to package and publish a mod | [Create your first mod](docs/getting-started/create-your-first-mod.md) |
 | An **app developer** who wants to read, install or distribute `.mod` files | [Read your first mod](docs/getting-started/read-your-first-mod.md) |
 | Looking for something specific | [Documentation index](docs/index.md) |

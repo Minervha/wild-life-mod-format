@@ -14,6 +14,10 @@ Everything about the Wild Life Mod Format, organised by what you want to do.
 The format covers the file that travels between these steps. How a mod is cooked before, and how a manager builds
 its pak after, are outside of it.
 
+## New here?
+
+[What is a `.mod`?](what-is-a-mod.md) explains the file in plain words, with no technical knowledge needed.
+
 ## Getting started
 
 | Page | For | You will |

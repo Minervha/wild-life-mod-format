@@ -1,7 +1,7 @@
 {
   "comment": "Order and grouping of the documentation pages. Read by sites that publish these pages.",
   "sections": [
-    { "title": "Overview", "pages": ["docs/index.md"] },
+    { "title": "Overview", "pages": ["docs/what-is-a-mod.md", "docs/index.md"] },
     { "title": "Getting started", "pages": [
       "docs/getting-started/create-your-first-mod.md",
       "docs/getting-started/read-your-first-mod.md"
