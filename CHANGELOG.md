@@ -26,5 +26,7 @@ listed here. Once format 1 is final, only additions that older readers can ignor
 
 ## Repository
 
+- 2026-12-17 — File explorer illustrations of the structure of a mod; prompts for AI coding agents.
+- 2026-12-17 — Plain-language introduction "What is a `.mod`?".
 - 2026-12-17 — Documentation reorganised: getting started, guides, reference, glossary, FAQ.
 - 2026-12-16 — Reference validator and sample files.

@@ -5,15 +5,9 @@
 One mod, one file, readable by every mod manager. Creators publish once. Players pick the application they like.
 Applications compete on what they do for players, not on which files they can open.
 
-```
-MyMod.mod                  a plain ZIP archive
-├─ mod.dat                 who made it, which version, for which game builds
-├─ icon.jpg                optional picture
-├─ *.txt                   optional rule files
-└─ WildLifeC/…             the mod's cooked game files
-```
+![A file explorer window showing the content of BlackDress.mod: the WildLifeC folder, BlackDress.txt, icon.jpg and mod.dat.](docs/assets/mod-structure.svg)
 
-You can make one with any ZIP tool and a text editor.
+A `.mod` is a plain ZIP archive. You can make one with any ZIP tool and a text editor.
 
 ## Start here
 
@@ -22,6 +16,7 @@ You can make one with any ZIP tool and a text editor.
 | **New to all this** | [What is a `.mod`?](docs/what-is-a-mod.md) |
 | A **mod creator** who wants to package and publish a mod | [Create your first mod](docs/getting-started/create-your-first-mod.md) |
 | An **app developer** who wants to read, install or distribute `.mod` files | [Read your first mod](docs/getting-started/read-your-first-mod.md) |
+| Working with an **AI coding agent** | [For AI agents](docs/for-ai-agents.md): ready-to-use prompts |
 | Looking for something specific | [Documentation index](docs/index.md) |
 
 ## What is in this repository

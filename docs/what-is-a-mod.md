@@ -20,13 +20,7 @@ those files need a container, and a note that says what they are. That container
 
 A `.mod` is a ZIP archive. Rename it to `.zip` and any computer opens it. Inside, there are up to four things:
 
-```
-BlackDress.mod
-├─ mod.dat          the description
-├─ icon.jpg         a picture
-├─ BlackDress.txt   the rules
-└─ WildLifeC/…      the game files
-```
+![A file explorer window showing the content of BlackDress.mod: the WildLifeC folder, BlackDress.txt, icon.jpg and mod.dat.](assets/mod-structure.svg)
 
 | Part | What it is | Required |
 |---|---|---|

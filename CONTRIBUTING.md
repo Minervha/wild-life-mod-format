@@ -37,6 +37,8 @@ python validator/test_examples.py
 
 Every sample file must reach its expected verdict.
 
+The pictures of `docs/assets/` are generated too: change `docs/assets/build_illustrations.py`, then run it.
+
 ## Writing style
 
 - English, short sentences, one idea per sentence.

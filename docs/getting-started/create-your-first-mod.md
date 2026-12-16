@@ -12,14 +12,7 @@ This page assumes your files are already cooked: the `.uasset` and `.uexp` files
 
 ## 1. Make the folder
 
-```
-MyOutfit/
-├─ mod.dat
-├─ icon.jpg                          optional
-├─ MyOutfit.txt                      optional, see step 3
-└─ WildLifeC/
-   └─ Content/…/SK_MyOutfit.uasset   your files, at the path they have in the game
-```
+![A file explorer window showing the folder to prepare: the WildLifeC folder, MyOutfit.txt, icon.jpg and mod.dat.](../assets/mod-folder.svg)
 
 The `WildLifeC/` folder must mirror the game: a file the game reads at `WildLifeC/Content/Mods/MyOutfit/…` goes at
 exactly that path in your folder.

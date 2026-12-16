@@ -43,6 +43,8 @@ If a mod ships one anyway, refuse it or drop those files: applying it would eras
 A mod without any rule file adds nothing to the shared tables: an interface, replaced textures or sounds, an old
 mod converted from a pak. Pack its files and change no table.
 
+![A file explorer window showing a mod without rule file: only the WildLifeC folder and mod.dat.](../assets/mod-assets-only.svg)
+
 Such a mod usually **replaces files of the game**. That is legitimate, and worth showing to the player.
 
 ## Conflicts

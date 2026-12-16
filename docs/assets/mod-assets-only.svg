@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 254" width="880" height="254" role="img" aria-label="A file explorer window showing a mod without rule file: only the WildLifeC folder and mod.dat.">
+<title>A file explorer window showing a mod without rule file: only the WildLifeC folder and mod.dat.</title>
+<defs><linearGradient id="folder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd966"/><stop offset="1" stop-color="#f3b63a"/></linearGradient><clipPath id="win"><rect width="880" height="254" rx="9"/></clipPath></defs>
+<g clip-path="url(#win)"><rect width="880" height="254" fill="#202020"/>
+<rect width="880" height="40" fill="#1c1c1c"/>
+<path d="M10 40v-24a8 8 0 0 1 8-8h230a8 8 0 0 1 8 8v24z" fill="#202020"/>
+<path d="M24 17a2 2 0 0 1 2-2h5.2l2.2 2.4H44a2 2 0 0 1 2 2V30a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2z" fill="#d99a2b"/><path d="M24 21a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2z" fill="url(#folder)"/><rect x="34" y="15.0" width="2" height="1.6" fill="#5c4a1e"/><rect x="36" y="17.4" width="2" height="1.6" fill="#5c4a1e"/><rect x="34" y="19.8" width="2" height="1.6" fill="#5c4a1e"/><rect x="36" y="22.2" width="2" height="1.6" fill="#5c4a1e"/><rect x="34" y="24.6" width="2" height="1.6" fill="#5c4a1e"/><rect x="36" y="27.0" width="2" height="1.6" fill="#5c4a1e"/><rect x="33.5" y="28.5" width="5" height="3" rx="1" fill="#5c4a1e"/>
+<text x="56" y="29" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="12.5" font-weight="400" fill="#ffffff" text-anchor="start">CleanInterface.mod</text>
+<path d="M236 19l8 8m0-8l-8 8" stroke="#9a9a9a" stroke-width="1.2"/>
+<path d="M272 23h10m-5-5v10" stroke="#9a9a9a" stroke-width="1.2"/>
+<path d="M756 21h11" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="802" y="15.5" width="10" height="10" rx="1.5" fill="none" stroke="#cfcfcf" stroke-width="1"/>
+<path d="M848 15.5l10 10m0-10l-10 10" stroke="#cfcfcf" stroke-width="1"/>
+<path d="M30 64h-12m5-5l-5 5 5 5" fill="none" stroke="#cfcfcf" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 64h12m-5-5l5 5-5 5" fill="none" stroke="#9a9a9a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M92 70v-12m-5 5l5-5 5 5" fill="none" stroke="#cfcfcf" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="124" y="48" width="540" height="32" rx="4" fill="#2d2d2d"/>
+<text x="138" y="69" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="12.5" font-weight="400" fill="#cfcfcf" text-anchor="start">Downloads</text>
+<path d="M213 60l4 4-4 4" fill="none" stroke="#9a9a9a" stroke-width="1.2"/>
+<text x="229" y="69" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="12.5" font-weight="400" fill="#ffffff" text-anchor="start">CleanInterface.mod</text>
+<rect x="676" y="48" width="188" height="32" rx="4" fill="#2d2d2d"/>
+<text x="690" y="69" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="12.5" font-weight="400" fill="#9a9a9a" text-anchor="start">Search</text>
+<circle cx="844" cy="63" r="4.5" fill="none" stroke="#9a9a9a" stroke-width="1.2"/>
+<path d="M847.5 66.5l4 4" stroke="#9a9a9a" stroke-width="1.2" stroke-linecap="round"/>
+<rect y="87" width="880" height="1" fill="#333333"/>
+<text x="56" y="110" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="12" font-weight="400" fill="#cfcfcf" text-anchor="start">Name</text>
+<text x="300" y="110" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="12" font-weight="400" fill="#cfcfcf" text-anchor="start">Type</text>
+<text x="460" y="110" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="12" font-weight="400" fill="#cfcfcf" text-anchor="start">What it is</text>
+<rect x="286" y="96" width="1" height="18" fill="#333333"/>
+<rect x="446" y="96" width="1" height="18" fill="#333333"/>
+<rect y="121" width="880" height="1" fill="#333333"/>
+<path d="M24 143a2 2 0 0 1 2-2h5.2l2.2 2.4H44a2 2 0 0 1 2 2V156a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2z" fill="#d99a2b"/><path d="M24 147a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2z" fill="url(#folder)"/>
+<text x="56" y="155" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13.5" font-weight="400" fill="#ffffff" text-anchor="start">WildLifeC</text>
+<text x="300" y="155" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13" font-weight="400" fill="#cfcfcf" text-anchor="start">File folder</text>
+<text x="460" y="155" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13" font-weight="400" fill="#cfcfcf" text-anchor="start">The game files the mod adds or replaces</text>
+<path d="M27 185a2 2 0 0 1 2-2h8l6 6v12a2 2 0 0 1-2 2H29a2 2 0 0 1-2-2z" fill="#f4f6f8"/><path d="M37 183l6 6h-4a2 2 0 0 1-2-2z" fill="#b6c0cb"/><rect x="30" y="193" width="10" height="1.4" rx=".7" fill="#a3adb8"/><rect x="30" y="196" width="10" height="1.4" rx=".7" fill="#a3adb8"/>
+<text x="56" y="199" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13.5" font-weight="400" fill="#ffffff" text-anchor="start">mod.dat</text>
+<text x="300" y="199" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13" font-weight="400" fill="#cfcfcf" text-anchor="start">DAT File</text>
+<text x="460" y="199" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13" font-weight="400" fill="#cfcfcf" text-anchor="start">The description</text>
+<rect y="224" width="880" height="30" fill="#1c1c1c"/>
+<text x="24" y="244" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="12" font-weight="400" fill="#9a9a9a" text-anchor="start">2 items</text>
+</g>
+<rect x=".5" y=".5" width="879" height="253" rx="9" fill="none" stroke="#3d3d3d"/>
+</svg>

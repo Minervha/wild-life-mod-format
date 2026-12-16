@@ -4,7 +4,8 @@
     { "title": "Overview", "pages": ["docs/what-is-a-mod.md", "docs/index.md"] },
     { "title": "Getting started", "pages": [
       "docs/getting-started/create-your-first-mod.md",
-      "docs/getting-started/read-your-first-mod.md"
+      "docs/getting-started/read-your-first-mod.md",
+      "docs/for-ai-agents.md"
     ] },
     { "title": "Guides", "pages": [
       "docs/guides/mod-dat.md",
