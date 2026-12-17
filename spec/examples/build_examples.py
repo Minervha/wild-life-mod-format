@@ -3,13 +3,15 @@
 Structural fixtures only: the rule file and the asset are placeholders, these
 mods do nothing in the game. Run: python build_examples.py
 """
+import shutil
 import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).parent
 BUILD = "2026.03.26_Shipping_Full_Build_1"
 ASSET = "WildLifeC/Content/Mods/Example/SK_Example.uasset"
-RULE = "Example.txt"
+RULE = "AutoMod/Example.txt"
+ROOT_RULE = "Example.txt"  # where mods made before format 1 keep it
 RULE_TEXT = "# placeholder rule file\n"
 JPEG = bytes.fromhex("ffd8ffd9")  # empty JPEG, enough for a structural check
 
@@ -39,6 +41,9 @@ def dat(fields):
 
 # Samples also written as plain folders under unpacked/, to be read without unzipping.
 UNPACKED = {"valid-minimal.mod", "valid-full.mod", "valid-assets-only.mod"}
+
+
+shutil.rmtree(HERE / "unpacked", ignore_errors=True)
 
 
 def write(name, fields, extra=None, drop=()):
@@ -75,6 +80,7 @@ EXPECTED = {
     "warning-unknown-build.mod": "valid-with-warnings",
     "valid-assets-only.mod": "valid",
     "warning-outfit-without-rules.mod": "valid-with-warnings",
+    "warning-rules-at-root.mod": "valid-with-warnings",
     "warning-no-mod-id.mod": "valid-with-warnings",
     "warning-unconventional-mod-id.mod": "valid-with-warnings",
     "legacy-no-format-version.mod": "legacy",
@@ -94,7 +100,8 @@ write("valid-unknown-key.mod", but(FULL, SomeFutureKey="kept by readers"))
 write("warning-unknown-build.mod", but(FULL, SupportedWLVersions="1999.01.01_Shipping_Full_Build_1"))
 write("legacy-no-format-version.mod", {
     "ModName": "Black Dress", "ModAuthor": "Example", "ModVersion": "",
-    "SupportedWLVersions": "", "Categories": "Outfit", "Characters": "Maya"})
+    "SupportedWLVersions": "", "Categories": "Outfit", "Characters": "Maya"},
+    extra={ROOT_RULE: RULE_TEXT}, drop=(RULE,))
 write("invalid-contains-pak.mod", FULL, extra={"Paks/Example_P.pak": b"pak"})
 write("invalid-row-datatable.mod", FULL,
       extra={"WildLifeC/Content/DataTables/DT_ClothesOutfit.uasset": b"table"})
@@ -105,6 +112,7 @@ write("invalid-missing-key.mod", but(FULL, ModVersion=None))
 write("invalid-missing-mod-dat.mod", FULL, drop=("mod.dat",))
 write("valid-assets-only.mod", but(FULL, Categories="Other", Characters=""), drop=(RULE,))
 write("warning-outfit-without-rules.mod", FULL, drop=(RULE,))
+write("warning-rules-at-root.mod", FULL, extra={ROOT_RULE: RULE_TEXT}, drop=(RULE,))
 write("invalid-manager-state.mod", FULL, extra={"Enabled.dat": "Checked"})
 write("invalid-no-game-files.mod", FULL, drop=(ASSET,))
 

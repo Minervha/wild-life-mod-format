@@ -97,6 +97,16 @@ warns when the category normally needs rules.
 New optional keys can be added at any time.
 **Cost.** A typo in a key name is silently ignored.
 
+## 12. Rule files in an `AutoMod/` folder
+
+**Problem.** Rule files used to sit at the root of the archive. An all-in-one mod can have more than a hundred of
+them, which buries `mod.dat` and the icon.
+**Options.** Keep the root; a new folder name; the folder name `.wlmm` files already use.
+**Choice.** `AutoMod/`, the name creators already know from WLMM. Readers also accept the root, so no existing mod
+breaks. Requested by Lucky, the author of WLMM.
+**Cost.** Two places to read. Applications that only look at the root, or that take the first folder of the archive
+for the mod itself, must be updated before format 1 mods reach them.
+
 ---
 
 **Related:** [Scenarios](scenarios.md) · [Changelog](../CHANGELOG.md)

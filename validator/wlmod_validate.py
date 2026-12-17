@@ -72,6 +72,12 @@ class Report:
                 "warnings": as_list(self.warnings), "notes": as_list(self.notes)}
 
 
+def is_rule_file(name):
+    """A .txt directly in AutoMod/ (any case), or at the root where older mods keep them."""
+    folder, _, base = name.lower().rpartition("/")
+    return base.endswith(".txt") and folder in ("", "automod")
+
+
 def split_list(value):
     return [p.strip() for p in value.split(",") if p.strip()]
 
@@ -136,8 +142,12 @@ def check_content(names, rep):
         if package in ROW_TABLES:
             rep.error("ships_row_datatable",
                       f"{name}: shared game tables are built by the manager from rule files")
-        if low.endswith(".txt") and "/" in low:
-            rep.warn("rule_file_in_subfolder", f"{name}: rule files are read at the root only")
+        if low.endswith(".txt"):
+            if "/" not in low:
+                rep.warn("rule_file_at_root", f"{name}: rule files go in the AutoMod/ folder")
+            elif not is_rule_file(low):
+                rep.warn("rule_file_in_subfolder",
+                         f"{name}: not read, rule files go directly in the AutoMod/ folder")
 
 
 def check_fields(fields, names, builds, rep):
@@ -174,9 +184,9 @@ def check_fields(fields, names, builds, rep):
     for c in categories:
         if c not in CATEGORIES:
             rep.warn("unknown_category", f'"{c}" is not a known category, readers treat it as Other')
-    has_rules = any("/" not in n and n.lower().endswith(".txt") for n in names)
+    has_rules = any(is_rule_file(n) for n in names)
     if not has_rules and any(c in NEED_RULES for c in categories):
-        rep.warn("no_rule_file", "this category normally needs a rule file (.txt) at the root")
+        rep.warn("no_rule_file", "this category normally needs a rule file (.txt) in AutoMod/")
 
     for key in ("Dependencies", "Incompatibilities"):
         for item in split_list(fields.get(key, "")):

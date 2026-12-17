@@ -43,8 +43,10 @@ Rules you must not break:
 - SupportedWLVersions lists exact game build names, or "All". Compare by exact equality.
   A build that is not listed is a warning to the player, never a reason to block.
 - Game files are loose files under WildLifeC/. A mod never contains a .pak: build your own.
-- Rule files (.txt at the root) are optional. A mod without any is assets-only:
-  pack its files and change no shared game table.
+- Rule files are the .txt files directly in AutoMod/ (match the folder name in any case). Also read
+  .txt files at the root: older mods keep them there.
+- Rule files are optional. A mod without any is assets-only: pack its files and change no shared
+  game table.
 - A mod must never ship the game's shared row tables (specification, section 3.1).
 - Same ModID and a higher ModVersion is an update. Accept an update only from the source
   the mod came from: a ModID can be copied.
@@ -87,7 +89,7 @@ Rules:
 - SupportedWLVersions: only build names I confirm I tested, copied exactly from
   https://minervha.shop/api/datatables/manifest . Do not guess. Use "All" only if I say so.
 - Categories and Characters: use the values listed in the mod.dat guide. Ask me if unsure.
-- Rule files (.txt at the root): needed for an outfit, hair, skin, make-up, tattoo or character.
+- Rule files (.txt, in a folder named AutoMod/ next to mod.dat): needed for an outfit, hair, skin, make-up, tattoo or character.
   Not needed for a mod that only adds or replaces files. Ask me before writing one.
 - Never include a .pak, a program, another archive, or a copy of the game's shared tables.
 

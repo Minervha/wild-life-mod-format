@@ -26,9 +26,10 @@ Three valid samples are also available as plain folders in [`unpacked/`](unpacke
 | `valid-assets-only.mod` | valid | No rule file, category `Other` |
 | `warning-unknown-build.mod` | valid-with-warnings | A build name that is not in the public list |
 | `warning-outfit-without-rules.mod` | valid-with-warnings | An outfit without its rule file |
+| `warning-rules-at-root.mod` | valid-with-warnings | A rule file at the root instead of `AutoMod/`: still read |
 | `warning-no-mod-id.mod` | valid-with-warnings | An empty `ModID` |
 | `warning-unconventional-mod-id.mod` | valid-with-warnings | A `ModID` that is not a UUID |
-| `legacy-no-format-version.mod` | legacy | An older mod, without `FormatVersion` |
+| `legacy-no-format-version.mod` | legacy | An older mod, without `FormatVersion`, its rule file at the root |
 | `invalid-contains-pak.mod` | invalid | A `.pak` inside the mod |
 | `invalid-row-datatable.mod` | invalid | A copy of a shared game table |
 | `invalid-bad-mod-version.mod` | invalid | `ModVersion = v1` |

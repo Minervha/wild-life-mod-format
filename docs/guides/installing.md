@@ -14,7 +14,7 @@
   .mod files                       your application                     the game
   ─────────────                    ────────────────                     ────────
   WildLifeC/… (loose files)   →    pack into a .pak                →    WildLifeC/Content/Paks/
-  *.txt (rule files)          →    merge into the build's tables   →    (inside the same pak)
+  AutoMod/*.txt (rule files)  →    merge into the build's tables   →    (inside the same pak)
   mod.dat                     →    your library and your UI
 ```
 
@@ -32,7 +32,8 @@ Some game tables are shared by all mods: the lists of outfits, customisation opt
 mod may ship its own copy of them. Instead:
 
 1. Take the tables of the installed build (see [Game builds](game-builds.md)).
-2. For each enabled mod, read its rule files and add the entries they describe. See [Rule files](rule-files.md).
+2. For each enabled mod, read its rule files and add the entries they describe. They are in `AutoMod/`, or at the
+   root in older mods: read both places. See [Rule files](rule-files.md).
 3. Pack the resulting tables.
 
 The tables a mod must never ship are listed in the [specification, section 3.1](../../spec/wild-life-mod-format-1.md).

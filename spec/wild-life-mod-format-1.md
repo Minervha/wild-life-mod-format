@@ -1,6 +1,6 @@
 # Wild Life Mod Format 1
 
-**Status:** draft 3, 2026-12-17.
+**Status:** draft 4, 2026-12-17.
 **Scope:** how a Wild Life mod is packaged and described, so that any mod manager can read the same file.
 
 The key words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119.
@@ -30,12 +30,16 @@ A mod is a single ZIP archive with the extension **`.mod`**.
 MyMod.mod
 ├─ mod.dat          required   metadata
 ├─ icon.jpg         optional   picture shown by managers
-├─ *.txt            optional   rule files, at the root
+├─ AutoMod/*.txt    optional   rule files
 └─ WildLifeC/…      required   cooked assets, as loose files
 ```
 
 - `mod.dat` MUST be at the root, with that exact name.
-- Rule files (`.txt`) are at the root. They MUST NOT be placed in sub-folders. A mod MAY have none (see 3.2).
+- Rule files (`.txt`) go directly in the `AutoMod/` folder, not in a folder below it. A mod MAY have none (see 3.2).
+  - Writers SHOULD write the folder name as `AutoMod`. Readers MUST match it case-insensitively.
+  - Readers MUST also read `.txt` files found at the root as rule files: that is where mods made before this rule
+    keep them. Writers SHOULD NOT put them there.
+  - A `.txt` anywhere else is not a rule file, and readers ignore it as such.
 - `WildLifeC/` holds the cooked assets at the path they have in the game, for example
   `WildLifeC/Content/…/SK_MyOutfit.uasset`. Assets are **loose files**.
 - `icon.jpg`, when present, MUST be a JPEG at the root. It SHOULD be square and at least 512 × 512 px.
@@ -50,7 +54,7 @@ A mod MUST NOT contain:
 | The game's merged row tables (see 3.1) | They would erase every other mod's entries. |
 | Manager state (`Enabled.dat`, `meta.json`, load order, …) | It belongs to the player's install, not to the mod. |
 
-Any other file at the root SHOULD be ignored by readers.
+Any other file at the root, except a `.txt`, SHOULD be ignored by readers.
 
 ### 3.1 Merged row tables
 
@@ -182,6 +186,7 @@ These rules are what keeps the format durable.
    - `ModID` follows the same rule as in format 1: a version 4 UUID is used, anything else counts as empty;
    - `ModVersion`, `SupportedWLVersions` may be missing or free-form; a value that cannot be read is "unknown";
    - `SupportedWLVersions = All Versions` means `All`; an engine version such as `UE5.4` means "unknown";
+   - the rule files are at the root;
    - the icon may be `icon.png`, `icon.jpeg` or `icon.webp`;
    - `Dependencies` and `Incompatibilities` may hold mod names instead of `ModID`s.
 4. **Dependencies:** a missing dependency SHOULD be reported to the player. Whether the manager blocks or installs

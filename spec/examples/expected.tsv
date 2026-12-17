@@ -5,6 +5,7 @@ valid-unknown-key.mod	valid
 warning-unknown-build.mod	valid-with-warnings
 valid-assets-only.mod	valid
 warning-outfit-without-rules.mod	valid-with-warnings
+warning-rules-at-root.mod	valid-with-warnings
 warning-no-mod-id.mod	valid-with-warnings
 warning-unconventional-mod-id.mod	valid-with-warnings
 legacy-no-format-version.mod	legacy

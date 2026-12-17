@@ -60,7 +60,8 @@ A warning never makes a mod invalid.
 | `all_with_builds` | `All` is listed together with build names | Keep `All` alone, or only the build names |
 | `unknown_category` | A value of `Categories` is not known; readers treat it as `Other` | Use a [known category](../guides/mod-dat.md) |
 | `no_rule_file` | The category normally needs a rule file and there is none | Add the rule file, or change the category if the mod really is assets-only |
-| `rule_file_in_subfolder` | A `.txt` is in a sub-folder; rule files are only read at the root | Move it to the root |
+| `rule_file_at_root` | A rule file is at the root of the archive. It is still read | Move it into `AutoMod/` |
+| `rule_file_in_subfolder` | A `.txt` is neither directly in `AutoMod/` nor at the root: it is not read as a rule file | Move it directly into `AutoMod/` |
 | `bad_reference` | An item of `Dependencies` or `Incompatibilities` is not a `ModID` | Use the other mod's `ModID` |
 | `icon_name` | An icon is present under another name than `icon.jpg` | Rename or convert it to `icon.jpg` |
 | `bom` | `mod.dat` starts with a byte order mark | Save it as UTF-8 without BOM |

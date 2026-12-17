@@ -20,13 +20,13 @@ those files need a container, and a note that says what they are. That container
 
 A `.mod` is a ZIP archive. Rename it to `.zip` and any computer opens it. Inside, there are up to four things:
 
-![A file explorer window showing the content of BlackDress.mod: the WildLifeC folder, BlackDress.txt, icon.jpg and mod.dat.](assets/mod-structure.svg)
+![A file explorer window showing the content of BlackDress.mod: the AutoMod and WildLifeC folders, icon.jpg and mod.dat.](assets/mod-structure.svg)
 
 | Part | What it is | Required |
 |---|---|---|
 | **The game files** (`WildLifeC/…`) | The models, textures and sounds of the mod, in the form the game loads. They sit in the same folders as in the game | Yes |
 | **The description** (`mod.dat`) | A few lines of plain text: the mod's name, its author, its version, the game versions it was tested on, the characters it is for | Yes |
-| **The rules** (`.txt` files) | Instructions such as "this is a new outfit for Maya". They tell a mod manager what to add to the game's own lists | Only if the mod adds something to those lists |
+| **The rules** (`AutoMod/`, text files) | Instructions such as "this is a new outfit for Maya". They tell a mod manager what to add to the game's own lists | Only if the mod adds something to those lists |
 | **The picture** (`icon.jpg`) | What a mod manager shows next to the mod's name | No |
 
 The description is meant to be read by people as well as programs:

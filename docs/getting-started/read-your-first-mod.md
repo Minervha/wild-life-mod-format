@@ -56,6 +56,8 @@ comma-separated. The keys are described in [`mod.dat`, key by key](../guides/mod
 The game files are **loose files** under `WildLifeC/`. Turning them into what the game loads is your
 application's job: see [Installing mods](../guides/installing.md).
 
+Rule files are the `.txt` files in `AutoMod/`. Older mods keep them at the root: **read both places**.
+
 ## 6. Check your reader
 
 Run it against the [sample files](../../spec/examples/). `expected.tsv` gives the verdict each file must reach:

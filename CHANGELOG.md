@@ -7,6 +7,13 @@ listed here. Once format 1 is final, only additions that older readers can ignor
 
 ## Format 1
 
+### Draft 4 — 2026-12-17
+
+- Rule files (`.txt`) now go in an `AutoMod/` folder instead of the root of the archive. Requested by Lucky, the
+  author of WLMM: a mod can carry more than a hundred of them.
+- Readers must accept both places. Rule files at the root of a format 1 mod are a warning, never a refusal, and older
+  mods are not affected.
+
 ### Draft 3 — 2026-12-17
 
 - `ModID` is now a random UUID (version 4) and is **optional**. It replaces the readable `author.mod-name` form,

@@ -12,7 +12,7 @@ This page assumes your files are already cooked: the `.uasset` and `.uexp` files
 
 ## 1. Make the folder
 
-![A file explorer window showing the folder to prepare: the WildLifeC folder, MyOutfit.txt, icon.jpg and mod.dat.](../assets/mod-folder.svg)
+![A file explorer window showing the folder to prepare: the AutoMod and WildLifeC folders, icon.jpg and mod.dat.](../assets/mod-folder.svg)
 
 The `WildLifeC/` folder must mirror the game: a file the game reads at `WildLifeC/Content/Mods/MyOutfit/…` goes at
 exactly that path in your folder.
@@ -45,7 +45,8 @@ Three values deserve attention:
 
 ## 3. Add a rule file, if your mod needs one
 
-A rule file tells the game about something new: "this is an outfit for Maya, here are its meshes".
+A rule file tells the game about something new: "this is an outfit for Maya, here are its meshes". It is a `.txt` file,
+placed in a folder named `AutoMod/` next to `mod.dat`. A mod can have several.
 
 - **Outfits, hair, skins, make-up, tattoos, characters** need one. See [Rule files](../guides/rule-files.md).
 - **A mod that only replaces or adds files** (an interface, textures, sounds) needs **none**.

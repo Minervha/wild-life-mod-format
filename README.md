@@ -5,7 +5,7 @@
 One mod, one file, readable by every mod manager. Creators publish once. Players pick the application they like.
 Applications compete on what they do for players, not on which files they can open.
 
-![A file explorer window showing the content of BlackDress.mod: the WildLifeC folder, BlackDress.txt, icon.jpg and mod.dat.](docs/assets/mod-structure.svg)
+![A file explorer window showing the content of BlackDress.mod: the AutoMod and WildLifeC folders, icon.jpg and mod.dat.](docs/assets/mod-structure.svg)
 
 A `.mod` is a plain ZIP archive. You can make one with any ZIP tool and a text editor.
 
@@ -35,7 +35,7 @@ A `.mod` is a plain ZIP archive. You can make one with any ZIP tool and a text e
 - **`ModID`** is a random UUID that never changes: it is how applications recognise an update.
 - **`SupportedWLVersions`** lists the exact game builds the mod was tested on. A build that is not listed is a
   warning for the player, never a block.
-- **Rule files** are optional: a mod that only replaces or adds files needs none.
+- **Rule files**, in `AutoMod/`, are optional: a mod that only replaces or adds files needs none.
 - **Readers are tolerant.** Unknown keys are ignored, older mods keep working.
 
 ## Status

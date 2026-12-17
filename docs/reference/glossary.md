@@ -16,7 +16,7 @@ The words used in these pages.
 | **`ModID`** | The identity of a mod: a random UUID that never changes |
 | **`.pak`** | The archive format the game loads. Built by a mod manager, never shipped inside a `.mod` |
 | **Reader / writer** | A program that reads `.mod` files / a program that produces them |
-| **Rule file** | A `.txt` at the root of a mod that describes entries to add to the game's shared tables |
+| **Rule file** | A `.txt` in the `AutoMod/` folder of a mod that describes entries to add to the game's shared tables |
 | **Shared tables** | The game tables every mod contributes to: outfits, customisation options, tattoos, characters |
 | **Specification** | The normative text of the format. Guides explain it; it wins in case of disagreement |
 | **UUID** | A universally unique identifier. Version 4 means "random" |

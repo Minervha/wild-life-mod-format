@@ -156,27 +156,27 @@ PICTURES = {
         "BlackDress.mod",
         ["Downloads", "BlackDress.mod"],
         [
+            ("folder", "AutoMod", "File folder", 'The rules: "a new outfit for Maya"'),
             ("folder", "WildLifeC", "File folder", "The game files: models, textures, sounds"),
-            ("text", "BlackDress.txt", "Text Document", 'The rules: "a new outfit for Maya"'),
             ("image", "icon.jpg", "JPG File", "The picture shown by mod managers"),
             ("file", "mod.dat", "DAT File", "The description: name, author, version"),
         ],
         zipped=True,
-        alt="A file explorer window showing the content of BlackDress.mod: the WildLifeC folder, "
-            "BlackDress.txt, icon.jpg and mod.dat.",
+        alt="A file explorer window showing the content of BlackDress.mod: the AutoMod and "
+            "WildLifeC folders, icon.jpg and mod.dat.",
     ),
     "mod-folder.svg": window(
         "MyOutfit",
         ["Documents", "MyOutfit"],
         [
+            ("folder", "AutoMod", "File folder", "Optional: your rule files (.txt)"),
             ("folder", "WildLifeC", "File folder", "Your cooked files, at their path in the game"),
-            ("text", "MyOutfit.txt", "Text Document", "Optional: the rule file"),
             ("image", "icon.jpg", "JPG File", "Optional: the picture"),
             ("file", "mod.dat", "DAT File", "The description you write"),
         ],
         zipped=False,
-        alt="A file explorer window showing the folder to prepare: the WildLifeC folder, MyOutfit.txt, "
-            "icon.jpg and mod.dat.",
+        alt="A file explorer window showing the folder to prepare: the AutoMod and WildLifeC "
+            "folders, icon.jpg and mod.dat.",
     ),
     "mod-assets-only.svg": window(
         "CleanInterface.mod",
