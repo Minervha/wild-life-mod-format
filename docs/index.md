@@ -32,10 +32,10 @@ its pak after, are outside of it.
 |---|---|---|
 | [`mod.dat`, key by key](guides/mod-dat.md) | Both | Every key: what it means, an example, common mistakes |
 | [Rule files](guides/rule-files.md) | Both | What rule files add to the game, their syntax and values |
-| [Game builds](guides/game-builds.md) | Both | Build names, the public build list, finding the installed build |
+| [Game builds](guides/game-builds.md) | Both | Build names, the [public build list](guides/game-builds.md#the-public-build-list), finding the installed build |
 | [ModID and updates](guides/mod-id-and-updates.md) | Both | Identity, updates, duplicates and trust |
 | [Publishing a mod](guides/publishing.md) | Mod creators | Checking, publishing and updating |
-| [Installing mods](guides/installing.md) | App developers | From loose files to the game, shared tables, conflicts |
+| [Installing mods](guides/installing.md) | App developers | From [loose files](reference/glossary.md) to the game, [shared tables](../spec/wild-life-mod-format-1.md#31-merged-row-tables), conflicts |
 
 ## Situations and reasons
 

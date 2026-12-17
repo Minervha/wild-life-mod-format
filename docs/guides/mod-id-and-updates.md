@@ -5,7 +5,7 @@
 **In short**
 
 - `ModID` is a random UUID, generated once. It says "these two files are the same mod".
-- Same `ModID` and a higher `ModVersion` is an update.
+- Same `ModID` and a higher [`ModVersion`](mod-dat.md#modversion) is an update.
 - It is optional, and it can be copied: it identifies a mod, it does not prove who made it.
 
 ## What it looks like
@@ -21,7 +21,7 @@ A UUID version 4: 32 hexadecimal digits in five groups, with a `4` at the start 
 
 | Where you create your mod | How |
 |---|---|
-| In a mod manager or a creation tool | It generates one for you |
+| In a [mod manager](../reference/glossary.md) or a creation tool | It generates one for you |
 | By hand, on Windows | PowerShell: `[guid]::NewGuid()` |
 | By hand, anywhere | Any "UUID v4 generator" web page, or `uuidgen` on macOS and Linux |
 | You publish on a site that supports the format | The site can add one to a mod that has none |
@@ -31,7 +31,7 @@ collide in practice.
 
 ## The three rules for creators
 
-1. **Generate it once.** Keep it in your `mod.dat` for every later version.
+1. **Generate it once.** Keep it in your [`mod.dat`](mod-dat.md) for every later version.
 2. **Never change it**, even if you rename the mod, change its author name or rename the file.
 3. **Never copy it** from another mod. A new mod gets a new `ModID`, including a variant of an existing one.
 
@@ -39,7 +39,7 @@ collide in practice.
 
 | Use | How |
 |---|---|
-| **Updates** | Same `ModID`, higher `ModVersion`: a newer version of the same mod |
+| **Updates** | Same `ModID`, higher [`ModVersion`](mod-dat.md#modversion): a newer version of the same mod |
 | **No duplicates** | The same mod installed twice, from two places, is recognised as one |
 | **Dependencies** | A mod names the mods it needs by their `ModID` |
 | **Surviving renames** | Name, author and file name can change freely |

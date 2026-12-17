@@ -10,7 +10,7 @@
 
 ## Why builds matter
 
-The game's shared tables (the lists of outfits, hairstyles, characters…) change from one build to the next. A mod
+The game's [shared tables](../../spec/wild-life-mod-format-1.md#31-merged-row-tables) (the lists of outfits, hairstyles, characters…) change from one build to the next. A mod
 that adds entries to those tables is built against the tables of a given build. The engine version alone does not
 tell whether a mod survives a game update; the build does.
 
@@ -33,9 +33,9 @@ GET https://minervha.shop/api/datatables/manifest
 }
 ```
 
-- `name` is the build name to write in `SupportedWLVersions`, exactly as given.
+- `name` is the build name to write in [`SupportedWLVersions`](mod-dat.md#supportedwlversions), exactly as given.
 - A build name starts with the build date: `YYYY.MM.DD`.
-- The same names are used by other mod managers for the builds they share.
+- The same names are used by other [mod managers](../reference/glossary.md) for the builds they share.
 
 ## The tables of a build
 
@@ -53,7 +53,7 @@ SupportedWLVersions = 2026.09.25_Shipping_Full_Build_1
 ```
 
 - List the builds you tested on, separated by commas.
-- After a game update: test, add the new build name, raise `ModVersion`, publish.
+- After a game update: test, add the new build name, raise [`ModVersion`](mod-dat.md#modversion), publish.
 - `All` is for mods that do not depend on the build at all.
 
 ## For app developers: finding the installed build

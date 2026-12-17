@@ -6,7 +6,7 @@
 
 - A mod adds something to Wild Life. A `.mod` is the file that carries one mod from its creator to a player's game.
 - It is an ordinary ZIP archive with a known layout: the mod's game files and a short description.
-- A player gives it to a mod manager, which checks it and installs it.
+- A player gives it to a [mod manager](reference/glossary.md), which checks it and installs it.
 
 ## A mod, and the file that carries it
 
@@ -25,8 +25,8 @@ A `.mod` is a ZIP archive. Rename it to `.zip` and any computer opens it. Inside
 | Part | What it is | Required |
 |---|---|---|
 | **The game files** (`WildLifeC/…`) | The models, textures and sounds of the mod, in the form the game loads. They sit in the same folders as in the game | Yes |
-| **The description** (`mod.dat`) | A few lines of plain text: the mod's name, its author, its version, the game versions it was tested on, the characters it is for | Yes |
-| **The rules** (`AutoMod/`, text files) | Instructions such as "this is a new outfit for Maya". They tell a mod manager what to add to the game's own lists | Only if the mod adds something to those lists |
+| **The description** ([`mod.dat`](guides/mod-dat.md)) | A few lines of plain text: the mod's name, its author, its version, the game versions it was tested on, the characters it is for | Yes |
+| **The rules** ([`AutoMod/`](guides/rule-files.md), text files) | Instructions such as "this is a new outfit for Maya". They tell a mod manager what to add to the game's own lists | Only if the mod adds something to those lists |
 | **The picture** (`icon.jpg`) | What a mod manager shows next to the mod's name | No |
 
 The description is meant to be read by people as well as programs:

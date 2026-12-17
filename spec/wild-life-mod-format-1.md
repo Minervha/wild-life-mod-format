@@ -3,7 +3,7 @@
 **Status:** draft 4, 2026-12-17.
 **Scope:** how a Wild Life mod is packaged and described, so that any mod manager can read the same file.
 
-The key words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119.
+The key words MUST, MUST NOT, SHOULD and MAY are used as in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119).
 
 ## 1. Goals
 
@@ -35,7 +35,7 @@ MyMod.mod
 ```
 
 - `mod.dat` MUST be at the root, with that exact name.
-- Rule files (`.txt`) go directly in the `AutoMod/` folder, not in a folder below it. A mod MAY have none (see 3.2).
+- Rule files (`.txt`) go directly in the `AutoMod/` folder, not in a folder below it. A mod MAY have none (see [3.2](#32-mods-without-rule-files)).
   - Writers SHOULD write the folder name as `AutoMod`. Readers MUST match it case-insensitively.
   - Readers MUST also read `.txt` files found at the root as rule files: that is where mods made before this rule
     keep them. Writers SHOULD NOT put them there.
@@ -51,7 +51,7 @@ A mod MUST NOT contain:
 | `.pak`, `.utoc`, `.ucas` files | Opaque content. Each manager builds its own pak from the loose files. |
 | Executables and scripts (`.exe`, `.dll`, `.bat`, `.ps1`, …) | A mod is data. |
 | Nested archives | Same reason as paks. |
-| The game's merged row tables (see 3.1) | They would erase every other mod's entries. |
+| The game's merged row tables (see [3.1](#31-merged-row-tables)) | They would erase every other mod's entries. |
 | Manager state (`Enabled.dat`, `meta.json`, load order, …) | It belongs to the player's install, not to the mod. |
 
 Any other file at the root, except a `.txt`, SHOULD be ignored by readers.
@@ -108,14 +108,14 @@ Key = Value
 | Key | Required | Type | Rule |
 |---|---|---|---|
 | `FormatVersion` | yes | integer | `1` for this document |
-| `ModID` | no | UUID | see 4.2 ; the key is written, the value MAY be empty |
+| `ModID` | no | UUID | see [4.2](#42-modid) ; the key is written, the value MAY be empty |
 | `ModName` | yes | text | name shown to players |
 | `ModAuthor` | no | text | |
-| `ModVersion` | yes | version | see 4.3 |
-| `SupportedWLVersions` | yes | list | see 4.4 |
+| `ModVersion` | yes | version | see [4.3](#43-modversion) |
+| `SupportedWLVersions` | yes | list | see [4.4](#44-supportedwlversions) |
 | `ModURL` | no | URL | page of the mod |
-| `Categories` | yes | list | see 4.5 |
-| `Characters` | yes | list | see 4.6 ; the key is required, the value MAY be empty |
+| `Categories` | yes | list | see [4.5](#45-categories) |
+| `Characters` | yes | list | see [4.6](#46-characters) ; the key is required, the value MAY be empty |
 | `Dependencies` | no | list of `ModID` | mods that must also be installed ; items that are not a UUID are ignored |
 | `Incompatibilities` | no | list of `ModID` | mods that must not be enabled together with this one |
 
@@ -139,7 +139,7 @@ identifier. A value that is not a version 4 UUID is *not conventional*: readers 
 NOT refuse to install the mod because of it.
 
 A `ModID` is unique, not secret: anyone can copy one. It identifies a mod, it does not prove who made it.
-See section 5, rule 6.
+See section [5](#5-reader-rules), rule 6.
 
 ### 4.3 `ModVersion`
 
@@ -151,7 +151,7 @@ A new file for the same mod MUST have a higher version.
 The game builds the author has tested the mod on.
 
 - Either the single value `All`,
-- or a list of **exact build names**, as published in the build list (section 6), for example
+- or a list of **exact build names**, as published in the build list (section [6](#6-game-builds)), for example
   `2026.03.26_Shipping_Full_Build_1`.
 
 A reader compares each item with the installed build by **exact equality**. There is no engine version and no

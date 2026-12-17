@@ -2,7 +2,7 @@
 
 **An open, documented format for Wild Life mods: the `.mod` file.**
 
-One mod, one file, readable by every mod manager. Creators publish once. Players pick the application they like.
+One mod, one file, readable by every [mod manager](docs/reference/glossary.md). Creators publish once. Players pick the application they like.
 Applications compete on what they do for players, not on which files they can open.
 
 ![A file explorer window showing the content of BlackDress.mod: the AutoMod and WildLifeC folders, icon.jpg and mod.dat.](docs/assets/mod-structure.svg)
@@ -31,11 +31,11 @@ A `.mod` is a plain ZIP archive. You can make one with any ZIP tool and a text e
 ## The format in one minute
 
 - **A ZIP with loose files.** No `.pak` inside: each application builds its own from the mod's files.
-- **`mod.dat`** describes the mod in plain `Key = Value` lines.
-- **`ModID`** is a random UUID that never changes: it is how applications recognise an update.
-- **`SupportedWLVersions`** lists the exact game builds the mod was tested on. A build that is not listed is a
+- **[`mod.dat`](docs/guides/mod-dat.md)** describes the mod in plain `Key = Value` lines.
+- **[`ModID`](docs/guides/mod-id-and-updates.md)** is a random [UUID](docs/guides/mod-id-and-updates.md#how-to-get-one) that never changes: it is how applications recognise an update.
+- **[`SupportedWLVersions`](docs/guides/mod-dat.md#supportedwlversions)** lists the [exact game builds](docs/guides/game-builds.md) the mod was tested on. A build that is not listed is a
   warning for the player, never a block.
-- **Rule files**, in `AutoMod/`, are optional: a mod that only replaces or adds files needs none.
+- **Rule files**, in [`AutoMod/`](docs/guides/rule-files.md), are optional: a mod that only replaces or adds files needs none.
 - **Readers are tolerant.** Unknown keys are ignored, older mods keep working.
 
 ## Status
@@ -49,4 +49,4 @@ Corrections and proposals are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-Texts and sample files: [CC BY 4.0](LICENSE). Code: [MIT](LICENSE-CODE).
+Texts and [sample files](spec/examples/): [CC BY 4.0](LICENSE). Code: [MIT](LICENSE-CODE).

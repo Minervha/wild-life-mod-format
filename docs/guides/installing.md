@@ -4,8 +4,8 @@
 
 **In short**
 
-- A `.mod` carries loose cooked files. Your application turns them into what the game loads.
-- Rule files describe entries for the game's shared tables: build those tables from every enabled mod.
+- A `.mod` carries [loose cooked files](../reference/glossary.md). Your application turns them into what the game loads.
+- [Rule files](rule-files.md) describe entries for the game's [shared tables](../../spec/wild-life-mod-format-1.md#31-merged-row-tables): build those tables from every enabled mod.
 - No rule file means nothing to add to the tables: just pack the files.
 
 ## From a `.mod` to the game
@@ -41,7 +41,7 @@ If a mod ships one anyway, refuse it or drop those files: applying it would eras
 
 ## Assets-only mods
 
-A mod without any rule file adds nothing to the shared tables: an interface, replaced textures or sounds, an old
+A mod without any [rule file](rule-files.md) adds nothing to the [shared tables](../../spec/wild-life-mod-format-1.md#31-merged-row-tables): an interface, replaced textures or sounds, an old
 mod converted from a pak. Pack its files and change no table.
 
 ![A file explorer window showing a mod without rule file: only the WildLifeC folder and mod.dat.](../assets/mod-assets-only.svg)
@@ -53,23 +53,23 @@ Such a mod usually **replaces files of the game**. That is legitimate, and worth
 | Situation | What to do |
 |---|---|
 | Two enabled mods provide the same path under `WildLifeC/` | Only one wins. Tell the player which |
-| A mod lists another in `Incompatibilities` | Do not enable both silently |
-| A mod lists a missing mod in `Dependencies` | Report it. Installing it automatically is your choice |
-| The installed build is not in `SupportedWLVersions` | Warn. Never block |
+| A mod lists another in [`Incompatibilities`](mod-dat.md#incompatibilities) | Do not enable both silently |
+| A mod lists a missing mod in [`Dependencies`](mod-dat.md#dependencies) | Report it. Installing it automatically is your choice |
+| The installed build is not in [`SupportedWLVersions`](mod-dat.md#supportedwlversions) | Warn. Never block |
 
 ## After a game update
 
-The shared tables changed. Rebuild your merged tables from the new build's tables and repack. The mods themselves
+The [shared tables](../../spec/wild-life-mod-format-1.md#31-merged-row-tables) changed. Rebuild your merged tables from the new build's tables and repack. The mods themselves
 do not need to be reinstalled.
 
 ## Your own state
 
-Enabled or not, load order, favourites: keep them on your side, keyed by `ModID` when the mod has one. Never write
+Enabled or not, load order, favourites: keep them on your side, keyed by [`ModID`](mod-id-and-updates.md) when the mod has one. Never write
 them into the `.mod`.
 
 ## Converting to an internal format
 
-Fine, as long as no key of `mod.dat` is lost, including the ones you do not use: the mod must be exportable back
+Fine, as long as no key of [`mod.dat`](mod-dat.md) is lost, including the ones you do not use: the mod must be exportable back
 unchanged.
 
 ---

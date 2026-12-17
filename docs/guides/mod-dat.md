@@ -5,7 +5,7 @@
 **In short**
 
 - `mod.dat` is a UTF-8 text file at the root of the mod, one `Key = Value` per line.
-- Five keys are required. `ModID` is optional but worth having.
+- Five keys are required. [`ModID`](mod-id-and-updates.md) is optional but worth having.
 - Readers ignore keys they do not know, so the file can grow without breaking anything.
 
 ## A complete file
@@ -48,7 +48,7 @@ rule.
 
 ### `ModID`
 
-**Optional.** A random UUID, version 4.
+**Optional.** A random [UUID](mod-id-and-updates.md#how-to-get-one), version 4.
 
 ```
 ModID = 3f2b8c1e-9a4d-4e7b-b6f0-2d5c8a1e7f93
@@ -89,7 +89,7 @@ Common mistakes: `v1.0`, `1.0`, `1.0.0-beta`. None of them is valid.
 SupportedWLVersions = 2026.06.15_Shipping_Full_Build_1,2026.09.25_Shipping_Full_Build_1
 ```
 
-Copy the names from the public build list: see [Game builds](game-builds.md). List only builds you really tested.
+Copy the names from the [public build list](game-builds.md#the-public-build-list): see [Game builds](game-builds.md). List only builds you really tested.
 A player on another build gets a warning, not a refusal. Use `All` only for a mod that truly does not depend on the
 build.
 

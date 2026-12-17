@@ -22,7 +22,7 @@ MyOutfit.mod
 ```
 
 Directly in `AutoMod/`, with any file name and as many files as needed. Mods made before this rule keep them at the
-root of the archive: readers accept that too, and the validator suggests moving them.
+root of the archive: readers accept that too, and the [validator](../../validator/) suggests moving them.
 
 ## Syntax
 

@@ -1,6 +1,6 @@
 # Sample files
 
-Small mods that each show one case of the format. They are structural samples: the game files and rule files are
+Small mods that each show one case of the format. They are structural samples: the game files and [rule files](../../docs/guides/rule-files.md) are
 placeholders, these mods do nothing in the game.
 
 Use them to check a reader: every file must reach the verdict listed in [`expected.tsv`](expected.tsv).
@@ -12,29 +12,29 @@ Three valid samples are also available as plain folders in [`unpacked/`](unpacke
 | Folder | Shows |
 |---|---|
 | [`unpacked/valid-minimal/`](unpacked/valid-minimal/) | The smallest mod without any warning |
-| [`unpacked/valid-full/`](unpacked/valid-full/) | Every key of `mod.dat`, an icon, a rule file |
+| [`unpacked/valid-full/`](unpacked/valid-full/) | Every key of [`mod.dat`](../../docs/guides/mod-dat.md), an icon, a [rule file](../../docs/guides/rule-files.md) |
 | [`unpacked/valid-assets-only/`](unpacked/valid-assets-only/) | A mod without rule file |
 
 ## The files
 
 | File | Expected verdict | Shows |
 |---|---|---|
-| `valid-minimal.mod` | valid | Required keys and a `ModID` |
+| `valid-minimal.mod` | valid | Required keys and a [`ModID`](../../docs/guides/mod-id-and-updates.md) |
 | `valid-full.mod` | valid | Every key, with an icon |
 | `valid-all-builds.mod` | valid | `SupportedWLVersions = All` |
 | `valid-unknown-key.mod` | valid | A key the format does not define: ignored, never an error |
-| `valid-assets-only.mod` | valid | No rule file, category `Other` |
-| `warning-unknown-build.mod` | valid-with-warnings | A build name that is not in the public list |
+| `valid-assets-only.mod` | valid | No [rule file](../../docs/guides/rule-files.md), category `Other` |
+| `warning-unknown-build.mod` | valid-with-warnings | A [build name](../../docs/guides/game-builds.md) that is not in the public list |
 | `warning-outfit-without-rules.mod` | valid-with-warnings | An outfit without its rule file |
 | `warning-rules-at-root.mod` | valid-with-warnings | A rule file at the root instead of `AutoMod/`: still read |
 | `warning-no-mod-id.mod` | valid-with-warnings | An empty `ModID` |
-| `warning-unconventional-mod-id.mod` | valid-with-warnings | A `ModID` that is not a UUID |
-| `legacy-no-format-version.mod` | legacy | An older mod, without `FormatVersion`, its rule file at the root |
+| `warning-unconventional-mod-id.mod` | valid-with-warnings | A `ModID` that is not a [UUID](../../docs/guides/mod-id-and-updates.md#how-to-get-one) |
+| `legacy-no-format-version.mod` | legacy | An older mod, without [`FormatVersion`](../../docs/guides/mod-dat.md#formatversion), its rule file at the root |
 | `invalid-contains-pak.mod` | invalid | A `.pak` inside the mod |
 | `invalid-row-datatable.mod` | invalid | A copy of a shared game table |
 | `invalid-bad-mod-version.mod` | invalid | `ModVersion = v1` |
-| `invalid-missing-key.mod` | invalid | No `ModVersion` |
-| `invalid-missing-mod-dat.mod` | invalid | No `mod.dat` |
+| `invalid-missing-key.mod` | invalid | No [`ModVersion`](../../docs/guides/mod-dat.md#modversion) |
+| `invalid-missing-mod-dat.mod` | invalid | No [`mod.dat`](../../docs/guides/mod-dat.md) |
 | `invalid-manager-state.mod` | invalid | `Enabled.dat` left in the archive |
 | `invalid-no-game-files.mod` | invalid | Nothing under `WildLifeC/` |
 

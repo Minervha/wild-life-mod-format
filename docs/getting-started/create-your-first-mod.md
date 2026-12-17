@@ -4,9 +4,9 @@
 
 **In short**
 
-- A `.mod` is a ZIP with a `mod.dat` text file and your game files under `WildLifeC/`.
+- A `.mod` is a ZIP with a [`mod.dat`](../guides/mod-dat.md) text file and your game files under `WildLifeC/`.
 - You write `mod.dat` once, then only its version changes.
-- The validator tells you if anything is wrong before a player finds out.
+- The [validator](../../validator/) tells you if anything is wrong before a player finds out.
 
 This page assumes your files are already cooked: the `.uasset` and `.uexp` files produced by Unreal Engine.
 
@@ -39,14 +39,14 @@ Three values deserve attention:
 
 | Key | What to do |
 |---|---|
-| `ModID` | Generate **your own** random UUID, once. Do not copy the one above. In Windows PowerShell: `[guid]::NewGuid()`. You may also leave it empty: your mod still works, it just cannot be followed for updates. More in [ModID and updates](../guides/mod-id-and-updates.md). |
-| `SupportedWLVersions` | The game builds you tested on. Copy their names from the [public build list](../guides/game-builds.md). |
-| `Categories`, `Characters` | What your mod is and who it is for. Allowed values in [`mod.dat`, key by key](../guides/mod-dat.md). |
+| `ModID` | Generate **your own** random [UUID](../guides/mod-id-and-updates.md#how-to-get-one), once. Do not copy the one above. In Windows PowerShell: `[guid]::NewGuid()`. You may also leave it empty: your mod still works, it just cannot be followed for updates. More in [ModID and updates](../guides/mod-id-and-updates.md). |
+| [`SupportedWLVersions`](../guides/mod-dat.md#supportedwlversions) | The game builds you tested on. Copy their names from the [public build list](../guides/game-builds.md). |
+| [`Categories`](../guides/mod-dat.md#categories), [`Characters`](../guides/mod-dat.md#characters) | What your mod is and who it is for. Allowed values in [`mod.dat`, key by key](../guides/mod-dat.md). |
 
 ## 3. Add a rule file, if your mod needs one
 
 A rule file tells the game about something new: "this is an outfit for Maya, here are its meshes". It is a `.txt` file,
-placed in a folder named `AutoMod/` next to `mod.dat`. A mod can have several.
+placed in a folder named `AutoMod/` next to [`mod.dat`](../guides/mod-dat.md). A mod can have several.
 
 - **Outfits, hair, skins, make-up, tattoos, characters** need one. See [Rule files](../guides/rule-files.md).
 - **A mod that only replaces or adds files** (an interface, textures, sounds) needs **none**.
@@ -56,7 +56,7 @@ placed in a folder named `AutoMod/` next to `mod.dat`. A mod can have several.
 Select **the content** of the folder, not the folder itself, and compress it to a ZIP. Rename the archive to
 `MyOutfit.mod`.
 
-`mod.dat` must be at the top level of the archive. If you open the `.mod` and see a single folder, you zipped one
+[`mod.dat`](../guides/mod-dat.md) must be at the top level of the archive. If you open the `.mod` and see a single folder, you zipped one
 level too high.
 
 ## 5. Check it
@@ -76,7 +76,7 @@ real mistake. Every message is explained in [Validator messages](../reference/va
 
 ## You are done
 
-`MyOutfit.mod` can be installed by any compatible mod manager and published anywhere.
+`MyOutfit.mod` can be installed by any compatible [mod manager](../reference/glossary.md) and published anywhere.
 
 ---
 

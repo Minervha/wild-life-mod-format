@@ -4,15 +4,15 @@
 
 **In short**
 
-- Give your agent one of the prompts below. It points the agent at the specification and tells it how to check its work.
+- Give your agent one of the prompts below. It points the agent at the [specification](../spec/wild-life-mod-format-1.md) and tells it how to check its work.
 - The first prompt is for building or adapting an application. The second is for packaging a mod.
-- An agent is not a proof of conformance. The sample files and the validator are.
+- An agent is not a proof of conformance. The [sample files](../spec/examples/) and the [validator](../validator/) are.
 
 ## Why a prompt
 
 An AI agent writes plausible code quickly, and guesses what it does not know. A file format is exactly where a
 guess goes wrong: a key spelled differently, a rule made stricter than the convention, a mod refused for a detail.
-These prompts make the agent read the convention first and verify against the same sample files every
+These prompts make the agent read the convention first and verify against the same [sample files](../spec/examples/) every
 implementation uses.
 
 ## Prompt 1 — build or adapt an application
@@ -103,8 +103,8 @@ Fix every ERROR. Explain every WARNING to me instead of hiding it.
 
 | Question | Why it is yours |
 |---|---|
-| Which game builds the mod was tested on | Only a real test in the game tells |
-| The `ModID` of an existing mod | Changing it breaks updates for every player |
+| Which [game builds](guides/game-builds.md) the mod was tested on | Only a real test in the game tells |
+| The [`ModID`](guides/mod-id-and-updates.md) of an existing mod | Changing it breaks updates for every player |
 | Whether a warning is acceptable | A warning describes your mod; you know whether it is intended |
 | Whether to block or warn in your application | The convention says warn; blocking is a deliberate departure |
 

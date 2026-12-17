@@ -4,14 +4,14 @@
 
 **Is this a new format?**
 No. It is the `.mod` format already in use, written down, with a few precise rules added. Existing `.mod` files
-keep working: without `FormatVersion` they are read as legacy mods.
+keep working: without [`FormatVersion`](../guides/mod-dat.md#formatversion) they are read as [legacy mods](glossary.md).
 
 **Who owns it?**
 Nobody owns the ability to read or write it. The texts are under CC BY 4.0 and the code under MIT. Changes are
 discussed in the open, see [CONTRIBUTING](../../CONTRIBUTING.md).
 
 **Do I need a specific application or website?**
-No. A `.mod` can be made by hand, shared anywhere and read by any application that follows the specification.
+No. A `.mod` can be made by hand, shared anywhere and read by any application that follows the [specification](../../spec/wild-life-mod-format-1.md).
 
 ## For creators
 
@@ -21,7 +21,7 @@ files can be checked and merged, and turning them into a pak is automatic. See
 [Design decisions](../design-decisions.md).
 
 **I only have an old `.pak`. Can it become a `.mod`?**
-Yes: unpack it into loose files under `WildLifeC/`, write a `mod.dat`, zip. If it only replaces or adds files, it
+Yes: unpack it into loose files under `WildLifeC/`, write a [`mod.dat`](../guides/mod-dat.md), zip. If it only replaces or adds files, it
 needs no rule file. See [Scenarios](../scenarios.md).
 
 **Do I need a `ModID`?**
@@ -29,11 +29,11 @@ No, but without it applications cannot recognise your updates. It takes ten seco
 [ModID and updates](../guides/mod-id-and-updates.md).
 
 **Can I pick a readable `ModID`, like my name and the mod's name?**
-No. A readable identifier cannot be unique without a central registry. Anything that is not a UUID is ignored.
-Your name and the mod's name go in `ModAuthor` and `ModName`.
+No. A readable identifier cannot be unique without a central registry. Anything that is not a [UUID](../guides/mod-id-and-updates.md#how-to-get-one) is ignored.
+Your name and the mod's name go in [`ModAuthor`](../guides/mod-dat.md#modauthor) and [`ModName`](../guides/mod-dat.md#modname).
 
 **The game was updated and my mod shows a warning. Is it broken?**
-Not necessarily. The warning means "not tested on this build". Test it, add the build name, publish.
+Not necessarily. The warning means "not tested on this build". Test it, add the [build name](../guides/game-builds.md), publish.
 
 **My mod installs but nothing shows up in game.**
 Most often an outfit, hair or character without its rule file. See [Rule files](../guides/rule-files.md).
@@ -47,13 +47,13 @@ No. Warn, never block.
 No. Treat the `ModID` as empty and install the mod.
 
 **What do I do with keys I do not know?**
-Ignore them, and keep them if you rewrite `mod.dat`.
+Ignore them, and keep them if you rewrite [`mod.dat`](../guides/mod-dat.md).
 
 **Can I convert a `.mod` to my own internal format?**
 Yes, as long as no key of `mod.dat` is lost and the mod can be exported back unchanged.
 
 **How do I know my reader is correct?**
-Run it against the [sample files](../../spec/examples/) and compare with `expected.tsv`.
+Run it against the [sample files](../../spec/examples/) and compare with [`expected.tsv`](../../spec/examples/expected.tsv).
 
 **Is a matching `ModID` enough to replace an installed mod?**
 No. A `ModID` can be copied. Accept updates from the source the mod came from. See
