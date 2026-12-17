@@ -84,7 +84,7 @@ punish players for an author's missing metadata.
 
 **Problem.** Some mods add nothing to the game's tables: an in-game interface, replaced textures, sounds.
 **Options.** Require an empty [rule file](guides/rule-files.md); add an "ignore me" instruction; make rule files optional.
-**Choice.** Optional. No rule file means *[assets-only](../spec/wild-life-mod-format-1.md#32-mods-without-rule-files)*: the manager packs the files and changes no table.
+**Choice.** Optional. No rule file means *[assets-only](../spec/wild-life-mod-format-1.md#32-mods-without-rule-files)*: the manager installs the paks and changes no table.
 An empty or special rule file would be a new word every application has to learn.
 **Cost.** A creator who forgets the rule file of an outfit gets a mod that installs but shows nothing. The [validator](../validator/)
 warns when the category normally needs rules.

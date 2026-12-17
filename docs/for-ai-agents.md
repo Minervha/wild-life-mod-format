@@ -48,8 +48,8 @@ Rules you must not break:
 - Legacy mods (no FormatVersion) may still carry loose files under WildLifeC/: accept them.
 - Rule files are the .txt files directly in AutoMod/ (match the folder name in any case). Also read
   .txt files at the root: older mods keep them there.
-- Rule files are optional. A mod without any is assets-only: pack its files and change no shared
-  game table.
+- Rule files are optional. A mod without any is assets-only: install its paks and change no
+  shared game table.
 - A mod must never ship the game's shared row tables (specification, section 3.1).
 - Same ModID and a higher ModVersion is an update. Accept an update only from the source
   the mod came from: a ModID can be copied.

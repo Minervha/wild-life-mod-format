@@ -6,7 +6,7 @@
 
 - A `.mod` carries its game files in **paks**, ready for the game. Install them as they are, or unpack them.
 - [Rule files](rule-files.md) describe entries for the game's [shared tables](../../spec/wild-life-mod-format-1.md#31-merged-row-tables): build those tables **from every enabled mod**.
-- No rule file means nothing to add to the tables: **just pack the files**.
+- No rule file means nothing to add to the tables: **just install the paks**.
 
 ## From a `.mod` to the game
 
