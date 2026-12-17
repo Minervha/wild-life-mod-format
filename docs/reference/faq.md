@@ -3,8 +3,9 @@
 ## General
 
 **Is this a new format?**
-No. It is the `.mod` format already in use, written down, with a few precise rules added. Existing `.mod` files
-keep working: without [`FormatVersion`](../guides/mod-dat.md#formatversion) they are read as [legacy mods](glossary.md).
+Partly. It keeps the `.mod` extension and its `mod.dat`, and takes the layout of WLMM's `.wlmm`: rules in
+`AutoMod/`, game files in a pak in `Paks/`. Mod managers must be updated to read it. Existing `.mod` files keep
+working: without [`FormatVersion`](../guides/mod-dat.md#formatversion) they are read as [legacy mods](glossary.md).
 
 **Who owns it?**
 Nobody owns the ability to read or write it. The texts are under CC BY 4.0 and the code under MIT. Changes are
@@ -21,7 +22,7 @@ No. A `.mod` can be made by hand, shared anywhere and read by any application th
 ## For creators
 
 **Why a `.pak` and not loose files?**
-A pak is ready to load, quick to install and to remove, and lighter to handle than thousands of loose files. As long
+A pak is the file the game loads: a manager can install it as it is, without unpacking anything. As long
 as it is not encrypted, its list of files can still be checked. See
 [Design decisions](../design-decisions.md).
 

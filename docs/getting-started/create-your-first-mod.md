@@ -1,6 +1,9 @@
 # Create your first mod
 
-> **For:** mod creators · **Time:** ten minutes · **You need:** your cooked game files, a text editor, a ZIP tool, a pak tool
+> **For:** mod creators · **You need:** your cooked game files, a pak tool, a text editor, a ZIP tool
+
+> **Format 1 is a draft.** No released mod manager reads it yet: a format 1 mod may not install today. Until your
+> mod manager supports it, keep publishing your mods as you do now.
 
 **In short**
 
@@ -12,17 +15,18 @@ This page assumes your files are already cooked: the `.uasset` and `.uexp` files
 
 ## 1. Pack your game files
 
-Put your cooked files in a folder that mirrors the game: a file the game reads at
-`WildLifeC/Content/Mods/MyOutfit/…` goes at exactly that path. Then pack that folder into **one pak**.
+Make a folder named after your mod, ending with `_P`, for example `MyOutfit_P`. Inside it, put your cooked files
+in a `WildLifeC/` folder that mirrors the game: a file the game reads at `WildLifeC/Content/Mods/MyOutfit/…` goes at
+`MyOutfit_P/WildLifeC/Content/Mods/MyOutfit/…`. Then pack that folder into **one pak**.
 
-With [repak](https://github.com/trumank/repak), from the folder that contains `WildLifeC/`:
+With [repak](https://github.com/trumank/repak):
 
 ```
-repak pack --version V11 MyOutfit_P MyOutfit_P.pak
+repak pack --version V11 MyOutfit_P
 ```
 
-UnrealPak (Unreal Engine 5.4) works too, as does any mod manager that exports to this format. The pak must not be
-encrypted. Name it after your mod and end the name with `_P.pak`.
+It writes `MyOutfit_P.pak` next to the folder, with the mount point `../../../` the game expects. UnrealPak (Unreal
+Engine 5.4) can make the pak too. Whatever the tool, the pak must not be encrypted.
 
 ## 2. Make the folder
 
@@ -58,7 +62,7 @@ Three values deserve attention:
 
 ## 4. Add a rule file, if your mod needs one
 
-A rule file tells the game about something new: "this is an outfit for Maya, here are its meshes". It is a `.txt` file,
+A rule file tells a mod manager about something new: "this is an outfit for Maya, here are its meshes". It is a `.txt` file,
 placed in a folder named `AutoMod/` next to [`mod.dat`](../guides/mod-dat.md). A mod can have several.
 
 - **Outfits, hair, skins, make-up, tattoos, characters** need one. See [Rule files](../guides/rule-files.md).
@@ -74,7 +78,7 @@ level too high.
 
 ## 6. Check it
 
-Run the [reference validator](../../validator/) (Python 3.9 or later, nothing to install):
+Run the [reference validator](../../validator/) (Python 3.9 or later, no other package needed):
 
 ```
 python wlmod_validate.py MyOutfit.mod
@@ -89,7 +93,7 @@ real mistake. Every message is explained in [Validator messages](../reference/va
 
 ## You are done
 
-`MyOutfit.mod` can be installed by any compatible [mod manager](../reference/glossary.md) and published anywhere.
+`MyOutfit.mod` can be published anywhere, and installed by any [mod manager](../reference/glossary.md) that supports format 1.
 
 ---
 

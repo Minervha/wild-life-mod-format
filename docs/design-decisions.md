@@ -5,13 +5,14 @@
 Why the format is the way it is. Each entry has the same shape: the problem, the options, the choice, and what the
 choice costs. If you want to challenge a decision, this is the page to quote.
 
-## 1. Keep `.mod`, do not invent a new format
+## 1. Build on `.mod` and `.wlmm`, do not invent a new format
 
 **Problem.** Several applications each had their own package: `.mod`, `.wlmm`, and others.
-**Options.** A brand new neutral format; or freeze and document one that already exists.
-**Choice.** Freeze the existing `.mod`. Its metadata keys are the same ones [WLMM](https://github.com/Lucky-ImF/WLMM) uses in its own
-`Metadata.dat`, and WLMM converts `.mod` files.
-**Cost.** We inherit a plain `Key = Value` file and a generic extension, instead of designing from a blank page.
+**Options.** A brand new neutral format; or build on the ones that already exist.
+**Choice.** Keep the `.mod` extension and its `mod.dat`, whose keys are the same ones [WLMM](https://github.com/Lucky-ImF/WLMM) uses in its own
+`Metadata.dat`. Take the layout of WLMM's `.wlmm`: rules in `AutoMod/`, game files in paks in `Paks/`.
+**Cost.** We inherit a plain `Key = Value` file and a generic extension, instead of designing from a blank page. And
+mod managers must be updated to read the new layout: older versions of Minervha Studio and WLMM do not.
 
 ## 2. Game files in a `.pak`, and only in a `.pak`
 
@@ -19,9 +20,9 @@ choice costs. If you want to challenge a decision, this is the page to quote.
 packed.
 **Options.** Loose files only; paks only; allow both.
 **Choice.** Paks only, in a `Paks/` folder. Requested by Lucky, the author of WLMM, and adopted on 2026-12-17.
-- A pak is ready to load: a manager can install it as it is. Adding or removing one mod only adds or removes its
-  own small pak, instead of rebuilding everything.
-- A pak takes less work to handle than thousands of loose files, which must be unzipped before they can be packed.
+- A pak is ready to load: a manager can install it as it is. Adding or removing one mod can then add or remove its
+  own pak, instead of rebuilding one pak for every mod.
+- A manager that keeps the paks never has to unzip and repack the game files.
 - One way to package keeps every application simple: two ways would have to be supported everywhere.
 - A pak stays checkable: its list of files can be read without unpacking it, so a validator still sees what a mod
   replaces. Encryption is forbidden for that reason.
@@ -30,7 +31,6 @@ packed.
 file of a mod means rebuilding its pak.
 
 **Earlier choice (drafts 1 to 4): loose files only.** It was set aside:
-**Choice.** Loose files only.
 - "A pak is opaque": not true of an unencrypted pak, whose index lists every file.
 - "Managers need the files to merge the [shared game tables](../spec/wild-life-mod-format-1.md#31-merged-row-tables)": they build those tables from the
   rule files, not from the mod's game files.
@@ -41,7 +41,7 @@ file of a mod means rebuilding its pak.
 **Problem.** `Key = Value` has no nesting and no escaping.
 **Options.** Move to JSON; keep the current file with a strict grammar.
 **Choice.** Keep it, and write the grammar down: UTF-8, one key per line, comma-separated lists.
-Every existing reader and every existing mod keeps working, and a creator can edit it by hand without breaking it.
+Existing `mod.dat` files stay readable, and a creator can edit one by hand without breaking it.
 **Cost.** A list item cannot contain a comma, and a value cannot span lines.
 
 ## 4. A stable `ModID`, separate from the name and the file name

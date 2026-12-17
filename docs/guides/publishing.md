@@ -4,9 +4,12 @@
 
 **In short**
 
-- Validate, then publish the `.mod` file as it is. **The same file works for every manager**.
+- Validate, then publish the `.mod` file as it is. **The same file works for every manager that supports format 1**.
 - To update: same [`ModID`](mod-id-and-updates.md), higher [`ModVersion`](mod-dat.md#modversion).
 - **After a game update**: test, add the [build name](game-builds.md), publish again.
+
+> **Format 1 is a draft.** No released mod manager reads it yet: a format 1 mod may not install today. Until your
+> mod manager supports it, keep publishing your mods as you do now.
 
 ## Before you publish
 

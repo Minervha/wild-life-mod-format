@@ -22,7 +22,7 @@ it after, are outside of it.
 
 | Page | For | You will |
 |---|---|---|
-| [Create your first mod](getting-started/create-your-first-mod.md) | Mod creators | Package a mod as a `.mod` and check it, in ten minutes |
+| [Create your first mod](getting-started/create-your-first-mod.md) | Mod creators | Package a mod as a `.mod` and check it |
 | [Read your first mod](getting-started/read-your-first-mod.md) | App developers | Open a `.mod`, read its metadata and decide what to do with it |
 | [For AI agents](for-ai-agents.md) | Anyone using an AI coding agent | Give your agent a prompt that makes it follow the convention |
 

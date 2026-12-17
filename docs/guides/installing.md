@@ -27,7 +27,7 @@ under `WildLifeC/`. Two ways to install, both valid:
 
 | Approach | How | Trade-off |
 |---|---|---|
-| **Keep the paks** | Copy each mod's paks into the game's pak folder | Fast. Adding or removing a mod touches only its own pak |
+| **Keep the paks** | Copy each mod's paks into the game's pak folder | No unpacking. Adding or removing a mod touches only its own pak, plus your tables |
 | **Unpack** | Extract the files, then pack them your own way | Lets you filter or merge files, at the cost of unpacking |
 
 A pak can be listed without unpacking it: read its index to check what a mod replaces before installing it. A format 1

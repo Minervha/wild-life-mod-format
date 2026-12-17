@@ -40,7 +40,7 @@ A `.mod` is a plain ZIP archive. You can make one with a pak tool, any ZIP tool 
 
 ## Status
 
-Format 1 is a **draft**, open for review. See the [changelog](CHANGELOG.md).
+Format 1 is a **draft**, open for review. No released mod manager reads it yet. See the [changelog](CHANGELOG.md).
 The format can evolve with the needs of the community: see [how to propose a change](CONTRIBUTING.md).
 Proposed by Minervha and discussed with other mod manager authors.
 

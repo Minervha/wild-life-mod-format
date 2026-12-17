@@ -8,9 +8,9 @@ The key words MUST, MUST NOT, SHOULD and MAY are used as in [RFC 2119](https://w
 ## 1. Goals
 
 - One file per mod, readable by every manager (Minervha Studio, WLMM, WILMA, others).
-- Content that can be inspected and checked before it reaches a player's game.
+- Content whose list of files can be checked before it reaches a player's game.
 - A stable identity and a comparable version, so libraries and auto-updates work across applications.
-- Room to evolve without breaking old files or old readers.
+- Room to evolve without breaking the mods already published.
 
 The format describes the package. It does not redefine the content of the rule files (`.txt`, known as AutoMod
 rules) nor the content of the game files themselves. There is no `.collection` file in this format.
@@ -102,7 +102,7 @@ Every pak of a mod MUST:
 - keep its **full directory index**, so that its files can be listed without unpacking it;
 - hold **only files under `WildLifeC/`**.
 
-Its files SHOULD be uncompressed or compressed with Zlib: every application can unpack those. A manager MAY install
+Its files SHOULD be uncompressed or compressed with Zlib, which UnrealPak and repak both read. A manager MAY install
 the paks as they are, or unpack them to merge or filter their files: that is its choice.
 
 Tools that make a conforming pak include UnrealPak (Unreal Engine 5.4) and repak (`repak pack --version V11`).
