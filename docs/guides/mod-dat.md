@@ -5,7 +5,7 @@
 **In short**
 
 - `mod.dat` is a UTF-8 text file at the root of the mod, **one `Key = Value` per line**.
-- **Five keys are required**. [`ModID`](mod-id-and-updates.md) is optional but worth having.
+- **Six keys are required**. [`ModID`](mod-id-and-updates.md) is optional but worth having.
 - Readers **ignore keys they do not know**, so the file can grow without breaking anything.
 
 ## A complete file
