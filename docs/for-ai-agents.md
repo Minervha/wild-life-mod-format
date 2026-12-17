@@ -42,7 +42,10 @@ Rules you must not break:
   Never refuse to install a mod because of its ModID.
 - SupportedWLVersions lists exact game build names, or "All". Compare by exact equality.
   A build that is not listed is a warning to the player, never a reason to block.
-- Game files are loose files under WildLifeC/. A mod never contains a .pak: build your own.
+- Game files are in .pak files directly in Paks/ (match the folder name in any case). A pak is
+  Unreal Engine version 8 to 11, never encrypted, with its full directory index, holding only files
+  under WildLifeC/. You may install the paks as they are, or unpack them.
+- Legacy mods (no FormatVersion) may still carry loose files under WildLifeC/: accept them.
 - Rule files are the .txt files directly in AutoMod/ (match the folder name in any case). Also read
   .txt files at the root: older mods keep them there.
 - Rule files are optional. A mod without any is assets-only: pack its files and change no shared
@@ -77,8 +80,10 @@ Read first:
    https://raw.githubusercontent.com/Minervha/wild-life-mod-format/main/spec/wild-life-mod-format-1.md
 
 What to produce:
-- A ZIP archive renamed to .mod, with mod.dat at its top level and my cooked game files under
-  WildLifeC/, at the exact path they have in the game.
+- A ZIP archive renamed to .mod, with mod.dat at its top level and my cooked game files packed in
+  one pak, Paks/<ModName>_P.pak, at the exact path they have in the game under WildLifeC/.
+  Make the pak with repak (repak pack --version V11) or UnrealPak: version 8 to 11, uncompressed
+  or Zlib, no encryption, mount point ../../../.
 - A mod.dat in UTF-8 with: FormatVersion = 1, ModID, ModName, ModAuthor, ModVersion,
   SupportedWLVersions, ModURL, Categories, Characters, Dependencies, Incompatibilities.
 
@@ -91,7 +96,8 @@ Rules:
 - Categories and Characters: use the values listed in the mod.dat guide. Ask me if unsure.
 - Rule files (.txt, in a folder named AutoMod/ next to mod.dat): needed for an outfit, hair, skin, make-up, tattoo or character.
   Not needed for a mod that only adds or replaces files. Ask me before writing one.
-- Never include a .pak, a program, another archive, or a copy of the game's shared tables.
+- Never include loose game files outside the pak, a program, another archive, or a copy of the
+  game's shared tables (not even inside the pak).
 
 Then check the result with the reference validator and show me its full output:
   python wlmod_validate.py MyMod.mod

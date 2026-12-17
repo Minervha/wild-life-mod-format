@@ -9,10 +9,12 @@ warning-rules-at-root.mod	valid-with-warnings
 warning-no-mod-id.mod	valid-with-warnings
 warning-unconventional-mod-id.mod	valid-with-warnings
 legacy-no-format-version.mod	legacy
-invalid-contains-pak.mod	invalid:contains_pak
+invalid-loose-files.mod	invalid:contains_loose_files
+invalid-pak-outside-folder.mod	invalid:pak_outside_paks_folder
+invalid-encrypted-pak.mod	invalid:encrypted_pak
 invalid-row-datatable.mod	invalid:ships_row_datatable
 invalid-bad-mod-version.mod	invalid:bad_mod_version
 invalid-missing-key.mod	invalid:mod_dat_missing_key
 invalid-missing-mod-dat.mod	invalid:missing_mod_dat
 invalid-manager-state.mod	invalid:contains_manager_state
-invalid-no-game-files.mod	invalid:missing_wildlifec
+invalid-missing-pak.mod	invalid:missing_pak

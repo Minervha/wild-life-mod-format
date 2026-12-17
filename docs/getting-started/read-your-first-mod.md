@@ -53,8 +53,9 @@ comma-separated. The keys are described in [`mod.dat`, key by key](../guides/mod
 
 ## 5. Install
 
-The game files are **[loose files](../reference/glossary.md)** under `WildLifeC/`. Turning them into what the game loads is your
-application's job: see [Installing mods](../guides/installing.md).
+The game files are in **paks**, in the `Paks/` folder. Install them as they are, or unpack them if your application
+needs the files: see [Installing mods](../guides/installing.md). A legacy mod may still carry loose files under
+`WildLifeC/`.
 
 Rule files are the `.txt` files in [`AutoMod/`](../guides/rule-files.md). Older mods keep them at the root: **read both places**.
 

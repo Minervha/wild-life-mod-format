@@ -1,6 +1,6 @@
 # Wild Life Mod Format 1
 
-**Status:** draft 4, 2026-12-17.
+**Status:** draft 5, 2026-12-17.
 **Scope:** how a Wild Life mod is packaged and described, so that any mod manager can read the same file.
 
 The key words MUST, MUST NOT, SHOULD and MAY are used as in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119).
@@ -13,7 +13,7 @@ The key words MUST, MUST NOT, SHOULD and MAY are used as in [RFC 2119](https://w
 - Room to evolve without breaking old files or old readers.
 
 The format describes the package. It does not redefine the content of the rule files (`.txt`, known as AutoMod
-rules) nor how a manager builds its `.pak` for the game. There is no `.collection` file in this format.
+rules) nor the content of the game files themselves. There is no `.collection` file in this format.
 
 ## 2. Container
 
@@ -31,7 +31,7 @@ MyMod.mod
 ├─ mod.dat          required   metadata
 ├─ icon.jpg         optional   picture shown by managers
 ├─ AutoMod/*.txt    optional   rule files
-└─ WildLifeC/…      required   cooked assets, as loose files
+└─ Paks/*.pak       required   the game files, packed
 ```
 
 - `mod.dat` MUST be at the root, with that exact name.
@@ -40,26 +40,30 @@ MyMod.mod
   - Readers MUST also read `.txt` files found at the root as rule files: that is where mods made before this rule
     keep them. Writers SHOULD NOT put them there.
   - A `.txt` anywhere else is not a rule file, and readers ignore it as such.
-- `WildLifeC/` holds the cooked assets at the path they have in the game, for example
-  `WildLifeC/Content/…/SK_MyOutfit.uasset`. Assets are **loose files**.
+- The game files are packed in **`.pak` files directly in the `Paks/` folder** (see [3.3](#33-pak-files)).
+  - A mod MUST have at least one pak and SHOULD have exactly one.
+  - Writers SHOULD write the folder name as `Paks`. Readers MUST match it case-insensitively.
+  - A pak's file name SHOULD end with `_P.pak`, the suffix the game gives priority to.
 - `icon.jpg`, when present, MUST be a JPEG at the root. It SHOULD be square and at least 512 × 512 px.
 
 A mod MUST NOT contain:
 
 | Forbidden | Why |
 |---|---|
-| `.pak`, `.utoc`, `.ucas` files | Opaque content. Each manager builds its own pak from the loose files. |
-| Executables and scripts (`.exe`, `.dll`, `.bat`, `.ps1`, …) | A mod is data. |
-| Nested archives | Same reason as paks. |
-| The game's merged row tables (see [3.1](#31-merged-row-tables)) | They would erase every other mod's entries. |
+| Game files outside a pak (a `WildLifeC/` folder in the archive) | There is one way to package a mod: paks. |
+| A `.pak` anywhere but directly in `Paks/` | Readers only look there. |
+| `.utoc`, `.ucas` files | Their content cannot be listed like a pak's. |
+| Executables and scripts (`.exe`, `.dll`, `.bat`, `.ps1`, …), in the archive or in a pak | A mod is data. |
+| Other archives (`.zip`, `.7z`, `.mod`…), in the archive or in a pak | Their content could not be checked. |
+| The game's merged row tables (see [3.1](#31-merged-row-tables)), in a pak or not | They would erase every other mod's entries. |
 | Manager state (`Enabled.dat`, `meta.json`, load order, …) | It belongs to the player's install, not to the mod. |
 
 Any other file at the root, except a `.txt`, SHOULD be ignored by readers.
 
 ### 3.1 Merged row tables
 
-Managers build these tables from the rules of every installed mod. A mod MUST NOT ship its own copy at these paths
-(any extension, case-insensitive):
+Managers build these tables from the rules of every installed mod. A mod MUST NOT ship its own copy at these paths,
+inside a pak or not (any extension, case-insensitive):
 
 ```
 WildLifeC/Content/DataTables/DT_ClothesOutfit
@@ -76,15 +80,32 @@ A mod describes its entries in its `.txt` rules instead.
 
 Rule files tell a manager which entries to add to the game's tables: a new outfit, a hairstyle, a character.
 Some mods add nothing to those tables: an in-game interface, replaced textures or sounds, an old mod that only
-exists as cooked files. Such a mod has **no `.txt`** and is called *assets-only*.
+exists as a pak. Such a mod has **no `.txt`** and is called *assets-only*.
 
-- A manager packs the files of an assets-only mod as they are and changes no table for it.
+- A manager installs the paks of an assets-only mod as they are and changes no table for it.
 - There is no "ignore me" rule file. The absence of rule files is the signal.
 - A mod without rule files whose `Categories` normally need rules (`Outfit`, `Hair`, `Beard`, `Skin`,
   `Pubic Hair`, `Eyes`, `Eyeliner`, `Eyeshadow`, `Lipstick`, `Tanlines`, `Fur`, `Character`) is *valid with
   warnings*: the author most likely forgot the file.
 - An assets-only mod usually replaces files of the game. When two enabled mods provide the same path under
   `WildLifeC/`, only one can win: a manager SHOULD tell the player.
+
+### 3.3 Pak files
+
+A pak is the archive format of Unreal Engine, the one the game loads. Inside it, every file is at the path it has in
+the game, under `WildLifeC/`, for example `WildLifeC/Content/…/SK_MyOutfit.uasset` (mount point `../../../`).
+
+Every pak of a mod MUST:
+
+- be an Unreal Engine pak of **version 8 to 11**;
+- have **no encryption**, neither of its index nor of its files;
+- keep its **full directory index**, so that its files can be listed without unpacking it;
+- hold **only files under `WildLifeC/`**.
+
+Its files SHOULD be uncompressed or compressed with Zlib: every application can unpack those. A manager MAY install
+the paks as they are, or unpack them to merge or filter their files: that is its choice.
+
+Tools that make a conforming pak include UnrealPak (Unreal Engine 5.4) and repak (`repak pack --version V11`).
 
 ## 4. `mod.dat`
 
@@ -187,6 +208,7 @@ These rules are what keeps the format durable.
    - `ModVersion`, `SupportedWLVersions` may be missing or free-form; a value that cannot be read is "unknown";
    - `SupportedWLVersions = All Versions` means `All`; an engine version such as `UE5.4` means "unknown";
    - the rule files are at the root;
+   - the game files are loose under `WildLifeC/`, or in paks;
    - the icon may be `icon.png`, `icon.jpeg` or `icon.webp`;
    - `Dependencies` and `Incompatibilities` may hold mod names instead of `ModID`s.
 4. **Dependencies:** a missing dependency SHOULD be reported to the player. Whether the manager blocks or installs
@@ -252,4 +274,4 @@ change. The rules below make sure that an evolution never breaks the mods that a
 
 - New optional keys can be added to format 1 at any time: old readers ignore them.
 - A change that old readers cannot ignore requires `FormatVersion = 2` and a new document.
-- A manager converting to its own internal format (for example a `.pak` based one) MUST NOT lose the keys of `mod.dat`.
+- A manager converting to its own internal format MUST NOT lose the keys of `mod.dat`.

@@ -1,7 +1,7 @@
 # Sample files
 
-Small mods that each show one case of the format. They are structural samples: the game files and [rule files](../../docs/guides/rule-files.md) are
-placeholders, these mods do nothing in the game.
+Small mods that each show one case of the format. They are structural samples: the paks are real Unreal Engine paks, but
+they and the [rule files](../../docs/guides/rule-files.md) hold placeholders. These mods do nothing in the game.
 
 Use them to check a reader: every file must reach the verdict listed in [`expected.tsv`](expected.tsv).
 
@@ -30,13 +30,15 @@ Three valid samples are also available as plain folders in [`unpacked/`](unpacke
 | `warning-no-mod-id.mod` | valid-with-warnings | An empty `ModID` |
 | `warning-unconventional-mod-id.mod` | valid-with-warnings | A `ModID` that is not a [UUID](../../docs/guides/mod-id-and-updates.md#how-to-get-one) |
 | `legacy-no-format-version.mod` | legacy | An older mod, without [`FormatVersion`](../../docs/guides/mod-dat.md#formatversion), its rule file at the root |
-| `invalid-contains-pak.mod` | invalid | A `.pak` inside the mod |
-| `invalid-row-datatable.mod` | invalid | A copy of a shared game table |
+| `invalid-loose-files.mod` | invalid | Game files outside a pak |
+| `invalid-pak-outside-folder.mod` | invalid | A pak at the root instead of `Paks/` |
+| `invalid-encrypted-pak.mod` | invalid | An encrypted pak |
+| `invalid-row-datatable.mod` | invalid | A copy of a shared game table, inside the pak |
 | `invalid-bad-mod-version.mod` | invalid | `ModVersion = v1` |
 | `invalid-missing-key.mod` | invalid | No [`ModVersion`](../../docs/guides/mod-dat.md#modversion) |
 | `invalid-missing-mod-dat.mod` | invalid | No [`mod.dat`](../../docs/guides/mod-dat.md) |
 | `invalid-manager-state.mod` | invalid | `Enabled.dat` left in the archive |
-| `invalid-no-game-files.mod` | invalid | Nothing under `WildLifeC/` |
+| `invalid-missing-pak.mod` | invalid | No pak in `Paks/` |
 
 Each message is explained in [Validator messages](../../docs/reference/validator-codes.md).
 

@@ -20,13 +20,13 @@ No. A `.mod` can be made by hand, shared anywhere and read by any application th
 
 ## For creators
 
-**Why can't I ship my `.pak`?**
-A pak is sealed: nobody can check what it replaces, and managers cannot merge its entries with other mods'. Loose
-files can be checked and merged, and turning them into a pak is automatic. See
+**Why a `.pak` and not loose files?**
+A pak is ready to load, quick to install and to remove, and lighter to handle than thousands of loose files. As long
+as it is not encrypted, its list of files can still be checked. See
 [Design decisions](../design-decisions.md).
 
 **I only have an old `.pak`. Can it become a `.mod`?**
-Yes: unpack it into loose files under `WildLifeC/`, write a [`mod.dat`](../guides/mod-dat.md), zip. If it only replaces or adds files, it
+Yes, if it is not encrypted: put it in `Paks/`, write a [`mod.dat`](../guides/mod-dat.md), zip. If it only replaces or adds files, it
 needs no rule file. See [Scenarios](../scenarios.md).
 
 **Do I need a `ModID`?**

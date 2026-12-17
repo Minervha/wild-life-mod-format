@@ -7,6 +7,13 @@ listed here. Once format 1 is final, only additions that older readers can ignor
 
 ## Format 1
 
+### Draft 5 — 2026-12-17
+
+- **Game files travel in paks**, directly in a `Paks/` folder, and only there. Requested by Lucky. Loose files under
+  `WildLifeC/` are no longer allowed in a format 1 mod; legacy mods keep them.
+- A pak must be version 8 to 11, unencrypted, with its full directory index, and hold only files under `WildLifeC/`.
+- The validator reads the index of each pak: the shared tables stay forbidden inside a pak.
+
 ### Draft 4 — 2026-12-17
 
 - Rule files (`.txt`) now go in an [`AutoMod/`](docs/guides/rule-files.md) folder instead of the root of the archive. Requested by Lucky, the

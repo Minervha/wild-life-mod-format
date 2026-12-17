@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 342" width="880" height="342" role="img" aria-label="A file explorer window showing the content of BlackDress.mod: the AutoMod and WildLifeC folders, icon.jpg and mod.dat.">
-<title>A file explorer window showing the content of BlackDress.mod: the AutoMod and WildLifeC folders, icon.jpg and mod.dat.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 342" width="880" height="342" role="img" aria-label="A file explorer window showing the content of BlackDress.mod: the AutoMod and Paks folders, icon.jpg and mod.dat.">
+<title>A file explorer window showing the content of BlackDress.mod: the AutoMod and Paks folders, icon.jpg and mod.dat.</title>
 <defs><linearGradient id="folder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd966"/><stop offset="1" stop-color="#f3b63a"/></linearGradient><clipPath id="win"><rect width="880" height="342" rx="9"/></clipPath></defs>
 <g clip-path="url(#win)"><rect width="880" height="342" fill="#202020"/>
 <rect width="880" height="40" fill="#1c1c1c"/>
@@ -34,9 +34,9 @@
 <text x="300" y="155" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13" font-weight="400" fill="#cfcfcf" text-anchor="start">File folder</text>
 <text x="460" y="155" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13" font-weight="400" fill="#cfcfcf" text-anchor="start">The rules: "a new outfit for Maya"</text>
 <path d="M24 187a2 2 0 0 1 2-2h5.2l2.2 2.4H44a2 2 0 0 1 2 2V200a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2z" fill="#d99a2b"/><path d="M24 191a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H26a2 2 0 0 1-2-2z" fill="url(#folder)"/>
-<text x="56" y="199" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13.5" font-weight="400" fill="#ffffff" text-anchor="start">WildLifeC</text>
+<text x="56" y="199" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13.5" font-weight="400" fill="#ffffff" text-anchor="start">Paks</text>
 <text x="300" y="199" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13" font-weight="400" fill="#cfcfcf" text-anchor="start">File folder</text>
-<text x="460" y="199" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13" font-weight="400" fill="#cfcfcf" text-anchor="start">The game files: models, textures, sounds</text>
+<text x="460" y="199" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13" font-weight="400" fill="#cfcfcf" text-anchor="start">The game files, packed: models, textures, sounds</text>
 <rect x="25" y="228" width="20" height="18" rx="2.5" fill="#f4f6f8"/><rect x="27" y="230" width="16" height="14" rx="1.2" fill="#4aa3e8"/><circle cx="39.5" cy="234" r="1.8" fill="#ffd75e"/><path d="M27 244v-3.5l4.5-4.5 4 4 2.5-2.2 5 5V242.8a1.2 1.2 0 0 1-1.2 1.2z" fill="#3f9d57"/>
 <text x="56" y="243" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13.5" font-weight="400" fill="#ffffff" text-anchor="start">icon.jpg</text>
 <text x="300" y="243" font-family="'Segoe UI Variable','Segoe UI',system-ui,-apple-system,sans-serif" font-size="13" font-weight="400" fill="#cfcfcf" text-anchor="start">JPG File</text>

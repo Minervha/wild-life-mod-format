@@ -10,11 +10,11 @@ The words used in these pages.
 | **Cooked files** | The `.uasset` / `.uexp` files Unreal Engine produces from a project, ready to be loaded by the game |
 | **Format 1** | The rules described here, declared by `FormatVersion = 1` |
 | **Legacy mod** | A `.mod` without [`FormatVersion`](../guides/mod-dat.md#formatversion). Still accepted by readers |
-| **Loose files** | Files stored one by one in the archive, as opposed to packed inside a `.pak` |
+| **Loose files** | Game files stored one by one, as opposed to packed inside a `.pak`. Only legacy mods carry them |
 | **[`mod.dat`](../guides/mod-dat.md)** | The text file at the root of a mod that describes it |
 | **Mod manager** | An application that installs mods into the game. Also called a reader, or an application |
 | **[`ModID`](../guides/mod-id-and-updates.md)** | The identity of a mod: a random [UUID](../guides/mod-id-and-updates.md#how-to-get-one) that never changes |
-| **`.pak`** | The archive format the game loads. Built by a mod manager, never shipped inside a `.mod` |
+| **`.pak`** | The archive format of Unreal Engine, the one the game loads. A mod carries its game files in one, in `Paks/` |
 | **Reader / writer** | A program that reads `.mod` files / a program that produces them |
 | **Rule file** | A `.txt` in the `AutoMod/` folder of a mod that describes entries to add to the game's shared tables |
 | **Shared tables** | The game tables every mod contributes to: outfits, customisation options, tattoos, characters |

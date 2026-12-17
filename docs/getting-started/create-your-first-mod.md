@@ -1,23 +1,36 @@
 # Create your first mod
 
-> **For:** mod creators · **Time:** ten minutes · **You need:** your cooked game files, a text editor, a ZIP tool
+> **For:** mod creators · **Time:** ten minutes · **You need:** your cooked game files, a text editor, a ZIP tool, a pak tool
 
 **In short**
 
-- A `.mod` **is a ZIP** with a [`mod.dat`](../guides/mod-dat.md) text file and your game files under `WildLifeC/`.
+- A `.mod` **is a ZIP** with a [`mod.dat`](../guides/mod-dat.md) text file and your game files packed in a `.pak`.
 - You write `mod.dat` **once**, then only its version changes.
 - The [validator](../../validator/) tells you if anything is wrong **before a player finds out**.
 
 This page assumes your files are already cooked: the `.uasset` and `.uexp` files produced by Unreal Engine.
 
-## 1. Make the folder
+## 1. Pack your game files
 
-![A file explorer window showing the folder to prepare: the AutoMod and WildLifeC folders, icon.jpg and mod.dat.](../assets/mod-folder.svg)
+Put your cooked files in a folder that mirrors the game: a file the game reads at
+`WildLifeC/Content/Mods/MyOutfit/…` goes at exactly that path. Then pack that folder into **one pak**.
 
-The `WildLifeC/` folder must mirror the game: a file the game reads at `WildLifeC/Content/Mods/MyOutfit/…` goes at
-exactly that path in your folder.
+With [repak](https://github.com/trumank/repak), from the folder that contains `WildLifeC/`:
 
-## 2. Write `mod.dat`
+```
+repak pack --version V11 MyOutfit_P MyOutfit_P.pak
+```
+
+UnrealPak (Unreal Engine 5.4) works too, as does any mod manager that exports to this format. The pak must not be
+encrypted. Name it after your mod and end the name with `_P.pak`.
+
+## 2. Make the folder
+
+![A file explorer window showing the folder to prepare: the AutoMod and Paks folders, icon.jpg and mod.dat.](../assets/mod-folder.svg)
+
+Put the pak in a folder named `Paks/`.
+
+## 3. Write `mod.dat`
 
 Create a text file named `mod.dat`, saved as **UTF-8**:
 
@@ -43,7 +56,7 @@ Three values deserve attention:
 | [`SupportedWLVersions`](../guides/mod-dat.md#supportedwlversions) | The game builds you tested on. Copy their names from the [public build list](../guides/game-builds.md). |
 | [`Categories`](../guides/mod-dat.md#categories), [`Characters`](../guides/mod-dat.md#characters) | What your mod is and who it is for. Allowed values in [`mod.dat`, key by key](../guides/mod-dat.md). |
 
-## 3. Add a rule file, if your mod needs one
+## 4. Add a rule file, if your mod needs one
 
 A rule file tells the game about something new: "this is an outfit for Maya, here are its meshes". It is a `.txt` file,
 placed in a folder named `AutoMod/` next to [`mod.dat`](../guides/mod-dat.md). A mod can have several.
@@ -51,7 +64,7 @@ placed in a folder named `AutoMod/` next to [`mod.dat`](../guides/mod-dat.md). A
 - **Outfits, hair, skins, make-up, tattoos, characters** need one. See [Rule files](../guides/rule-files.md).
 - **A mod that only replaces or adds files** (an interface, textures, sounds) needs **none**.
 
-## 4. Zip it
+## 5. Zip it
 
 Select **the content** of the folder, not the folder itself, and compress it to a ZIP. Rename the archive to
 `MyOutfit.mod`.
@@ -59,7 +72,7 @@ Select **the content** of the folder, not the folder itself, and compress it to 
 [`mod.dat`](../guides/mod-dat.md) must be at the top level of the archive. If you open the `.mod` and see a single folder, you zipped one
 level too high.
 
-## 5. Check it
+## 6. Check it
 
 Run the [reference validator](../../validator/) (Python 3.9 or later, nothing to install):
 

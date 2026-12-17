@@ -11,6 +11,7 @@ import argparse
 import json
 import posixpath
 import re
+import struct
 import sys
 import urllib.request
 import zipfile
@@ -27,9 +28,9 @@ CATEGORIES = {"outfit", "hair", "beard", "skin", "pubic hair", "eyes", "eyeliner
               "eyeshadow", "lipstick", "tanlines", "fur", "audio", "character", "other"}
 NEED_RULES = CATEGORIES - {"audio", "other"}
 
-PAK_EXT = (".pak", ".utoc", ".ucas")
+IOSTORE_EXT = (".utoc", ".ucas")
 EXEC_EXT = (".exe", ".dll", ".bat", ".cmd", ".ps1", ".vbs", ".js", ".msi", ".scr", ".com", ".sh")
-ARCHIVE_EXT = (".zip", ".7z", ".rar", ".mod", ".wlmm", ".collection")
+ARCHIVE_EXT = (".zip", ".7z", ".rar", ".mod", ".wlmm", ".collection", ".pak")
 MANAGER_STATE = {"enabled.dat", "meta.json", "metadata.dat", "loadedit.dat",
                  "loadedit_mod.dat", "integrity.dat", "wlmm.dat"}
 ROW_TABLES = {
@@ -46,6 +47,112 @@ MAX_ENTRIES = 20000
 MAX_TOTAL_BYTES = 8 * 1024 ** 3
 MAX_RATIO = 200
 MAX_MOD_DAT = 1024 * 1024
+
+
+# --- Unreal Engine pak files: list their content without unpacking them ---
+
+PAK_MAGIC = 0x5A6F12E1
+MAX_PAK_INDEX = 64 * 1024 * 1024  # bytes, for the index and the directory index
+
+
+class PakError(Exception):
+    def __init__(self, code, msg):
+        super().__init__(msg)
+        self.code = code
+
+
+class _Reader:
+    def __init__(self, data):
+        self.d, self.p = data, 0
+
+    def take(self, n):
+        if n < 0 or self.p + n > len(self.d):
+            raise PakError("pak_unreadable", "the pak index is truncated")
+        b = self.d[self.p:self.p + n]
+        self.p += n
+        return b
+
+    def u8(self): return self.take(1)[0]
+    def u32(self): return struct.unpack("<I", self.take(4))[0]
+    def i32(self): return struct.unpack("<i", self.take(4))[0]
+    def u64(self): return struct.unpack("<Q", self.take(8))[0]
+
+    def fstring(self):
+        n = self.i32()
+        if n == 0:
+            return ""
+        if n < 0:
+            raw = self.take(-n * 2)
+            return raw.decode("utf-16-le", "replace").rstrip("\0")
+        return self.take(n).decode("utf-8", "replace").rstrip("\0")
+
+
+def _legacy_entry(r, version):
+    """Skip one FPakEntry as written in a version 8 (or 9) index; return its flags."""
+    r.take(24)                       # offset, size, uncompressed size
+    method = r.u32()
+    r.take(20)                       # SHA-1
+    if method:
+        r.take(16 * r.u32())         # compression blocks
+    flags = r.u8()
+    r.u32()                          # compression block size
+    return flags
+
+
+def list_pak(f, size):
+    """Paths in the pak, mount point applied. f: a seekable binary file."""
+    tail = min(size, 1024)
+    f.seek(size - tail)
+    end = f.read(tail)
+    at = end.rfind(struct.pack("<I", PAK_MAGIC))
+    if at < 17:
+        raise PakError("pak_unreadable", "not an Unreal Engine pak file")
+    version, index_offset, index_size = struct.unpack_from("<IQQ", end, at + 4)
+    if version not in (8, 9, 10, 11):
+        raise PakError("pak_unreadable", f"pak version {version} is not supported (8 to 11)")
+    if end[at - 1]:
+        raise PakError("encrypted_pak", "the pak index is encrypted")
+    if index_size > MAX_PAK_INDEX or index_offset + index_size > size:
+        raise PakError("pak_unreadable", "the pak index is out of bounds")
+    f.seek(index_offset)
+    r = _Reader(f.read(index_size))
+    mount = r.fstring()
+    count = r.u32()
+    names, encrypted = [], False
+    if version < 10:
+        for _ in range(count):
+            names.append(r.fstring())
+            encrypted |= bool(_legacy_entry(r, version) & 1)
+    else:
+        r.u64()                      # path hash seed
+        if r.u32():
+            r.take(8 + 8 + 20)       # path hash index: offset, size, hash
+        if not r.u32():
+            raise PakError("pak_unreadable", "the pak has no full directory index, its files cannot be listed")
+        fdi_offset, fdi_size = r.u64(), r.u64()
+        r.take(20)
+        encoded = r.take(r.u32())
+        if fdi_size > MAX_PAK_INDEX or fdi_offset + fdi_size > size:
+            raise PakError("pak_unreadable", "the pak directory index is out of bounds")
+        f.seek(fdi_offset)
+        d = _Reader(f.read(fdi_size))
+        for _ in range(d.u32()):
+            folder = d.fstring()
+            for _ in range(d.u32()):
+                name = d.fstring()
+                at_entry = d.i32()
+                if 0 <= at_entry <= len(encoded) - 4:
+                    encrypted |= bool(struct.unpack_from("<I", encoded, at_entry)[0] >> 22 & 1)
+                names.append((folder.lstrip("/") + name))
+    if encrypted:
+        raise PakError("encrypted_pak", "files in the pak are encrypted")
+    out = []
+    for n in names:
+        full = (mount + n).replace("\\", "/")
+        while full.startswith("../"):
+            full = full[3:]
+        out.append(full.lstrip("/"))
+    return out
 
 
 class Report:
@@ -70,6 +177,16 @@ class Report:
         as_list = lambda items: [{"code": c, "message": m} for c, m in items]
         return {"file": self.path, "verdict": self.verdict, "errors": as_list(self.errors),
                 "warnings": as_list(self.warnings), "notes": as_list(self.notes)}
+
+
+def in_folder(name, folder):
+    """True for a file directly in `folder` (any case)."""
+    parent, _, base = name.lower().rpartition("/")
+    return parent == folder and bool(base)
+
+
+def is_pak(name):
+    return in_folder(name, "paks") and name.lower().endswith(".pak")
 
 
 def is_rule_file(name):
@@ -130,24 +247,63 @@ def check_content(names, rep):
     for name in names:
         low = posixpath.normpath(name).lower()
         base = low.rsplit("/", 1)[-1]
-        if low.endswith(PAK_EXT):
-            rep.error("contains_pak", f"{name}: a mod ships loose files, never a pak")
+        if low.endswith(".pak"):
+            if not is_pak(name):
+                rep.error("pak_outside_paks_folder", f"{name}: paks go directly in the Paks/ folder")
+        elif low.endswith(IOSTORE_EXT):
+            rep.error("contains_iostore", f"{name}: .utoc and .ucas files are not allowed, ship a .pak")
+        elif low.startswith("wildlifec/"):
+            rep.error("contains_loose_files", f"{name}: game files go inside a pak, in the Paks/ folder")
         elif low.endswith(EXEC_EXT):
             rep.error("contains_executable", f"{name}: programs and scripts are not allowed")
         elif low.endswith(ARCHIVE_EXT):
             rep.error("contains_archive", f"{name}: nested archives are not allowed")
         if base in MANAGER_STATE and "/" not in low:
             rep.error("contains_manager_state", f"{name} belongs to a mod manager, not to the mod")
-        package = low.rsplit(".", 1)[0] if "." in base else low
-        if package in ROW_TABLES:
-            rep.error("ships_row_datatable",
-                      f"{name}: shared game tables are built by the manager from rule files")
+        check_game_path(low, name, rep)
         if low.endswith(".txt"):
             if "/" not in low:
                 rep.warn("rule_file_at_root", f"{name}: rule files go in the AutoMod/ folder")
             elif not is_rule_file(low):
                 rep.warn("rule_file_in_subfolder",
                          f"{name}: not read, rule files go directly in the AutoMod/ folder")
+
+
+def check_game_path(low, shown, rep):
+    """A game file path, from the archive or from inside a pak."""
+    base = low.rsplit("/", 1)[-1]
+    package = low.rsplit(".", 1)[0] if "." in base else low
+    if package in ROW_TABLES:
+        rep.error("ships_row_datatable",
+                  f"{shown}: shared game tables are built by the manager from rule files")
+
+
+def check_paks(zf, names, rep):
+    """Format 1: the game files are in paks, directly in Paks/."""
+    paks = [n for n in names if is_pak(n)]
+    if not paks:
+        rep.error("missing_pak", "no .pak in the Paks/ folder: the mod has no game file")
+    elif len(paks) > 1:
+        rep.note("several_paks", f"{len(paks)} paks: one per mod is recommended")
+    for name in paks:
+        try:
+            with zf.open(name) as f:
+                files = list_pak(f, zf.getinfo(name).file_size)
+        except PakError as e:
+            rep.error(e.code, f"{name}: {e}")
+            continue
+        if not files:
+            rep.error("empty_pak", f"{name}: the pak holds no file")
+        for path in files:
+            low = posixpath.normpath(path).lower()
+            shown = f"{name} > {path}"
+            if not low.startswith("wildlifec/"):
+                rep.error("pak_outside_wildlifec", f"{shown}: files in a pak must be under WildLifeC/")
+            elif low.endswith(EXEC_EXT):
+                rep.error("contains_executable", f"{shown}: programs and scripts are not allowed")
+            elif low.endswith(ARCHIVE_EXT + IOSTORE_EXT):
+                rep.error("contains_archive", f"{shown}: archives are not allowed inside a pak")
+            check_game_path(low, shown, rep)
 
 
 def check_fields(fields, names, builds, rep):
@@ -193,8 +349,6 @@ def check_fields(fields, names, builds, rep):
             if not MOD_ID_RE.match(item):
                 rep.warn("bad_reference", f'{key}: "{item}" is not a ModID (version 4 UUID), readers ignore it')
 
-    if not any(n.startswith("WildLifeC/") for n in names):
-        rep.error("missing_wildlifec", "no file under WildLifeC/")
     icons = [n for n in names if "/" not in n and n.lower().startswith("icon.")]
     if any(n != "icon.jpg" for n in icons):
         rep.warn("icon_name", "the icon must be named icon.jpg")
@@ -232,6 +386,8 @@ def validate(path, builds=None):
         return rep
 
     check_content(names, rep)
+    with zipfile.ZipFile(path) as zf:
+        check_paks(zf, names, rep)
     check_fields(fields, names, builds, rep)
     return rep
 

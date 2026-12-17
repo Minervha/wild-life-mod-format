@@ -26,9 +26,9 @@ and tell the player which one is applied ([spec 3.2](../spec/wild-life-mod-forma
 
 ## I only have an old `.pak`
 
-Unpack it once into [loose files](reference/glossary.md) under `WildLifeC/`, write a [`mod.dat`](guides/mod-dat.md), zip. If the pak only replaces or adds files,
-the result is an [assets-only](../spec/wild-life-mod-format-1.md#32-mods-without-rule-files) mod and needs no [rule file](guides/rule-files.md). A pak that ships the game's [merged row tables](../spec/wild-life-mod-format-1.md#31-merged-row-tables) cannot be
-converted as is: those tables are forbidden ([spec 3.1](../spec/wild-life-mod-format-1.md#31-merged-row-tables)) and its entries must be written as rules instead.
+Put it in `Paks/`, write a [`mod.dat`](guides/mod-dat.md), zip. It must not be encrypted. If the pak only replaces or adds files,
+the result is an [assets-only](../spec/wild-life-mod-format-1.md#32-mods-without-rule-files) mod and needs no [rule file](guides/rule-files.md). A pak that ships the game's [merged row tables](../spec/wild-life-mod-format-1.md#31-merged-row-tables) must be
+repacked without them: those tables are forbidden ([spec 3.1](../spec/wild-life-mod-format-1.md#31-merged-row-tables)) and its entries must be written as rules instead.
 
 ## My mod needs another mod
 

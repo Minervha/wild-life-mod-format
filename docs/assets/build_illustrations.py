@@ -157,36 +157,36 @@ PICTURES = {
         ["Downloads", "BlackDress.mod"],
         [
             ("folder", "AutoMod", "File folder", 'The rules: "a new outfit for Maya"'),
-            ("folder", "WildLifeC", "File folder", "The game files: models, textures, sounds"),
+            ("folder", "Paks", "File folder", "The game files, packed: models, textures, sounds"),
             ("image", "icon.jpg", "JPG File", "The picture shown by mod managers"),
             ("file", "mod.dat", "DAT File", "The description: name, author, version"),
         ],
         zipped=True,
         alt="A file explorer window showing the content of BlackDress.mod: the AutoMod and "
-            "WildLifeC folders, icon.jpg and mod.dat.",
+            "Paks folders, icon.jpg and mod.dat.",
     ),
     "mod-folder.svg": window(
         "MyOutfit",
         ["Documents", "MyOutfit"],
         [
             ("folder", "AutoMod", "File folder", "Optional: your rule files (.txt)"),
-            ("folder", "WildLifeC", "File folder", "Your cooked files, at their path in the game"),
+            ("folder", "Paks", "File folder", "Your game files, packed in one .pak"),
             ("image", "icon.jpg", "JPG File", "Optional: the picture"),
             ("file", "mod.dat", "DAT File", "The description you write"),
         ],
         zipped=False,
-        alt="A file explorer window showing the folder to prepare: the AutoMod and WildLifeC "
+        alt="A file explorer window showing the folder to prepare: the AutoMod and Paks "
             "folders, icon.jpg and mod.dat.",
     ),
     "mod-assets-only.svg": window(
         "CleanInterface.mod",
         ["Downloads", "CleanInterface.mod"],
         [
-            ("folder", "WildLifeC", "File folder", "The game files the mod adds or replaces"),
+            ("folder", "Paks", "File folder", "The game files the mod adds or replaces"),
             ("file", "mod.dat", "DAT File", "The description"),
         ],
         zipped=True,
-        alt="A file explorer window showing a mod without rule file: only the WildLifeC folder and mod.dat.",
+        alt="A file explorer window showing a mod without rule file: only the Paks folder and mod.dat.",
     ),
 }
 

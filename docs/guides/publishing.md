@@ -27,7 +27,7 @@
 | [`ModID`](mod-id-and-updates.md) is your own [UUID](mod-id-and-updates.md#how-to-get-one), the same as in your previous version | Otherwise players get a duplicate instead of an update |
 | [`ModVersion`](mod-dat.md#modversion) is higher than the last one you published | Otherwise applications see nothing new |
 | Every build in [`SupportedWLVersions`](mod-dat.md#supportedwlversions) is one you tested | Players trust this line |
-| No `.pak`, no program, no archive inside | The format forbids them |
+| Game files in one pak, in `Paks/`; no program, no other archive | The format forbids anything else |
 | No copy of the game's [shared tables](../../spec/wild-life-mod-format-1.md#31-merged-row-tables) | It would erase other mods' content. Use a [rule file](rule-files.md) |
 | An outfit, hair or character has its rule file | Otherwise it installs but never appears |
 

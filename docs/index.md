@@ -6,13 +6,13 @@ Everything about the Wild Life Mod Format, organised by what you want to do.
 
 ```
   CREATE            CHECK             PUBLISH            INSTALL             UPDATE
-  cooked files  →   validator    →    any site or    →   a mod manager   →   same ModID,
-  + mod.dat         says "valid"      direct share       builds its pak      higher ModVersion
+  pak + mod.dat →   validator    →    any site or    →   a mod manager   →   same ModID,
+  (+ rules)         says "valid"      direct share       installs it         higher ModVersion
   (creator)         (creator)         (creator)          (application)       (creator + application)
 ```
 
-The format covers the file that travels between these steps. How a mod is cooked before, and how a manager builds
-its pak after, are outside of it.
+The format covers the file that travels between these steps. How a mod is cooked before, and how a manager installs
+it after, are outside of it.
 
 ## New here?
 
@@ -35,7 +35,7 @@ its pak after, are outside of it.
 | [Game builds](guides/game-builds.md) | Both | Build names, the [public build list](guides/game-builds.md#the-public-build-list), finding the installed build |
 | [ModID and updates](guides/mod-id-and-updates.md) | Both | Identity, updates, duplicates and trust |
 | [Publishing a mod](guides/publishing.md) | Mod creators | Checking, publishing and updating |
-| [Installing mods](guides/installing.md) | App developers | From [loose files](reference/glossary.md) to the game, [shared tables](../spec/wild-life-mod-format-1.md#31-merged-row-tables), conflicts |
+| [Installing mods](guides/installing.md) | App developers | From the mod's paks to the game, [shared tables](../spec/wild-life-mod-format-1.md#31-merged-row-tables), conflicts |
 
 ## Situations and reasons
 

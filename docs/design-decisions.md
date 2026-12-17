@@ -13,17 +13,28 @@ choice costs. If you want to challenge a decision, this is the page to quote.
 `Metadata.dat`, and WLMM converts `.mod` files.
 **Cost.** We inherit a plain `Key = Value` file and a generic extension, instead of designing from a blank page.
 
-## 2. Loose files, never a `.pak` inside
+## 2. Game files in a `.pak`, and only in a `.pak`
 
-**Problem.** The game loads `.pak` files, so shipping the pak directly looks simpler.
-**Options.** Ship the pak; ship [loose cooked files](reference/glossary.md); allow both.
+**Problem.** The game loads `.pak` files. A mod can carry its files loose, for each application to pack, or already
+packed.
+**Options.** Loose files only; paks only; allow both.
+**Choice.** Paks only, in a `Paks/` folder. Requested by Lucky, the author of WLMM, and adopted on 2026-12-17.
+- A pak is ready to load: a manager can install it as it is. Adding or removing one mod only adds or removes its
+  own small pak, instead of rebuilding everything.
+- A pak takes less work to handle than thousands of loose files, which must be unzipped before they can be packed.
+- One way to package keeps every application simple: two ways would have to be supported everywhere.
+- A pak stays checkable: its list of files can be read without unpacking it, so a validator still sees what a mod
+  replaces. Encryption is forbidden for that reason.
+
+**Cost.** A creator needs a tool to make the pak (UnrealPak, repak, or a mod manager that does it). Changing one
+file of a mod means rebuilding its pak.
+
+**Earlier choice (drafts 1 to 4): loose files only.** It was set aside:
 **Choice.** Loose files only.
-- A pak is opaque: nobody can check what it replaces before it reaches a player's game.
-- Managers merge the entries of many mods into [shared game tables](../spec/wild-life-mod-format-1.md#31-merged-row-tables). They need the files, not a sealed pak.
-- Turning loose files into a pak is mechanical. Each application does it its own way.
-
-**Cost.** A manager has to build a pak. An old mod that only exists as a pak must be unpacked once
-(see [Scenarios](scenarios.md#i-only-have-an-old-pak)).
+- "A pak is opaque": not true of an unencrypted pak, whose index lists every file.
+- "Managers need the files to merge the [shared game tables](../spec/wild-life-mod-format-1.md#31-merged-row-tables)": they build those tables from the
+  rule files, not from the mod's game files.
+- Disabling a single file of a mod is easier with loose files, but rarely needed.
 
 ## 3. `mod.dat` stays `Key = Value`, not JSON
 

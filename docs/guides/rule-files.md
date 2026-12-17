@@ -18,7 +18,7 @@ MyOutfit.mod
 ├─ AutoMod/
 │  ├─ MyOutfit_Maya.txt
 │  └─ MyOutfit_Tanya.txt
-└─ WildLifeC/…
+└─ Paks/MyOutfit_P.pak
 ```
 
 Directly in `AutoMod/`, with any file name and as many files as needed. Mods made before this rule keep them at the

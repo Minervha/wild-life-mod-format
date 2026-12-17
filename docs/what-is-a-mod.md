@@ -20,11 +20,11 @@ those files need a container, and a note that says what they are. That container
 
 A `.mod` is a ZIP archive. Rename it to `.zip` and any computer opens it. Inside, there are up to four things:
 
-![A file explorer window showing the content of BlackDress.mod: the AutoMod and WildLifeC folders, icon.jpg and mod.dat.](assets/mod-structure.svg)
+![A file explorer window showing the content of BlackDress.mod: the AutoMod and Paks folders, icon.jpg and mod.dat.](assets/mod-structure.svg)
 
 | Part | What it is | Required |
 |---|---|---|
-| **The game files** (`WildLifeC/…`) | The models, textures and sounds of the mod, in the form the game loads. They sit in the same folders as in the game | Yes |
+| **The game files** (`Paks/`) | The models, textures and sounds of the mod, packed in a `.pak`: the file the game loads | Yes |
 | **The description** ([`mod.dat`](guides/mod-dat.md)) | A few lines of plain text: the mod's name, its author, its version, the game versions it was tested on, the characters it is for | Yes |
 | **The rules** ([`AutoMod/`](guides/rule-files.md), text files) | Instructions such as "this is a new outfit for Maya". They tell a mod manager what to add to the game's own lists | Only if the mod adds something to those lists |
 | **The picture** (`icon.jpg`) | What a mod manager shows next to the mod's name | No |
@@ -58,7 +58,7 @@ and puts everything in place. Removing the mod later is just as simple.
 | It is not… | Because |
 |---|---|
 | A program | It contains data only. Nothing in it runs on your computer |
-| A `.pak` file | A `.pak` is what the game loads in the end. A mod manager builds it from the `.mod`; it is never inside one |
+| Just a `.pak` file | A `.pak` holds the game files. A `.mod` adds what a mod manager needs: the description, the rules, the picture |
 | Tied to one application | Any mod manager that follows the convention can read it |
 | Tied to one website | It can be shared anywhere, and it works without an account |
 

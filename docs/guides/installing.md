@@ -4,7 +4,7 @@
 
 **In short**
 
-- A `.mod` carries [loose cooked files](../reference/glossary.md). Your application turns them into what the game loads.
+- A `.mod` carries its game files in **paks**, ready for the game. Install them as they are, or unpack them.
 - [Rule files](rule-files.md) describe entries for the game's [shared tables](../../spec/wild-life-mod-format-1.md#31-merged-row-tables): build those tables **from every enabled mod**.
 - No rule file means nothing to add to the tables: **just pack the files**.
 
@@ -13,18 +13,27 @@
 ```
   .mod files                       your application                     the game
   ─────────────                    ────────────────                     ────────
-  WildLifeC/… (loose files)   →    pack into a .pak                →    WildLifeC/Content/Paks/
-  AutoMod/*.txt (rule files)  →    merge into the build's tables   →    (inside the same pak)
+  Paks/*.pak                  →    install as is, or unpack        →    WildLifeC/Content/Paks/
+  AutoMod/*.txt (rule files)  →    merge into the build's tables   →    (a pak of your own)
   mod.dat                     →    your library and your UI
 ```
 
 How you pack is your choice. The format only guarantees what you receive.
 
-## Loose files
+## Paks
 
-Everything under `WildLifeC/` keeps its path. Pack the files of every enabled mod at those paths.
+The game files of a format 1 mod are in one or more paks, directly in `Paks/`. Each pak keeps the game's paths
+under `WildLifeC/`. Two ways to install, both valid:
 
-A `.mod` never contains a `.pak`. If you meet one in a format 1 mod, the mod is invalid.
+| Approach | How | Trade-off |
+|---|---|---|
+| **Keep the paks** | Copy each mod's paks into the game's pak folder | Fast. Adding or removing a mod touches only its own pak |
+| **Unpack** | Extract the files, then pack them your own way | Lets you filter or merge files, at the cost of unpacking |
+
+A pak can be listed without unpacking it: read its index to check what a mod replaces before installing it. A format 1
+pak is never encrypted, so its index is always readable.
+
+A legacy mod (no `FormatVersion`) may carry loose files under `WildLifeC/` instead: pack them yourself.
 
 ## Rule files and shared tables
 
@@ -42,9 +51,9 @@ If a mod ships one anyway, refuse it or drop those files: applying it would eras
 ## Assets-only mods
 
 A mod without any [rule file](rule-files.md) adds nothing to the [shared tables](../../spec/wild-life-mod-format-1.md#31-merged-row-tables): an interface, replaced textures or sounds, an old
-mod converted from a pak. Pack its files and change no table.
+mod converted from a pak. Install its paks and change no table.
 
-![A file explorer window showing a mod without rule file: only the WildLifeC folder and mod.dat.](../assets/mod-assets-only.svg)
+![A file explorer window showing a mod without rule file: only the Paks folder and mod.dat.](../assets/mod-assets-only.svg)
 
 Such a mod usually **replaces files of the game**. That is legitimate, and worth showing to the player.
 

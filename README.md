@@ -5,9 +5,9 @@
 One mod, one file, readable by every [mod manager](docs/reference/glossary.md). Creators publish once. Players pick the application they like.
 Applications compete on what they do for players, not on which files they can open.
 
-![A file explorer window showing the content of BlackDress.mod: the AutoMod and WildLifeC folders, icon.jpg and mod.dat.](docs/assets/mod-structure.svg)
+![A file explorer window showing the content of BlackDress.mod: the AutoMod and Paks folders, icon.jpg and mod.dat.](docs/assets/mod-structure.svg)
 
-A `.mod` is a plain ZIP archive. You can make one with any ZIP tool and a text editor.
+A `.mod` is a plain ZIP archive. You can make one with a pak tool, any ZIP tool and a text editor.
 
 ## Start here
 
@@ -30,7 +30,7 @@ A `.mod` is a plain ZIP archive. You can make one with any ZIP tool and a text e
 
 ## The format in one minute
 
-- **A ZIP with loose files.** No `.pak` inside: each application builds its own from the mod's files.
+- **A ZIP with a pak inside.** The game files travel in a `.pak` in `Paks/`, ready for the game and still checkable.
 - **[`mod.dat`](docs/guides/mod-dat.md)** describes the mod in plain `Key = Value` lines.
 - **[`ModID`](docs/guides/mod-id-and-updates.md)** is a random [UUID](docs/guides/mod-id-and-updates.md#how-to-get-one) that never changes: it is how applications recognise an update.
 - **[`SupportedWLVersions`](docs/guides/mod-dat.md#supportedwlversions)** lists the [exact game builds](docs/guides/game-builds.md) the mod was tested on. A build that is not listed is a
