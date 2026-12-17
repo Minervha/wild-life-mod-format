@@ -4,9 +4,9 @@
 
 **In short**
 
-- Every release of the game has a build name, such as `2026.09.25_Shipping_Full_Build_1`.
-- A mod lists the builds it was tested on. One public list gives the names everyone uses.
-- A build that is not listed means "not tested", not "broken": warn the player, never block.
+- Every release of the game has a **build name**, such as `2026.09.25_Shipping_Full_Build_1`.
+- A mod lists the builds it was **tested on**. One public list gives the names everyone uses.
+- A build that is not listed means **"not tested", not "broken"**: warn the player, **never block**.
 
 ## Why builds matter
 

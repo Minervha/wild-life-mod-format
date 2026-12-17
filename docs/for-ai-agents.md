@@ -4,9 +4,9 @@
 
 **In short**
 
-- Give your agent one of the prompts below. It points the agent at the [specification](../spec/wild-life-mod-format-1.md) and tells it how to check its work.
+- Give your agent **one of the prompts below**. It points the agent at the [specification](../spec/wild-life-mod-format-1.md) and tells it how to check its work.
 - The first prompt is for building or adapting an application. The second is for packaging a mod.
-- An agent is not a proof of conformance. The [sample files](../spec/examples/) and the [validator](../validator/) are.
+- An agent is **not a proof of conformance**. The [sample files](../spec/examples/) and the [validator](../validator/) are.
 
 ## Why a prompt
 

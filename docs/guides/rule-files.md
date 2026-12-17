@@ -5,7 +5,7 @@
 **In short**
 
 - A rule file is a `.txt` in the `AutoMod/` folder of the mod. It tells a manager which entries to add to the game's tables.
-- A mod that adds nothing to those tables has no rule file at all.
+- A mod that adds nothing to those tables has **no rule file at all**.
 - This page documents rule files as read by Minervha's table builder; the variants other managers support can differ.
 
 The Wild Life Mod Format only says where rule files go. Their content is described here for convenience.

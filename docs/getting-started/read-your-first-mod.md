@@ -4,8 +4,8 @@
 
 **In short**
 
-- A `.mod` is a ZIP. Its metadata is [`mod.dat`](../guides/mod-dat.md), a `Key = Value` text file at the root.
-- Be tolerant: ignore what you do not know, accept older mods, never refuse a mod for a detail.
+- A `.mod` **is a ZIP**. Its metadata is [`mod.dat`](../guides/mod-dat.md), a `Key = Value` text file at the root.
+- **Be tolerant**: ignore what you do not know, accept older mods, **never refuse a mod for a detail**.
 - The [sample files](../../spec/examples/) and the [reference validator](../../validator/) tell you whether your reader behaves like everyone else's.
 
 ## 1. Open the archive safely

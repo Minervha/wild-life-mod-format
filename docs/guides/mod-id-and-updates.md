@@ -4,9 +4,9 @@
 
 **In short**
 
-- `ModID` is a random UUID, generated once. It says "these two files are the same mod".
-- Same `ModID` and a higher [`ModVersion`](mod-dat.md#modversion) is an update.
-- It is optional, and it can be copied: it identifies a mod, it does not prove who made it.
+- `ModID` is a random UUID, **generated once**. It says "these two files are the same mod".
+- Same `ModID` and a higher [`ModVersion`](mod-dat.md#modversion) **is an update**.
+- It is **optional**, and it can be copied: it identifies a mod, **it does not prove who made it**.
 
 ## What it looks like
 

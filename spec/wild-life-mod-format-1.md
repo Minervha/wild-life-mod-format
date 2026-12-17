@@ -247,6 +247,9 @@ are in the [documentation](../docs/index.md).
 
 ## 8. Evolution
 
+The format can evolve with the needs of the community: creators, players and application authors can propose a
+change. The rules below make sure that an evolution never breaks the mods that already exist.
+
 - New optional keys can be added to format 1 at any time: old readers ignore them.
 - A change that old readers cannot ignore requires `FormatVersion = 2` and a new document.
 - A manager converting to its own internal format (for example a `.pak` based one) MUST NOT lose the keys of `mod.dat`.

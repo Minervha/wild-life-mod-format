@@ -10,6 +10,11 @@ keep working: without [`FormatVersion`](../guides/mod-dat.md#formatversion) they
 Nobody owns the ability to read or write it. The texts are under CC BY 4.0 and the code under MIT. Changes are
 discussed in the open, see [CONTRIBUTING](../../CONTRIBUTING.md).
 
+**Can the format change?**
+Yes. It can **evolve with the needs of the community**, and anyone can
+[propose a change](../../CONTRIBUTING.md). An evolution must not break the mods that already exist: see the
+[specification, section 8](../../spec/wild-life-mod-format-1.md#8-evolution).
+
 **Do I need a specific application or website?**
 No. A `.mod` can be made by hand, shared anywhere and read by any application that follows the [specification](../../spec/wild-life-mod-format-1.md).
 

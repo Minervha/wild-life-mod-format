@@ -4,9 +4,9 @@
 
 **In short**
 
-- Validate, then publish the `.mod` file as it is. The same file works for every manager.
+- Validate, then publish the `.mod` file as it is. **The same file works for every manager**.
 - To update: same [`ModID`](mod-id-and-updates.md), higher [`ModVersion`](mod-dat.md#modversion).
-- After a game update: test, add the [build name](game-builds.md), publish again.
+- **After a game update**: test, add the [build name](game-builds.md), publish again.
 
 ## Before you publish
 

@@ -41,6 +41,7 @@ A `.mod` is a plain ZIP archive. You can make one with any ZIP tool and a text e
 ## Status
 
 Format 1 is a **draft**, open for review. See the [changelog](CHANGELOG.md).
+The format can evolve with the needs of the community: see [how to propose a change](CONTRIBUTING.md).
 Proposed by Minervha and discussed with other mod manager authors.
 
 ## Contributing

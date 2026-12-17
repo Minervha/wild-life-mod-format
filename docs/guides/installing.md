@@ -5,8 +5,8 @@
 **In short**
 
 - A `.mod` carries [loose cooked files](../reference/glossary.md). Your application turns them into what the game loads.
-- [Rule files](rule-files.md) describe entries for the game's [shared tables](../../spec/wild-life-mod-format-1.md#31-merged-row-tables): build those tables from every enabled mod.
-- No rule file means nothing to add to the tables: just pack the files.
+- [Rule files](rule-files.md) describe entries for the game's [shared tables](../../spec/wild-life-mod-format-1.md#31-merged-row-tables): build those tables **from every enabled mod**.
+- No rule file means nothing to add to the tables: **just pack the files**.
 
 ## From a `.mod` to the game
 

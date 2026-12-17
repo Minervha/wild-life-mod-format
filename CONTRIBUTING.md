@@ -1,6 +1,7 @@
 # Contributing
 
-The format is meant to be shared by every Wild Life mod manager and creator. Corrections and proposals are welcome.
+The format is meant to be shared by every Wild Life mod manager and creator. It can evolve with the needs of the
+community: corrections and proposals are welcome.
 
 ## Reporting a problem
 

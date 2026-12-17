@@ -4,8 +4,8 @@
 
 **In short**
 
-- A mod adds something to Wild Life. A `.mod` is the file that carries one mod from its creator to a player's game.
-- It is an ordinary ZIP archive with a known layout: the mod's game files and a short description.
+- A mod adds something to Wild Life. A `.mod` is the file that **carries one mod from its creator to a player's game**.
+- It is an **ordinary ZIP archive** with a known layout: the mod's game files and a short description.
 - A player gives it to a [mod manager](reference/glossary.md), which checks it and installs it.
 
 ## A mod, and the file that carries it

@@ -4,9 +4,9 @@
 
 **In short**
 
-- A `.mod` is a ZIP with a [`mod.dat`](../guides/mod-dat.md) text file and your game files under `WildLifeC/`.
-- You write `mod.dat` once, then only its version changes.
-- The [validator](../../validator/) tells you if anything is wrong before a player finds out.
+- A `.mod` **is a ZIP** with a [`mod.dat`](../guides/mod-dat.md) text file and your game files under `WildLifeC/`.
+- You write `mod.dat` **once**, then only its version changes.
+- The [validator](../../validator/) tells you if anything is wrong **before a player finds out**.
 
 This page assumes your files are already cooked: the `.uasset` and `.uexp` files produced by Unreal Engine.
 

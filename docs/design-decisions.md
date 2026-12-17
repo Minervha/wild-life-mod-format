@@ -94,7 +94,7 @@ warns when the category normally needs rules.
 
 **Problem.** A format that rejects unknown data cannot grow.
 **Choice.** Unknown keys are ignored and preserved. Old mods without [`FormatVersion`](guides/mod-dat.md#formatversion) are still accepted.
-New optional keys can be added at any time.
+New optional keys can be added at any time, as the needs of the community evolve.
 **Cost.** A typo in a key name is silently ignored.
 
 ## 12. Rule files in an `AutoMod/` folder
