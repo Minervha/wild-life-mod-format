@@ -3,7 +3,8 @@
 Small mods that each show one case of the format. They are structural samples: the paks are real Unreal Engine paks, but
 they and the [rule files](../../docs/guides/rule-files.md) hold placeholders. These mods do nothing in the game.
 
-Use them to check a reader: every file must reach the verdict listed in [`expected.tsv`](expected.tsv).
+Use them to check a package validator. [`expected.tsv`](expected.tsv) lists each verdict and the expected diagnostic
+code where applicable. These samples do not test what an installer puts in the game.
 
 ## Read them without unzipping
 
@@ -39,6 +40,26 @@ Three valid samples are also available as plain folders in [`unpacked/`](unpacke
 | `invalid-missing-mod-dat.mod` | invalid | No [`mod.dat`](../../docs/guides/mod-dat.md) |
 | `invalid-manager-state.mod` | invalid | `Enabled.dat` left in the archive |
 | `invalid-missing-pak.mod` | invalid | No pak in `Paks/` |
+| `invalid-v8a-zlib.mod` | invalid | V8A pak with Zlib |
+| `invalid-v8a-raw.mod` | invalid | Uncompressed V8A pak |
+| `valid-v8b.mod` | valid | V8B pak with the four-byte compression field |
+| `valid-v8b-zlib.mod` | valid | V8B pak with Zlib |
+| `invalid-v9.mod` | invalid | Uncompressed V9 pak, even with its frozen flag off |
+| `invalid-v9-zlib.mod` | invalid | V9 pak with Zlib |
+| `valid-v10.mod` | valid | V10 pak with a full directory index |
+| `invalid-mixed-pak-versions.mod` | invalid | A mod combining V11 and V9 paks |
+| `legacy-v8a-pak.mod` | legacy | No format version, an older archive carrying V8A |
+| `legacy-v9-pak.mod` | legacy | No format version, an older archive carrying V9 |
+| `invalid-fake-icon.mod` | invalid | Text in place of a JPEG |
+| `invalid-bom.mod` | invalid | A BOM in format 1 metadata |
+| `invalid-mixed-builds.mod` | invalid | `All` together with a build name |
+| `invalid-mixed-characters.mod` | invalid | `All` together with a character name |
+| `invalid-empty-categories.mod` | invalid | A category list containing only separators |
+| `invalid-metadata-line.mod` | invalid | A line missing the key-value separator |
+| `invalid-format-version.mod` | invalid | `FormatVersion = 0` |
+| `invalid-zip-compression.mod` | invalid | ZIP entries using Bzip2 |
+| `unsupported-future-format.mod` | unsupported-format | `FormatVersion = 2` with a layout that a format 1 validator cannot check |
+| `warning-tattoo-without-rules.mod` | valid-with-warnings | A tattoo with no rule file |
 
 Each message is explained in [Validator messages](../../docs/reference/validator-codes.md).
 

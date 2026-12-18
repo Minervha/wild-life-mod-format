@@ -9,8 +9,9 @@ choice costs. If you want to challenge a decision, this is the page to quote.
 
 **Problem.** Several applications each had their own package: `.mod`, `.wlmm`, and others.
 **Options.** A brand new neutral format; or build on the ones that already exist.
-**Choice.** Keep the `.mod` extension and its `mod.dat`, whose keys are the same ones [WLMM](https://github.com/Lucky-ImF/WLMM) uses in its own
-`Metadata.dat`. Take the layout of WLMM's `.wlmm`: rules in `AutoMod/`, game files in paks in `Paks/`.
+**Choice.** Keep the `.mod` extension and its `mod.dat`, which shares metadata keys with the
+`Metadata.dat` of [WLMM](https://github.com/Lucky-ImF/WLMM). Take the layout of WLMM's `.wlmm`: rules in
+`AutoMod/`, game files in paks in `Paks/`.
 **Cost.** We inherit a plain `Key = Value` file and a generic extension, instead of designing from a blank page. And
 mod managers must be updated to read the new layout: older versions of Minervha Studio and WLMM do not.
 
@@ -24,8 +25,11 @@ packed.
   own pak, instead of rebuilding one pak for every mod.
 - A manager that keeps the paks never has to unzip and repack the game files.
 - One way to package keeps every application simple: two ways would have to be supported everywhere.
-- A pak stays checkable: its list of files can be read without unpacking it, so a validator still sees what a mod
-  replaces. Encryption is forbidden for that reason.
+- A pak with a full readable index lets a validator list the files without extracting them.
+- Draft 7 accepts V8B, V10 and V11 and recommends V11 for writing. On Wild Life build
+  `2026.09.25_Shipping_Full_Build_1`, the same mod loaded with those three versions. V8A failed to load
+  its assets with or without Zlib. V9 triggered a startup assertion about the unsupported frozen-index version.
+  The earlier draft 6 accepted both. An older pak of either variant needs to be repacked before packaging as format 1.
 
 **Cost.** A creator needs a tool to make the pak (UnrealPak, repak, or a mod manager that does it). Changing one
 file of a mod means rebuilding its pak.
@@ -76,8 +80,7 @@ builds of the same engine.
 ## 7. An unknown build is a warning, never a block
 
 **Problem.** With exact builds, every game update would disable every mod.
-**Choice.** A manager warns and lets the player decide. Most mods keep working across builds; blocking them would
-punish players for an author's missing metadata.
+**Choice.** A manager warns and lets the player decide when a known installed build is absent from the list.
 **Cost.** A player can enable a mod that is really broken. The warning is there to explain why.
 
 ## 8. Rule files are optional
@@ -92,13 +95,14 @@ warns when the category normally needs rules.
 ## 9. No manager state in the file
 
 **Problem.** Some packages carry "enabled", load order or editor data.
-**Choice.** Forbidden. That state belongs to one player's install. A mod file must be identical for everyone.
+**Choice.** Forbidden. That state belongs to one player's install. A publication service may still add shared
+metadata such as a missing `ModID`.
 **Cost.** None for players; managers keep their state on their side.
 
 ## 10. No `.collection`
 
 **Problem.** WLMM can read `.collection` files, a ZIP of [rule files](guides/rule-files.md).
-**Choice.** Not part of the format. It is unused in practice, and plain `.txt` files do the job.
+**Choice.** Plain `.txt` rules cover the scope of the convention. `.collection` is outside that scope.
 **Cost.** None known.
 
 ## 11. Readers ignore what they do not know
@@ -117,6 +121,13 @@ them, which buries [`mod.dat`](guides/mod-dat.md) and the icon.
 breaks. Requested by Lucky, the author of WLMM.
 **Cost.** Two places to read. Applications that only look at the root, or that take the first folder of the archive
 for the mod itself, must be updated before format 1 mods reach them.
+
+## 13. Keep format 1 during prototyping
+
+**Choice.** All prototype drafts used `FormatVersion = 1`. Minervha approved the draft 7 convention on
+2026-12-18. Record the repository commit in test results. Older `.mod` files without a format version stay
+readable as legacy. New mods use the convention once their tools support it.
+**Cost.** Early prototype archives may need conversion to the approved layout.
 
 ---
 

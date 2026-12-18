@@ -38,7 +38,7 @@ comma-separated. The keys are described in [`mod.dat`, key by key](../guides/mod
 |---|---|---|
 | `FormatVersion = 1` | A format 1 mod | Apply the rules of the [specification](../../spec/wild-life-mod-format-1.md) |
 | No [`FormatVersion`](../guides/mod-dat.md#formatversion) | A *legacy* mod | Accept it. Missing or free-form values are "unknown" |
-| `FormatVersion` higher than you know | A newer mod | Load it with the keys you understand, and tell the player |
+| `FormatVersion` higher than you know | A newer mod | Tell the player and read the metadata you understand. Install only if your reader understands the layout |
 
 **Keep every key you do not know.** If you rewrite [`mod.dat`](../guides/mod-dat.md), write them back.
 
@@ -48,7 +48,7 @@ comma-separated. The keys are described in [`mod.dat`, key by key](../guides/mod
 |---|---|
 | `ModID` | Recognise the same mod again: updates and duplicates. Only when it is a version 4 [UUID](../guides/mod-id-and-updates.md#how-to-get-one); otherwise treat it as empty. See [ModID and updates](../guides/mod-id-and-updates.md) |
 | [`ModVersion`](../guides/mod-dat.md#modversion) | Compare `MAJOR.MINOR.PATCH` number by number |
-| [`SupportedWLVersions`](../guides/mod-dat.md#supportedwlversions) | Compare with the installed build by exact equality; `All` matches everything. **No match is a warning, never a block.** See [Game builds](../guides/game-builds.md) |
+| [`SupportedWLVersions`](../guides/mod-dat.md#supportedwlversions) | Compare known installed builds by exact equality. `All` matches every build. Warn about a known mismatch and let the player continue. See [Game builds](../guides/game-builds.md) |
 | [`Dependencies`](../guides/mod-dat.md#dependencies), [`Incompatibilities`](../guides/mod-dat.md#incompatibilities) | Lists of `ModID`. Report what is missing or clashing |
 
 ## 5. Install
@@ -61,9 +61,10 @@ Rule files are the `.txt` files in [`AutoMod/`](../guides/rule-files.md). Older 
 
 ## 6. Check your reader
 
-Run it against the [sample files](../../spec/examples/). [`expected.tsv`](../../spec/examples/expected.tsv) gives the verdict each file must reach:
-`valid`, `valid-with-warnings`, `legacy` or `invalid:<code>`. The [reference validator](../../validator/) is a
-short, readable implementation of the same rules.
+The [sample files](../../spec/examples/) exercise package validation. Compare a validator's verdict and diagnostic
+against [`expected.tsv`](../../spec/examples/expected.tsv) and the [reference validator](../../validator/).
+For an installer, also check which assets and rules arrive in the library, then test installation, update and
+removal with real mods.
 
 ---
 

@@ -1,13 +1,13 @@
 """Build the sample .mod files of Wild Life Mod Format 1 next to this script.
 
-Structural fixtures only: the rule file and the asset are placeholders, these
-mods do nothing in the game. The paks are real Unreal Engine paks (version 11,
-uncompressed), written by make_pak below. Run: python build_examples.py
+The rule files and assets are placeholders. The paks exercise the accepted
+versions and the excluded V8A and V9 variants.
+Run: python build_examples.py
 """
 import hashlib
-import shutil
 import struct
 import zipfile
+import zlib
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -17,7 +17,13 @@ PAK = "Paks/Example_P.pak"
 RULE = "AutoMod/Example.txt"
 ROOT_RULE = "Example.txt"  # where mods made before format 1 keep it
 RULE_TEXT = "# placeholder rule file\n"
-JPEG = bytes.fromhex("ffd8ffd9")  # empty JPEG, enough for a structural check
+# A 512 × 512 baseline grayscale JPEG. Its 4096 identical blocks each use two zero bits.
+JPEG = bytes.fromhex(
+    "ffd8ffe000104a46494600010100000100010000ffdb004300080606070605080707070909080a0c140d0c0b0b"
+    "0c1912130f141d1a1f1e1d1a1c1c20242e2720222c231c1c2837292c30313434341f27393d38323c2e333432"
+    "ffc0000b080200020001011100ffc40014000100000000000000000000000000000000"
+    "ffc40014100100000000000000000000000000000000ffda0008010100003f00"
+) + bytes(1024) + b"\xff\xd9"
 
 FULL = {
     "FormatVersion": "1",
@@ -44,8 +50,38 @@ def fstring(text):
     return struct.pack("<i", len(raw)) + raw
 
 
-def make_pak(files, encrypted=False):
-    """A minimal Unreal Engine pak, version 11, uncompressed, mount point ../../../.
+def make_legacy_pak(files, version, short_compression=False, compressed=False):
+    """Write the full sequential directory used by V8A, V8B and V9."""
+    data, entries = b"", b""
+    for path, content in files.items():
+        payload = zlib.compress(content) if compressed else content
+        method = struct.pack("<B" if short_compression else "<I", int(compressed))
+        flags = struct.pack("<BI", 0, len(content) if compressed else 0)
+        if compressed:
+            header_len = 24 + len(method) + 20 + 20 + len(flags)
+            blocks = struct.pack("<IQQ", 1, header_len, header_len + len(payload))
+        else:
+            blocks = b""
+        common = struct.pack("<QQ", len(payload), len(content)) + method + hashlib.sha1(payload).digest()
+        common += blocks + flags
+        entries += fstring(path) + struct.pack("<Q", len(data)) + common
+        data += struct.pack("<Q", 0) + common + payload
+    index = fstring("../../../") + struct.pack("<I", len(files)) + entries
+    compression = (b"Zlib" if compressed else b"").ljust(32 * (4 if short_compression else 5), b"\0")
+    return data + index + pak_footer(version, len(data), index, compression)
+
+
+def pak_footer(version, offset, index, compression, encrypted=False):
+    footer = bytes(16) + bytes([int(encrypted)])
+    footer += struct.pack("<IIQQ", 0x5A6F12E1, version, offset, len(index))
+    footer += hashlib.sha1(index).digest()
+    if version == 9:
+        footer += b"\0"  # V9 keeps the full sequential directory with this flag off.
+    return footer + compression
+
+
+def make_pak(files, encrypted=False, version=11):
+    """An Unreal Engine V10 or V11 pak with a full directory index.
 
     files: {path under the mount point: bytes}. With encrypted=True the index is
     flagged as encrypted (and left readable): enough for a structural sample.
@@ -75,8 +111,7 @@ def make_pak(files, encrypted=False):
     index = head + struct.pack("<IQQ", 1, fdi_offset, len(fdi)) + hashlib.sha1(fdi).digest()
     index += struct.pack("<I", len(encoded)) + encoded + struct.pack("<I", 0)
     assert len(index) == index_size
-    footer = bytes(16) + bytes([1 if encrypted else 0]) + struct.pack("<IIQQ", 0x5A6F12E1, 11, index_offset, len(index))
-    footer += hashlib.sha1(index).digest() + bytes(32 * 5)
+    footer = pak_footer(version, index_offset, index, bytes(32 * 5), encrypted)
     return data + index + fdi + footer
 
 
@@ -91,22 +126,33 @@ def dat(fields):
 UNPACKED = {"valid-minimal.mod", "valid-full.mod", "valid-assets-only.mod"}
 
 
-shutil.rmtree(HERE / "unpacked", ignore_errors=True)
-
-
-def write(name, fields, extra=None, drop=()):
+def write(name, fields, extra=None, drop=(), compression=zipfile.ZIP_DEFLATED):
     entries = {"mod.dat": dat(fields), RULE: RULE_TEXT, PAK: GAME_PAK}
     entries.update(extra or {})
     for d in drop:
         entries.pop(d)
-    with zipfile.ZipFile(HERE / name, "w", zipfile.ZIP_DEFLATED) as zf:
-        for path, data in entries.items():
-            zf.writestr(path, data)
+    entries = {path: data.encode("utf-8") if isinstance(data, str) else data
+               for path, data in entries.items()}
+    # Keep existing samples byte-for-byte when their contents have not changed.
+    target_zip = HERE / name
+    unchanged = False
+    if target_zip.exists():
+        with zipfile.ZipFile(target_zip) as previous:
+            unchanged = (previous.namelist() == list(entries)
+                         and all(previous.getinfo(n).compress_type == compression
+                                 and previous.read(n) == data for n, data in entries.items()))
+    if not unchanged:
+        with zipfile.ZipFile(target_zip, "w") as zf:
+            for path, data in entries.items():
+                zf.writestr(zipfile.ZipInfo(path), data, compress_type=compression)
     if name in UNPACKED:
         for path, data in entries.items():
             target = HERE / "unpacked" / name[:-4] / path
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(data if isinstance(data, bytes) else data.encode("utf-8"))
+            if target.is_file() and target.suffix in (".dat", ".txt"):
+                if target.read_bytes().replace(b"\r\n", b"\n") == data:
+                    continue
+            target.write_bytes(data)
 
 
 def but(fields, **changes):
@@ -125,12 +171,12 @@ EXPECTED = {
     "valid-full.mod": "valid",
     "valid-all-builds.mod": "valid",
     "valid-unknown-key.mod": "valid",
-    "warning-unknown-build.mod": "valid-with-warnings",
+    "warning-unknown-build.mod": "valid-with-warnings:unknown_build",
     "valid-assets-only.mod": "valid",
-    "warning-outfit-without-rules.mod": "valid-with-warnings",
-    "warning-rules-at-root.mod": "valid-with-warnings",
-    "warning-no-mod-id.mod": "valid-with-warnings",
-    "warning-unconventional-mod-id.mod": "valid-with-warnings",
+    "warning-outfit-without-rules.mod": "valid-with-warnings:no_rule_file",
+    "warning-rules-at-root.mod": "valid-with-warnings:rule_file_at_root",
+    "warning-no-mod-id.mod": "valid-with-warnings:no_mod_id",
+    "warning-unconventional-mod-id.mod": "valid-with-warnings:unconventional_mod_id",
     "legacy-no-format-version.mod": "legacy",
     "invalid-loose-files.mod": "invalid:contains_loose_files",
     "invalid-pak-outside-folder.mod": "invalid:pak_outside_paks_folder",
@@ -141,6 +187,26 @@ EXPECTED = {
     "invalid-missing-mod-dat.mod": "invalid:missing_mod_dat",
     "invalid-manager-state.mod": "invalid:contains_manager_state",
     "invalid-missing-pak.mod": "invalid:missing_pak",
+    "invalid-v8a-zlib.mod": "invalid:unsupported_pak_version",
+    "invalid-v8a-raw.mod": "invalid:unsupported_pak_version",
+    "valid-v8b.mod": "valid",
+    "valid-v8b-zlib.mod": "valid",
+    "invalid-v9.mod": "invalid:unsupported_pak_version",
+    "invalid-v9-zlib.mod": "invalid:unsupported_pak_version",
+    "valid-v10.mod": "valid",
+    "invalid-mixed-pak-versions.mod": "invalid:unsupported_pak_version",
+    "legacy-v8a-pak.mod": "legacy",
+    "legacy-v9-pak.mod": "legacy",
+    "invalid-fake-icon.mod": "invalid:bad_icon",
+    "invalid-bom.mod": "invalid:bom",
+    "invalid-mixed-builds.mod": "invalid:all_with_builds",
+    "invalid-mixed-characters.mod": "invalid:all_with_characters",
+    "invalid-empty-categories.mod": "invalid:empty_list",
+    "invalid-metadata-line.mod": "invalid:bad_mod_dat_line",
+    "invalid-format-version.mod": "invalid:bad_format_version",
+    "invalid-zip-compression.mod": "invalid:unsupported_zip_compression",
+    "unsupported-future-format.mod": "unsupported-format:newer_format",
+    "warning-tattoo-without-rules.mod": "valid-with-warnings:no_rule_file",
 }
 
 write("valid-minimal.mod", MINIMAL)
@@ -167,7 +233,33 @@ write("warning-outfit-without-rules.mod", FULL, drop=(RULE,))
 write("warning-rules-at-root.mod", FULL, extra={ROOT_RULE: RULE_TEXT}, drop=(RULE,))
 write("invalid-manager-state.mod", FULL, extra={"Enabled.dat": "Checked"})
 write("invalid-missing-pak.mod", FULL, drop=(PAK,))
+write("invalid-v8a-zlib.mod", FULL, extra={PAK: make_legacy_pak(
+    {ASSET: b"placeholder" * 20}, 8, short_compression=True, compressed=True)})
+write("invalid-v8a-raw.mod", FULL, extra={PAK: make_legacy_pak(
+    {ASSET: b"placeholder"}, 8, short_compression=True)})
+write("valid-v8b.mod", FULL, extra={PAK: make_legacy_pak({ASSET: b"placeholder"}, 8)})
+write("valid-v8b-zlib.mod", FULL, extra={PAK: make_legacy_pak(
+    {ASSET: b"placeholder" * 20}, 8, compressed=True)})
+write("invalid-v9.mod", FULL, extra={PAK: make_legacy_pak({ASSET: b"placeholder"}, 9)})
+write("invalid-v9-zlib.mod", FULL, extra={PAK: make_legacy_pak(
+    {ASSET: b"placeholder" * 20}, 9, compressed=True)})
+write("valid-v10.mod", FULL, extra={PAK: make_pak({ASSET: b"placeholder"}, version=10)})
+write("invalid-mixed-pak-versions.mod", FULL, extra={"Paks/Other_P.pak": make_legacy_pak(
+    {ASSET: b"placeholder"}, 9)})
+write("legacy-v8a-pak.mod", but(FULL, FormatVersion=None), extra={ROOT_RULE: RULE_TEXT,
+    PAK: make_legacy_pak({ASSET: b"placeholder"}, 8, short_compression=True)}, drop=(RULE,))
+write("legacy-v9-pak.mod", but(FULL, FormatVersion=None), extra={ROOT_RULE: RULE_TEXT,
+    PAK: make_legacy_pak({ASSET: b"placeholder"}, 9)}, drop=(RULE,))
+write("invalid-fake-icon.mod", FULL, extra={"icon.jpg": b"plain text"})
+write("invalid-bom.mod", FULL, extra={"mod.dat": "\ufeff" + dat(FULL)})
+write("invalid-mixed-builds.mod", but(FULL, SupportedWLVersions=f"All,{BUILD}"))
+write("invalid-mixed-characters.mod", but(FULL, Characters="Maya,All"))
+write("invalid-empty-categories.mod", but(FULL, Categories=" , ,"))
+write("invalid-metadata-line.mod", FULL, extra={"mod.dat": dat(FULL) + "not an entry\n"})
+write("invalid-format-version.mod", but(FULL, FormatVersion="0"))
+write("invalid-zip-compression.mod", FULL, compression=zipfile.ZIP_BZIP2)
+write("unsupported-future-format.mod", but(FULL, FormatVersion="2"), drop=(RULE, PAK))
+write("warning-tattoo-without-rules.mod", but(FULL, Categories="Tattoo", Characters=""), drop=(RULE,))
 
-(HERE / "expected.tsv").write_text(
-    "".join(f"{n}\t{v}\n" for n, v in EXPECTED.items()), encoding="utf-8", newline="\n")
+(HERE / "expected.tsv").write_bytes("".join(f"{n}\t{v}\n" for n, v in EXPECTED.items()).encode("utf-8"))
 print(f"{len(EXPECTED)} examples written to {HERE}")

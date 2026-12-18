@@ -3,11 +3,12 @@
 
     python wlmod_validate.py MyMod.mod [more.mod ...] [--json] [--offline]
 
-Verdicts: valid, valid-with-warnings, legacy, invalid.
-Exit code: 0 unless at least one file is invalid (then 1).
+Verdicts: valid, valid-with-warnings, legacy, invalid, unsupported-format.
+Exit code: 1 for invalid files, 2 for unsupported formats, 0 otherwise.
 No dependency outside the Python standard library (3.9+).
 """
 import argparse
+import hashlib
 import json
 import posixpath
 import re
@@ -15,6 +16,7 @@ import struct
 import sys
 import urllib.request
 import zipfile
+import zlib
 
 BUILDS_URL = "https://minervha.shop/api/datatables/manifest"
 
@@ -23,9 +25,10 @@ REQUIRED = ("FormatVersion", "ModName", "ModVersion",
 MAY_BE_EMPTY = {"Characters"}
 MOD_ID_RE = re.compile(  # a version 4 UUID
     r"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$", re.IGNORECASE)
-VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
+VERSION_RE = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
+FORMAT_VERSION_RE = re.compile(r"[1-9][0-9]*")
 CATEGORIES = {"outfit", "hair", "beard", "skin", "pubic hair", "eyes", "eyeliner",
-              "eyeshadow", "lipstick", "tanlines", "fur", "audio", "character", "other"}
+              "eyeshadow", "lipstick", "tanlines", "tattoo", "fur", "audio", "character", "other"}
 NEED_RULES = CATEGORIES - {"audio", "other"}
 
 IOSTORE_EXT = (".utoc", ".ucas")
@@ -47,12 +50,20 @@ MAX_ENTRIES = 20000
 MAX_TOTAL_BYTES = 8 * 1024 ** 3
 MAX_RATIO = 200
 MAX_MOD_DAT = 1024 * 1024
+MAX_ICON_BYTES = 20 * 1024 * 1024
+JPEG_FRAMES = {0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9,
+               0xCA, 0xCB, 0xCD, 0xCE, 0xCF}
 
 
 # --- Unreal Engine pak files: list their content without unpacking them ---
 
 PAK_MAGIC = 0x5A6F12E1
 MAX_PAK_INDEX = 64 * 1024 * 1024  # bytes, for the index and the directory index
+SUPPORTED_PAK_VERSIONS = ("V8B", "V10", "V11")
+# Both v8 variants store 8 in the footer, but V8A has four compression name
+# slots and V8B has five. Recognise V8A and V9 to report why they are rejected.
+PAK_FOOTERS = ((8, 189, "V8A"), (8, 221, "V8B"), (9, 222, "V9"),
+               (10, 221, "V10"), (11, 221, "V11"))
 
 
 class PakError(Exception):
@@ -87,8 +98,8 @@ class _Reader:
         return self.take(n).decode("utf-8", "replace").rstrip("\0")
 
 
-def _legacy_entry(r, version):
-    """Skip one FPakEntry as written in a version 8 (or 9) index; return its flags."""
+def _entry_flags(r):
+    """Read the flags of an unencoded FPakEntry."""
     r.take(24)                       # offset, size, uncompressed size
     method = r.u32()
     r.take(20)                       # SHA-1
@@ -99,30 +110,47 @@ def _legacy_entry(r, version):
     return flags
 
 
+def _read_pak_index(f, offset, length, digest, end):
+    if length > MAX_PAK_INDEX or offset + length > end:
+        raise PakError("pak_unreadable", "the pak index is out of bounds")
+    f.seek(offset)
+    data = f.read(length)
+    if len(data) != length or hashlib.sha1(data).digest() != digest:
+        raise PakError("pak_unreadable", "the pak index checksum does not match")
+    return _Reader(data)
+
+
 def list_pak(f, size):
     """Paths in the pak, mount point applied. f: a seekable binary file."""
-    tail = min(size, 1024)
+    tail = min(size, max(length for _, length, _ in PAK_FOOTERS))
     f.seek(size - tail)
     end = f.read(tail)
-    at = end.rfind(struct.pack("<I", PAK_MAGIC))
-    if at < 17:
-        raise PakError("pak_unreadable", "not an Unreal Engine pak file")
-    version, index_offset, index_size = struct.unpack_from("<IQQ", end, at + 4)
-    if version not in (8, 9, 10, 11):
-        raise PakError("pak_unreadable", f"pak version {version} is not supported (8 to 11)")
-    if end[at - 1]:
+    for version, footer_size, variant in PAK_FOOTERS:
+        if footer_size <= len(end):
+            footer = end[-footer_size:]
+            if struct.unpack_from("<II", footer, 17) == (PAK_MAGIC, version):
+                break
+    else:
+        expected = ", ".join(SUPPORTED_PAK_VERSIONS)
+        raise PakError("pak_unreadable", f"no recognised pak footer (format 1 requires {expected})")
+    if variant not in SUPPORTED_PAK_VERSIONS:
+        raise PakError("unsupported_pak_version",
+                       f"{variant} is not allowed in format 1. Repack with V11.")
+    if footer[16]:
         raise PakError("encrypted_pak", "the pak index is encrypted")
-    if index_size > MAX_PAK_INDEX or index_offset + index_size > size:
-        raise PakError("pak_unreadable", "the pak index is out of bounds")
-    f.seek(index_offset)
-    r = _Reader(f.read(index_size))
+    index_offset, index_size = struct.unpack_from("<QQ", footer, 25)
+    end_of_data = size - footer_size
+    r = _read_pak_index(f, index_offset, index_size, footer[41:61], end_of_data)
     mount = r.fstring()
     count = r.u32()
     names, encrypted = [], False
-    if version < 10:
+    if variant == "V8B":
         for _ in range(count):
-            names.append(r.fstring())
-            encrypted |= bool(_legacy_entry(r, version) & 1)
+            name = r.fstring()
+            flags = _entry_flags(r)
+            if not flags & 2:
+                names.append(name)
+                encrypted |= bool(flags & 1)
     else:
         r.u64()                      # path hash seed
         if r.u32():
@@ -130,28 +158,37 @@ def list_pak(f, size):
         if not r.u32():
             raise PakError("pak_unreadable", "the pak has no full directory index, its files cannot be listed")
         fdi_offset, fdi_size = r.u64(), r.u64()
-        r.take(20)
+        digest = r.take(20)
         encoded = r.take(r.u32())
-        if fdi_size > MAX_PAK_INDEX or fdi_offset + fdi_size > size:
-            raise PakError("pak_unreadable", "the pak directory index is out of bounds")
-        f.seek(fdi_offset)
-        d = _Reader(f.read(fdi_size))
+        unencoded_flags = [_entry_flags(r) for _ in range(r.u32())]
+        d = _read_pak_index(f, fdi_offset, fdi_size, digest, end_of_data)
         for _ in range(d.u32()):
             folder = d.fstring()
             for _ in range(d.u32()):
                 name = d.fstring()
                 at_entry = d.i32()
-                if 0 <= at_entry <= len(encoded) - 4:
-                    encrypted |= bool(struct.unpack_from("<I", encoded, at_entry)[0] >> 22 & 1)
-                names.append((folder.lstrip("/") + name))
+                if at_entry == -(2 ** 31):  # deleted entry
+                    continue
+                if len(names) >= count:
+                    raise PakError("pak_unreadable", "the pak directory has more files than the main index")
+                if at_entry >= 0:
+                    if at_entry > len(encoded) - 4:
+                        raise PakError("pak_unreadable", "invalid encoded pak entry offset")
+                    encrypted |= bool(struct.unpack_from("<I", encoded, at_entry)[0] & (1 << 22))
+                else:
+                    num = -at_entry - 1
+                    if num >= len(unencoded_flags):
+                        raise PakError("pak_unreadable", "invalid unencoded pak entry offset")
+                    encrypted |= bool(unencoded_flags[num] & 1)
+                names.append(folder.removeprefix("/") + name)
     if encrypted:
         raise PakError("encrypted_pak", "files in the pak are encrypted")
     out = []
     for n in names:
         full = (mount + n).replace("\\", "/")
-        while full.startswith("../"):
-            full = full[3:]
-        out.append(full.lstrip("/"))
+        if full.startswith("../../../"):
+            full = full[9:]
+        out.append(full)
     return out
 
 
@@ -159,7 +196,7 @@ class Report:
     def __init__(self, path):
         self.path = path
         self.errors, self.warnings, self.notes = [], [], []
-        self.legacy = False
+        self.legacy = self.unsupported = False
 
     def error(self, code, msg): self.errors.append((code, msg))
     def warn(self, code, msg): self.warnings.append((code, msg))
@@ -171,6 +208,8 @@ class Report:
             return "invalid"
         if self.legacy:
             return "legacy"
+        if self.unsupported:
+            return "unsupported-format"
         return "valid-with-warnings" if self.warnings else "valid"
 
     def as_dict(self):
@@ -199,18 +238,27 @@ def split_list(value):
     return [p.strip() for p in value.split(",") if p.strip()]
 
 
-def parse_mod_dat(text, rep):
+def parse_mod_dat(text):
     fields = {}
-    for line in text.splitlines():
+    issues = []
+    for number, line in enumerate(text.splitlines(), start=1):
         s = line.strip()
-        if not s or s.startswith("#") or "=" not in s:
+        if not s or s.startswith("#"):
             continue
         key, _, value = s.partition("=")
         key = key.strip()
+        if not key or "=" not in s:
+            issues.append(("bad_mod_dat_line", f"line {number} is not a Key = Value entry"))
+            continue
         if key in fields:
-            rep.error("duplicate_key", f"{key} appears more than once in mod.dat")
+            issues.append(("duplicate_key", f"{key} appears more than once in mod.dat"))
         fields[key] = value.strip()
-    return fields
+    return fields, issues
+
+
+def has_relative_parts(path):
+    return all(part not in ("", ".", "..") and not re.match(r"[A-Za-z]:", part)
+               for part in path.split("/"))
 
 
 def check_entries(zf, rep):
@@ -226,20 +274,28 @@ def check_entries(zf, rep):
     names = []
     for info in infos:
         name = info.filename
+        if info.volume:
+            rep.error("unsupported_zip_volume", f"{name} belongs to another ZIP volume")
         if info.flag_bits & 0x1:
             rep.error("unsafe_entry", f"{name} is encrypted")
         norm = name.replace("\\", "/")
-        if norm.startswith("/") or re.match(r"^[A-Za-z]:", norm) or ".." in norm.split("/"):
+        if not has_relative_parts(norm.removesuffix("/") if info.is_dir() else norm):
             rep.error("unsafe_entry", f"{name} is not a safe relative path")
         if "\\" in name:
             rep.error("unsafe_entry", f"{name} uses a backslash as separator")
-        if info.is_dir():
-            continue
-        low = norm.lower()
-        if low in seen and seen[low] != norm:
-            rep.error("case_collision", f"{seen[low]} and {norm} differ only by case")
+        node = norm.removesuffix("/") if info.is_dir() else norm
+        low = node.casefold()
+        if low in seen:
+            prior = seen[low]
+            if prior == norm:
+                rep.error("duplicate_entry", f"{norm} occurs more than once")
+            elif prior.rstrip("/") == node:
+                rep.error("duplicate_entry", f"{prior} and {norm} name the same path")
+            else:
+                rep.error("case_collision", f"{prior} and {norm} differ only by case")
         seen[low] = norm
-        names.append(norm)
+        if not info.is_dir():
+            names.append(norm)
     return names
 
 
@@ -258,7 +314,7 @@ def check_content(names, rep):
             rep.error("contains_executable", f"{name}: programs and scripts are not allowed")
         elif low.endswith(ARCHIVE_EXT):
             rep.error("contains_archive", f"{name}: nested archives are not allowed")
-        if base in MANAGER_STATE and "/" not in low:
+        if base in MANAGER_STATE:
             rep.error("contains_manager_state", f"{name} belongs to a mod manager, not to the mod")
         check_game_path(low, name, rep)
         if low.endswith(".txt"):
@@ -272,7 +328,7 @@ def check_content(names, rep):
 def check_game_path(low, shown, rep):
     """A game file path, from the archive or from inside a pak."""
     base = low.rsplit("/", 1)[-1]
-    package = low.rsplit(".", 1)[0] if "." in base else low
+    package = low[:-len(base)] + base.partition(".")[0]
     if package in ROW_TABLES:
         rep.error("ships_row_datatable",
                   f"{shown}: shared game tables are built by the manager from rule files")
@@ -297,24 +353,66 @@ def check_paks(zf, names, rep):
         for path in files:
             low = posixpath.normpath(path).lower()
             shown = f"{name} > {path}"
-            if not low.startswith("wildlifec/"):
+            if not path.lower().startswith("wildlifec/") or not has_relative_parts(path):
                 rep.error("pak_outside_wildlifec", f"{shown}: files in a pak must be under WildLifeC/")
             elif low.endswith(EXEC_EXT):
                 rep.error("contains_executable", f"{shown}: programs and scripts are not allowed")
             elif low.endswith(ARCHIVE_EXT + IOSTORE_EXT):
                 rep.error("contains_archive", f"{shown}: archives are not allowed inside a pak")
+            if low.rsplit("/", 1)[-1] in MANAGER_STATE:
+                rep.error("contains_manager_state", f"{shown} belongs to a mod manager, not to the mod")
             check_game_path(low, shown, rep)
+
+
+def jpeg_size(data):
+    """Read the dimensions of a JPEG with a frame, scan header and end marker."""
+    if not data.startswith(b"\xff\xd8") or not data.endswith(b"\xff\xd9"):
+        return None
+    pos, dimensions = 2, None
+    while pos < len(data) - 2 and data[pos] == 0xFF:
+        pos += 1
+        while pos < len(data) and data[pos] == 0xFF:
+            pos += 1
+        if pos + 3 > len(data):
+            return None
+        marker = data[pos]
+        length = int.from_bytes(data[pos + 1:pos + 3], "big")
+        end = pos + 1 + length
+        if length < 2 or end > len(data) - 2:
+            return None
+        if marker in JPEG_FRAMES:
+            if length < 11 or length != 8 + 3 * data[pos + 8]:
+                return None
+            height, width = struct.unpack_from(">HH", data, pos + 4)
+            if not width or not height:
+                return None
+            dimensions = (width, height)
+        elif marker == 0xDA:
+            if length >= 8 and length == 6 + 2 * data[pos + 3] and end < len(data) - 2:
+                return dimensions
+            return None
+        pos = end
+    return None
+
+
+def check_icon(zf, names, rep):
+    if "icon.jpg" in names:
+        if zf.getinfo("icon.jpg").file_size > MAX_ICON_BYTES:
+            rep.error("unsafe_entry", "icon.jpg exceeds the validator's size limit")
+        else:
+            size = jpeg_size(zf.read("icon.jpg"))
+            if size is None:
+                rep.error("bad_icon", "icon.jpg must be a JPEG image")
+            elif size[0] != size[1] or min(size) < 512:
+                rep.warn("icon_dimensions", "a square icon of at least 512 × 512 pixels is recommended")
+    if any(n != "icon.jpg" and re.fullmatch(r"icon\.(jpe?g|png|webp)", n, re.IGNORECASE) for n in names):
+        rep.warn("icon_name", "only icon.jpg is used as the format 1 icon")
 
 
 def check_fields(fields, names, builds, rep):
     for key in REQUIRED:
         if key not in fields or (not fields[key] and key not in MAY_BE_EMPTY):
             rep.error("mod_dat_missing_key", f"{key} is required")
-    if fields.get("FormatVersion") and not fields["FormatVersion"].isdigit():
-        rep.error("bad_format_version", "FormatVersion must be an integer")
-    elif fields.get("FormatVersion", "1") != "1":
-        rep.note("newer_format", f"made for format {fields['FormatVersion']}, checked as format 1")
-
     mod_id = fields.get("ModID", "")
     if not mod_id:
         rep.warn("no_mod_id", "no ModID: applications cannot follow this mod's updates by identifier")
@@ -322,12 +420,14 @@ def check_fields(fields, names, builds, rep):
         rep.warn("unconventional_mod_id",
                  f'"{mod_id}" is not a version 4 UUID: readers ignore it, as if ModID were empty')
     version = fields.get("ModVersion", "")
-    if version and not VERSION_RE.match(version):
+    if version and not VERSION_RE.fullmatch(version):
         rep.error("bad_mod_version", f'"{version}" must be three numbers, for example 1.0.0')
 
     supported = split_list(fields.get("SupportedWLVersions", ""))
-    if "All" in supported and len(supported) > 1:
-        rep.warn("all_with_builds", "All already covers every build")
+    if not supported and fields.get("SupportedWLVersions"):
+        rep.error("empty_list", "SupportedWLVersions must contain at least one item")
+    elif "All" in supported and supported != ["All"]:
+        rep.error("all_with_builds", "All must be the sole value of SupportedWLVersions")
     elif supported != ["All"]:
         if builds is None:
             rep.note("builds_not_checked", "build names were not checked against the public list")
@@ -337,6 +437,8 @@ def check_fields(fields, names, builds, rep):
                     rep.warn("unknown_build", f"{b} is not in the public build list")
 
     categories = [c.lower() for c in split_list(fields.get("Categories", ""))]
+    if not categories and fields.get("Categories"):
+        rep.error("empty_list", "Categories must contain at least one item")
     for c in categories:
         if c not in CATEGORIES:
             rep.warn("unknown_category", f'"{c}" is not a known category, readers treat it as Other')
@@ -344,57 +446,79 @@ def check_fields(fields, names, builds, rep):
     if not has_rules and any(c in NEED_RULES for c in categories):
         rep.warn("no_rule_file", "this category normally needs a rule file (.txt) in AutoMod/")
 
+    characters = split_list(fields.get("Characters", ""))
+    if "All" in characters and characters != ["All"]:
+        rep.error("all_with_characters", "All must be the sole value of Characters")
+
     for key in ("Dependencies", "Incompatibilities"):
         for item in split_list(fields.get(key, "")):
             if not MOD_ID_RE.match(item):
                 rep.warn("bad_reference", f'{key}: "{item}" is not a ModID (version 4 UUID), readers ignore it')
 
-    icons = [n for n in names if "/" not in n and n.lower().startswith("icon.")]
-    if any(n != "icon.jpg" for n in icons):
-        rep.warn("icon_name", "the icon must be named icon.jpg")
-
 
 def validate(path, builds=None):
     rep = Report(path)
-    if not zipfile.is_zipfile(path):
-        rep.error("not_a_zip", "not a ZIP archive")
-        return rep
-    with zipfile.ZipFile(path) as zf:
-        names = check_entries(zf, rep)
-        if "mod.dat" not in names:
-            rep.error("missing_mod_dat", "mod.dat must be at the root of the archive")
-            return rep
-        info = zf.getinfo("mod.dat")
-        if info.file_size > MAX_MOD_DAT:
-            rep.error("unsafe_entry", "mod.dat is too large")
-            return rep
-        raw = zf.read("mod.dat")
-    if raw.startswith(b"\xef\xbb\xbf"):
-        rep.warn("bom", "mod.dat starts with a BOM, save it as UTF-8 without BOM")
-        raw = raw[3:]
     try:
-        text = raw.decode("utf-8")
+        with zipfile.ZipFile(path) as zf:
+            _validate_zip(zf, builds, rep)
+    except zipfile.BadZipFile as exc:
+        rep.error("not_a_zip", f"invalid ZIP archive: {exc}")
+    except (OSError, EOFError, NotImplementedError, RuntimeError, UnicodeError, zlib.error) as exc:
+        rep.error("archive_unreadable", f"could not read archive: {exc}")
+    return rep
+
+
+def _validate_zip(zf, builds, rep):
+    names = check_entries(zf, rep)
+    if rep.errors:
+        return
+    if "mod.dat" not in names:
+        rep.error("missing_mod_dat", "mod.dat must be at the root of the archive")
+        return
+    info = zf.getinfo("mod.dat")
+    if info.file_size > MAX_MOD_DAT:
+        rep.error("unsafe_entry", "mod.dat is too large")
+        return
+    raw = zf.read(info)
+    bom = raw.startswith(b"\xef\xbb\xbf")
+    try:
+        text = raw.decode("utf-8-sig")
     except UnicodeDecodeError:
         rep.error("bad_encoding", "mod.dat is not UTF-8")
-        return rep
-    fields = parse_mod_dat(text, rep)
-
-    if "FormatVersion" not in fields:
-        # Legacy mod: accepted as is, only archive safety can make it invalid.
+        return
+    fields, issues = parse_mod_dat(text)
+    version = fields.get("FormatVersion")
+    if version is None:
         rep.legacy = True
         rep.note("legacy", "no FormatVersion: read as a legacy mod")
-        return rep
+        return
+    if not FORMAT_VERSION_RE.fullmatch(version):
+        rep.error("bad_format_version", "FormatVersion must be a positive decimal integer without leading zeros")
+        return
+    if version != "1":
+        rep.unsupported = True
+        rep.note("newer_format", f"made for format {version}, this validator only checks format 1")
+        return
 
+    if bom:
+        rep.error("bom", "save mod.dat as UTF-8 without BOM")
+    rep.errors.extend(issues)
+    unsupported = [entry.filename for entry in zf.infolist()
+                   if entry.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)]
+    if unsupported:
+        for name in unsupported:
+            rep.error("unsupported_zip_compression", f"{name}: use stored or deflate compression")
+        return
     check_content(names, rep)
-    with zipfile.ZipFile(path) as zf:
-        check_paks(zf, names, rep)
+    check_paks(zf, names, rep)
+    check_icon(zf, names, rep)
     check_fields(fields, names, builds, rep)
-    return rep
 
 
 def fetch_builds(url=BUILDS_URL, timeout=10):
     try:
-        with urllib.request.urlopen(url, timeout=timeout) as resp:
+        request = urllib.request.Request(url, headers={"User-Agent": "WildLifeModFormatValidator/1.0"})
+        with urllib.request.urlopen(request, timeout=timeout) as resp:
             data = json.load(resp)
         return {b["name"] for b in data["builds"]}
     except Exception:
@@ -418,7 +542,9 @@ def main(argv=None):
             for label, items in (("ERROR", r.errors), ("WARNING", r.warnings), ("NOTE", r.notes)):
                 for code, msg in items:
                     print(f"  {label:8} {code}: {msg}")
-    return 1 if any(r.errors for r in reports) else 0
+    if any(r.errors for r in reports):
+        return 1
+    return 2 if any(r.unsupported for r in reports) else 0
 
 
 if __name__ == "__main__":

@@ -2,10 +2,33 @@
 
 Changes to the Wild Life Mod Format and to this repository.
 
-The format has a version ([`FormatVersion`](docs/guides/mod-dat.md#formatversion)). While format 1 is a draft, its rules can still change; each draft is
-listed here. Once format 1 is final, only additions that older readers can ignore will be made to it.
+The format has a version ([`FormatVersion`](docs/guides/mod-dat.md#formatversion)). The prototype drafts
+are recorded here. Format 1 now permits additions that older readers can ignore, with incompatible changes
+requiring a new format version.
 
 ## Format 1
+
+### Approved — 2026-12-18
+
+- Minervha approved the draft 7 convention, with `FormatVersion = 1`. The package rules are unchanged.
+- The reference validator and sample files cover the approved rules.
+
+### Draft 7 — 2026-12-17
+
+- Format 1 accepts only V8B, V10 and V11 paks. V11 is recommended for new packages.
+- Tests on Wild Life build `2026.09.25_Shipping_Full_Build_1` confirmed loading of the same mod with V8B,
+  V10 and V11. V8A was ignored and V9 caused a startup crash. The validator rejects these variants with
+  `unsupported_pak_version`.
+- `FormatVersion = 1` and the handling of legacy archives remain as defined in the previous draft.
+
+### Draft 6 — 2026-12-17
+
+- The prototype keeps `FormatVersion = 1` across drafts. Published legacy mods without that key keep their layout.
+- The validator distinguishes V8A and V8B and checks pak index checksums. The examples exercise V8A with Zlib,
+  plus V8B, V9, V10 and V11.
+- The validator checks ZIP compression, the JPEG header, metadata syntax and list rules. It reports an unknown
+  future format separately and identifies itself when fetching the public build list.
+- The guides separate package checks, manager support and tests in the game. `Tattoo` is a recognised category.
 
 ### Draft 5 — 2026-12-17
 

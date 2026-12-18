@@ -6,7 +6,7 @@
 
 - Every release of the game has a **build name**, such as `2026.09.25_Shipping_Full_Build_1`.
 - A mod lists the builds it was **tested on**. One public list gives the names everyone uses.
-- A build that is not listed means **"not tested", not "broken"**: warn the player, **never block**.
+- If a known installed build is absent from the mod's list, warn the player and allow them to continue.
 
 ## Why builds matter
 
@@ -60,11 +60,12 @@ SupportedWLVersions = 2026.09.25_Shipping_Full_Build_1
 
 1. Next to the game's executable, open `Manifest_UFSFiles_Win64.txt`.
 2. Find the line of `WildLifeC/Content/Paks/WildLifeC-Windows.pak`. It ends with a timestamp.
-3. Take its date. The installed build is the build of the list whose name starts with that date.
-4. If the file is missing, fall back to the modification date of the executable.
+3. If its date matches exactly one build name, use that as a candidate.
+4. If the file is missing, the modification date of the executable can serve as a hint. Ask the player to choose
+   or report the build as unknown if you cannot resolve it.
 
-Two builds can share a date (a test build and a full build, for example). The date alone cannot tell them apart;
-the full timestamp of that line can. It is not yet part of the public build list.
+Two builds can share a date. An exact match by the line's full timestamp requires reference timestamps, which
+the public list does not expose. For a creator, the installed build alone does not establish a test result.
 
 ## Comparing
 
@@ -72,7 +73,8 @@ the full timestamp of that line can. It is not yet part of the public build list
 |---|---|---|
 | `All` | anything | Compatible |
 | a list containing the installed build name | | Compatible |
-| a list without it | | **Warning**: "not tested on your build" |
+| a list without it | a known build | **Warning**: "not tested on your build" |
+| a list | unknown | Unknown: report that the installed build could not be determined |
 | unreadable or empty (legacy mod) | | Unknown: say nothing, or a discreet note |
 
 Compare by exact equality, item by item. Do not block installation: most mods keep working across builds, and a

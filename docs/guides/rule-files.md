@@ -75,7 +75,8 @@ Skin: <asset path>, <asset name>
 ```
 
 Kinds: `Hair`, `Beard`, `Skin`, `PubicHair`, `Eyes`, `EyeLiner`, `EyeShadow`, `Lipstick`, `Tanlines`.
-`Hair` takes four values, the others two.
+Each takes an asset path and name. Minervha's table builder also reads a physics path and name as the third
+and fourth values for `Hair` when supplied.
 
 ### `Tattoo`
 

@@ -35,7 +35,7 @@ Incompatibilities =
 | Lists | Values separated by `,`. An item cannot contain a comma |
 | Case | Keys are case-sensitive: `ModName`, not `modname` |
 | Order | Free. Writers should use the order shown above |
-| Empty values | Write the key anyway, with nothing after `=` |
+| Empty values | Keep required keys. Only `Characters` can be empty among those keys |
 
 ## The keys
 
@@ -43,8 +43,9 @@ Incompatibilities =
 
 **Required.** `1`.
 
-It tells readers which rules the file follows. A mod without it is a *legacy* mod: still accepted, but held to no
-rule.
+It tells readers which rules the file follows. Use `1` for the approved Format 1 convention. Older archives
+without this key are *legacy* and still need a readable
+ZIP and root `mod.dat`. See [reader rules](../../spec/wild-life-mod-format-1.md#5-reader-rules).
 
 ### `ModID`
 
@@ -90,8 +91,7 @@ SupportedWLVersions = 2026.06.15_Shipping_Full_Build_1,2026.09.25_Shipping_Full_
 ```
 
 Copy the names from the [public build list](game-builds.md#the-public-build-list): see [Game builds](game-builds.md). List only builds you really tested.
-A player on another build gets a warning, not a refusal. Use `All` only for a mod that truly does not depend on the
-build.
+A player on another known build gets a warning. Use `All` on its own for a mod that truly does not depend on the build.
 
 ### `ModURL`
 
@@ -106,8 +106,8 @@ build.
 | `Outfit` | `Hair` | `Beard` |
 | `Skin` | `Pubic Hair` | `Eyes` |
 | `Eyeliner` | `Eyeshadow` | `Lipstick` |
-| `Tanlines` | `Fur` | `Audio` |
-| `Character` | `Other` | |
+| `Tanlines` | `Tattoo` | `Fur` |
+| `Audio` | `Character` | `Other` |
 
 Case does not matter. A value that is not in the list is read as `Other`.
 

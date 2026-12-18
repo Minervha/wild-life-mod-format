@@ -2,8 +2,8 @@
 
 **An open, documented format for Wild Life mods: the `.mod` file.**
 
-One mod, one file, readable by every [mod manager](docs/reference/glossary.md). Creators publish once. Players pick the application they like.
-Applications compete on what they do for players, not on which files they can open.
+The goal is to let creators publish one file for any [mod manager](docs/reference/glossary.md) that implements
+the convention.
 
 ![A file explorer window showing the content of BlackDress.mod: the AutoMod and Paks folders, icon.jpg and mod.dat.](docs/assets/mod-structure.svg)
 
@@ -30,7 +30,8 @@ A `.mod` is a plain ZIP archive. You can make one with a pak tool, any ZIP tool 
 
 ## The format in one minute
 
-- **A ZIP with a pak inside.** The game files travel in a `.pak` in `Paks/`, ready for the game and still checkable.
+- **A ZIP with a pak inside.** The game files travel in a `.pak` in `Paks/`. Format 1 accepts V8B, V10 and
+  V11. V11 is recommended for new packages.
 - **[`mod.dat`](docs/guides/mod-dat.md)** describes the mod in plain `Key = Value` lines.
 - **[`ModID`](docs/guides/mod-id-and-updates.md)** is a random [UUID](docs/guides/mod-id-and-updates.md#how-to-get-one) that never changes: it is how applications recognise an update.
 - **[`SupportedWLVersions`](docs/guides/mod-dat.md#supportedwlversions)** lists the [exact game builds](docs/guides/game-builds.md) the mod was tested on. A build that is not listed is a
@@ -40,7 +41,9 @@ A `.mod` is a plain ZIP archive. You can make one with a pak tool, any ZIP tool 
 
 ## Status
 
-Format 1 is a **draft**, open for review. No released mod manager reads it yet. See the [changelog](CHANGELOG.md).
+Format 1 was approved by Minervha on 2026-12-18. Archives declare `FormatVersion = 1`. Record the repository
+commit when testing an implementation. Minervha Studio 1.2.8 implements Format 1. Check the current available
+release and whether your target manager supports the convention. See the [changelog](CHANGELOG.md).
 The format can evolve with the needs of the community: see [how to propose a change](CONTRIBUTING.md).
 Proposed by Minervha and discussed with other mod manager authors.
 

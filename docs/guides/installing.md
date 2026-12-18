@@ -33,7 +33,11 @@ under `WildLifeC/`. Two ways to install, both valid:
 A pak can be listed without unpacking it: read its index to check what a mod replaces before installing it. A format 1
 pak is never encrypted, so its index is always readable.
 
+Check the [pak version](../../spec/wild-life-mod-format-1.md#33-pak-files) before copying it into the game.
+Format 1 accepts V8B, V10 and V11. V8A and V9 must be repacked in V11 before they can be distributed as format 1.
+
 A legacy mod (no `FormatVersion`) may carry loose files under `WildLifeC/` instead: pack them yourself.
+Its old paks may also need conversion before mounting in the game.
 
 ## Rule files and shared tables
 
@@ -45,8 +49,9 @@ mod may ship its own copy of them. Instead:
    root in older mods: read both places. See [Rule files](rule-files.md).
 3. Pack the resulting tables.
 
-The tables a mod must never ship are listed in the [specification, section 3.1](../../spec/wild-life-mod-format-1.md).
-If a mod ships one anyway, refuse it or drop those files: applying it would erase every other mod's entries.
+The [specification lists the shared tables](../../spec/wild-life-mod-format-1.md#31-merged-row-tables).
+An archive that ships one fails validation. An installer may refuse it or report that it filtered out the
+conflicting files before installation.
 
 ## Assets-only mods
 
@@ -62,14 +67,20 @@ Such a mod usually **replaces files of the game**. That is legitimate, and worth
 | Situation | What to do |
 |---|---|
 | Two enabled mods provide the same path under `WildLifeC/` | Only one wins. Tell the player which |
+| Two paks use the same filename | Keep their installed paths distinct and track each pak by mod, so updating or removing one leaves the other intact |
+| Two rules target the same row of a shared table | Apply a consistent merge order and report which entry takes effect |
 | A mod lists another in [`Incompatibilities`](mod-dat.md#incompatibilities) | Do not enable both silently |
 | A mod lists a missing mod in [`Dependencies`](mod-dat.md#dependencies) | Report it. Installing it automatically is your choice |
-| The installed build is not in [`SupportedWLVersions`](mod-dat.md#supportedwlversions) | Warn. Never block |
+| A known installed build is absent from [`SupportedWLVersions`](mod-dat.md#supportedwlversions) | Warn and let the player continue |
+
+The package format leaves merge order and asset precedence to the manager. Make their effects visible to the
+player, including when a conflict changes after a mod is disabled.
 
 ## After a game update
 
-The [shared tables](../../spec/wild-life-mod-format-1.md#31-merged-row-tables) changed. Rebuild your merged tables from the new build's tables and repack. The mods themselves
-do not need to be reinstalled.
+Use the new build's [shared tables](../../spec/wild-life-mod-format-1.md#31-merged-row-tables) to rebuild the
+merged pak. Reuse existing mod paks where they still work. If a mod needs new cooked files, install the corrected
+release when the creator has tested it.
 
 ## Your own state
 
@@ -78,8 +89,8 @@ them into the `.mod`.
 
 ## Converting to an internal format
 
-Fine, as long as no key of [`mod.dat`](mod-dat.md) is lost, including the ones you do not use: the mod must be exportable back
-unchanged.
+Preserve all metadata keys and their values when you re-export a mod, including keys your application does not
+understand. ZIP byte layout, metadata spacing and key order may change.
 
 ---
 

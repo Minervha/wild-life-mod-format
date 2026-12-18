@@ -27,8 +27,9 @@ as it is not encrypted, its list of files can still be checked. See
 [Design decisions](../design-decisions.md).
 
 **I only have an old `.pak`. Can it become a `.mod`?**
-Yes, if it is not encrypted: put it in `Paks/`, write a [`mod.dat`](../guides/mod-dat.md), zip. If it only replaces or adds files, it
-needs no rule file. See [Scenarios](../scenarios.md).
+Check its version, readable directory index, encryption and paths against the
+[pak rules](../../spec/wild-life-mod-format-1.md#33-pak-files). Repack it if it contains shared tables. If the
+mod adds entries to those tables, provide the rules in `AutoMod/`. See [Scenarios](../scenarios.md).
 
 **Do I need a `ModID`?**
 No, but without it applications cannot recognise your updates. It takes ten seconds to generate. See
@@ -56,11 +57,13 @@ No. Treat the `ModID` as empty and install the mod.
 Ignore them, and keep them if you rewrite [`mod.dat`](../guides/mod-dat.md).
 
 **Can I convert a `.mod` to my own internal format?**
-Yes, as long as no key of `mod.dat` is lost and the mod can be exported back unchanged.
+Yes. When exporting again, keep the metadata keys and values, including unknown keys. The ZIP representation
+and text formatting can change.
 
 **How do I know my reader is correct?**
-Run it against the [sample files](../../spec/examples/) and compare with [`expected.tsv`](../../spec/examples/expected.tsv).
+Compare your validator with [`expected.tsv`](../../spec/examples/expected.tsv) for the structural
+[sample files](../../spec/examples/). Also try real mods and inspect the files and rules the reader keeps.
 
 **Is a matching `ModID` enough to replace an installed mod?**
-No. A `ModID` can be copied. Accept updates from the source the mod came from. See
-[ModID and updates](../guides/mod-id-and-updates.md).
+A `ModID` can be copied. Prefer the original source or a library that binds UUIDs to their first publisher's account.
+See [ModID and updates](../guides/mod-id-and-updates.md).

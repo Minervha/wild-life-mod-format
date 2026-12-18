@@ -17,8 +17,8 @@ Attach the smallest `mod.dat` that shows the problem. Do not attach paid or priv
 
 1. Open an issue that states **the problem**, not only the solution: who is blocked, in which situation.
 2. Say what the change costs: which existing mods or readers would be affected.
-3. If the change can be an optional key that older readers ignore, it can be added to format 1. If older readers
-   cannot ignore it, it belongs to a future `FormatVersion`.
+3. Record the repository commit under review. Optional keys can be added to Format 1, and incompatible
+   changes require a new format version.
 
 A change to the format is made of four parts, in the same pull request:
 

@@ -4,12 +4,12 @@
 
 **In short**
 
-- Validate, then publish the `.mod` file as it is. **The same file works for every manager that supports format 1**.
+- Validate the archive and test it in each manager and game build you plan to support.
 - To update: same [`ModID`](mod-id-and-updates.md), higher [`ModVersion`](mod-dat.md#modversion).
 - **After a game update**: test, add the [build name](game-builds.md), publish again.
 
-> **Format 1 is a draft.** No released mod manager reads it yet: a format 1 mod may not install today. Until your
-> mod manager supports it, keep publishing your mods as you do now.
+> **Check manager support.** Before publishing a Format 1 mod, verify that the available releases of your
+> target managers support the convention.
 
 ## Before you publish
 
@@ -30,17 +30,17 @@
 | [`ModID`](mod-id-and-updates.md) is your own [UUID](mod-id-and-updates.md#how-to-get-one), the same as in your previous version | Otherwise players get a duplicate instead of an update |
 | [`ModVersion`](mod-dat.md#modversion) is higher than the last one you published | Otherwise applications see nothing new |
 | Every build in [`SupportedWLVersions`](mod-dat.md#supportedwlversions) is one you tested | Players trust this line |
-| Game files in one pak, in `Paks/`; no program, no other archive | The format forbids anything else |
+| At least one pak directly in `Paks/` | One pak per mod is recommended. Programs and nested archives are forbidden |
 | No copy of the game's [shared tables](../../spec/wild-life-mod-format-1.md#31-merged-row-tables) | It would erase other mods' content. Use a [rule file](rule-files.md) |
-| An outfit, hair or character has its rule file | Otherwise it installs but never appears |
+| Each new entry in a shared table has a usable rule | Install it and verify that the entry appears in the game |
 
 ## Where to publish
 
 Anywhere. A `.mod` is a self-contained file: a site, a Discord message, a shared folder.
 
 A site that supports the format can do more with it: show the right builds, offer updates, list what your mod
-needs. Such a site may write into the [`mod.dat`](mod-dat.md) of the distributed file, for example to add a [`ModID`](mod-id-and-updates.md) when yours is
-empty. Download your own mod afterwards and keep that `ModID` for your next version.
+needs. Such a site may add a [`ModID`](mod-id-and-updates.md) when yours is empty, while preserving the other
+metadata. Download the published file and keep its UUID for later releases from all sources.
 
 ## Publishing an update
 

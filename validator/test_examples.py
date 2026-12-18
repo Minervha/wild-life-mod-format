@@ -16,9 +16,18 @@ for line in (EXAMPLES / "expected.tsv").read_text(encoding="utf-8").splitlines()
     name, expected = line.split("\t")
     rep = validate(str(EXAMPLES / name), BUILDS)
     verdict, _, code = expected.partition(":")
-    ok = rep.verdict == verdict and (not code or code in [c for c, _ in rep.errors])
+    failure_codes = [c for c, _ in rep.errors]
+    warnings = [c for c, _ in rep.warnings]
+    notes = [c for c, _ in rep.notes]
+    if verdict == "valid-with-warnings":
+        matches = warnings == code.split(",")
+    elif verdict == "invalid":
+        matches = code in failure_codes
+    else:
+        matches = not code or code in notes
+    ok = rep.verdict == verdict and matches
     failures += not ok
-    got = rep.verdict + ("".join(f" {c}" for c, _ in rep.errors + rep.warnings))
+    got = " ".join([rep.verdict, *failure_codes, *warnings, *notes])
     print(f"{'ok  ' if ok else 'FAIL'} {name:36} expected {expected:34} got {got}")
 
 print(f"\n{failures} failure(s)")

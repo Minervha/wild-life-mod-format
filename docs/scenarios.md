@@ -26,7 +26,8 @@ and tell the player which one is applied ([spec 3.2](../spec/wild-life-mod-forma
 
 ## I only have an old `.pak`
 
-Put it in `Paks/`, write a [`mod.dat`](guides/mod-dat.md), zip. It must not be encrypted. If the pak only replaces or adds files,
+First check the [pak rules](../spec/wild-life-mod-format-1.md#33-pak-files). If it qualifies, put it in `Paks/`,
+write a [`mod.dat`](guides/mod-dat.md), and zip. If the pak only replaces or adds files,
 the result is an [assets-only](../spec/wild-life-mod-format-1.md#32-mods-without-rule-files) mod and needs no [rule file](guides/rule-files.md). A pak that ships the game's [merged row tables](../spec/wild-life-mod-format-1.md#31-merged-row-tables) must be
 repacked without them: those tables are forbidden ([spec 3.1](../spec/wild-life-mod-format-1.md#31-merged-row-tables)) and its entries must be written as rules instead.
 
@@ -42,7 +43,8 @@ same mod, so that players get the update instead of a duplicate ([spec 4.2](../s
 
 ## My mod has no `ModID`, or one that is not a UUID
 
-It installs and works everywhere. Applications cannot follow its updates by identifier ([spec 4.2](../spec/wild-life-mod-format-1.md#42-modid)). To fix it,
+Readers can install it as far as the rest of the package and game content allow. Applications cannot follow
+its updates by identifier ([spec 4.2](../spec/wild-life-mod-format-1.md#42-modid)). To fix it,
 generate a [UUID](guides/mod-id-and-updates.md#how-to-get-one) once and keep it. A publishing site may add one for you.
 
 ## Someone reuses my `ModID`

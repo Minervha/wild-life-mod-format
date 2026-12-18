@@ -2,14 +2,14 @@
 
 > **For:** mod creators · **You need:** your cooked game files, a pak tool, a text editor, a ZIP tool
 
-> **Format 1 is a draft.** No released mod manager reads it yet: a format 1 mod may not install today. Until your
-> mod manager supports it, keep publishing your mods as you do now.
+> **Check manager support.** Use a release that supports Format 1 when packaging, installing and testing
+> your archive.
 
 **In short**
 
 - A `.mod` **is a ZIP** with a [`mod.dat`](../guides/mod-dat.md) text file and your game files packed in a `.pak`.
-- You write `mod.dat` **once**, then only its version changes.
-- The [validator](../../validator/) tells you if anything is wrong **before a player finds out**.
+- Keep your `ModID` when you update the contents or metadata of the same mod.
+- The [validator](../../validator/) checks how you packaged the mod. Test the result in a compatible manager and in the game.
 
 This page assumes your files are already cooked: the `.uasset` and `.uexp` files produced by Unreal Engine.
 
@@ -26,7 +26,8 @@ repak pack --version V11 MyOutfit_P
 ```
 
 It writes `MyOutfit_P.pak` next to the folder, with the mount point `../../../` the game expects. UnrealPak (Unreal
-Engine 5.4) can make the pak too. Whatever the tool, the pak must not be encrypted.
+Engine 5.4) can make the pak too. Use V11 (the recommended version). V8B and V10 are also allowed.
+Keep its full directory index and leave encryption off. See the [pak rules](../../spec/wild-life-mod-format-1.md#33-pak-files).
 
 ## 2. Make the folder
 
@@ -36,7 +37,7 @@ Put the pak in a folder named `Paks/`.
 
 ## 3. Write `mod.dat`
 
-Create a text file named `mod.dat`, saved as **UTF-8**:
+Create a text file named `mod.dat`, saved as **UTF-8 without BOM**:
 
 ```
 FormatVersion = 1
@@ -65,8 +66,8 @@ Three values deserve attention:
 A rule file tells a mod manager about something new: "this is an outfit for Maya, here are its meshes". It is a `.txt` file,
 placed in a folder named `AutoMod/` next to [`mod.dat`](../guides/mod-dat.md). A mod can have several.
 
-- **Outfits, hair, skins, make-up, tattoos, characters** need one. See [Rule files](../guides/rule-files.md).
-- **A mod that only replaces or adds files** (an interface, textures, sounds) needs **none**.
+- **A mod that adds entries to the shared tables** needs rules. See [Rule files](../guides/rule-files.md).
+- **A mod that only replaces or adds files** (an interface, textures, sounds) ships no rules.
 
 ## 5. Zip it
 
@@ -88,8 +89,8 @@ python wlmod_validate.py MyOutfit.mod
 VALID                MyOutfit.mod
 ```
 
-An `ERROR` must be fixed. A `WARNING` does not stop your mod from installing, but read it: it usually points at a
-real mistake. Every message is explained in [Validator messages](../reference/validator-codes.md).
+Fix each `ERROR` and review each `WARNING`. Use a manager that supports Format 1 to verify that the mod appears
+and works in the game. Every diagnostic is explained in [Validator messages](../reference/validator-codes.md).
 
 ## You are done
 

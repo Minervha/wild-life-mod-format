@@ -40,7 +40,7 @@ collide in practice.
 | Use | How |
 |---|---|
 | **Updates** | Same `ModID`, higher [`ModVersion`](mod-dat.md#modversion): a newer version of the same mod |
-| **No duplicates** | The same mod installed twice, from two places, is recognised as one |
+| **Duplicate detection** | A matching UUID identifies a candidate duplicate. Use provenance before replacing a copy |
 | **Dependencies** | A mod names the mods it needs by their `ModID` |
 | **Surviving renames** | Name, author and file name can change freely |
 | **A shared reference** | A site, a manager and another manager all mean the same mod |
@@ -51,8 +51,8 @@ collide in practice.
 
 | The mod has | What happens |
 |---|---|
-| A version 4 UUID | Everything above works |
-| An empty `ModID` | The mod installs and works. Applications cannot follow it by identifier |
+| A version 4 UUID | Applications can track versions and apply their source policy |
+| An empty `ModID` | Applications can install it and may track updates by another means |
 | Something else (`MyMod`, `author.name`…) | Read as empty. Never an error |
 
 **An application never refuses to install a mod because of its `ModID`.** It may follow such a mod by its own
