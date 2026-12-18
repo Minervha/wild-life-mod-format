@@ -27,6 +27,8 @@ MOD_ID_RE = re.compile(  # a version 4 UUID
     r"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$", re.IGNORECASE)
 VERSION_RE = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
 FORMAT_VERSION_RE = re.compile(r"[1-9][0-9]*")
+MALFORMED_FORMAT_VERSION_RE = re.compile(
+    r"^[ \t]*FormatVersion(?:[ \t]+[^=\n]*|[ \t]*:[^\n]*)?[ \t]*$", re.MULTILINE)
 CATEGORIES = {"outfit", "hair", "beard", "skin", "pubic hair", "eyes", "eyeliner",
               "eyeshadow", "lipstick", "tanlines", "tattoo", "fur", "audio", "character", "other"}
 NEED_RULES = CATEGORIES - {"audio", "other"}
@@ -253,6 +255,11 @@ def parse_mod_dat(text):
         if key in fields:
             issues.append(("duplicate_key", f"{key} appears more than once in mod.dat"))
         fields[key] = value.strip()
+    # A malformed explicit declaration must fail format validation, even if
+    # a permissive metadata reader would otherwise classify the mod as legacy.
+    normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+    if "FormatVersion" not in fields and MALFORMED_FORMAT_VERSION_RE.search(normalized):
+        fields["FormatVersion"] = ""
     return fields, issues
 
 

@@ -204,6 +204,11 @@ EXPECTED = {
     "invalid-empty-categories.mod": "invalid:empty_list",
     "invalid-metadata-line.mod": "invalid:bad_mod_dat_line",
     "invalid-format-version.mod": "invalid:bad_format_version",
+    "invalid-format-version-colon.mod": "invalid:bad_format_version",
+    "invalid-format-version-bare.mod": "invalid:bad_format_version",
+    "invalid-format-version-space.mod": "invalid:bad_format_version",
+    "invalid-format-version-colon-equals.mod": "invalid:bad_format_version",
+    "legacy-format-version-note.mod": "legacy",
     "invalid-zip-compression.mod": "invalid:unsupported_zip_compression",
     "unsupported-future-format.mod": "unsupported-format:newer_format",
     "warning-tattoo-without-rules.mod": "valid-with-warnings:no_rule_file",
@@ -257,6 +262,16 @@ write("invalid-mixed-characters.mod", but(FULL, Characters="Maya,All"))
 write("invalid-empty-categories.mod", but(FULL, Categories=" , ,"))
 write("invalid-metadata-line.mod", FULL, extra={"mod.dat": dat(FULL) + "not an entry\n"})
 write("invalid-format-version.mod", but(FULL, FormatVersion="0"))
+legacy_fields = but(FULL, FormatVersion=None)
+for name, declaration in {
+    "invalid-format-version-colon.mod": "FormatVersion: 1\n",
+    "invalid-format-version-bare.mod": "\tFormatVersion\t\r\n",
+    "invalid-format-version-space.mod": "FormatVersion 1\n",
+    "invalid-format-version-colon-equals.mod": "FormatVersion: = 1\n",
+    "legacy-format-version-note.mod": "# FormatVersion: 1\nFormatVersionHint = 1\n",
+}.items():
+    write(name, legacy_fields, extra={"mod.dat": declaration + dat(legacy_fields),
+          ROOT_RULE: RULE_TEXT, ASSET: b"placeholder"}, drop=(RULE, PAK))
 write("invalid-zip-compression.mod", FULL, compression=zipfile.ZIP_BZIP2)
 write("unsupported-future-format.mod", but(FULL, FormatVersion="2"), drop=(RULE, PAK))
 write("warning-tattoo-without-rules.mod", but(FULL, Categories="Tattoo", Characters=""), drop=(RULE,))

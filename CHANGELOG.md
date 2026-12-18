@@ -12,6 +12,8 @@ requiring a new format version.
 
 - Minervha approved the draft 7 convention, with `FormatVersion = 1`. The package rules are unchanged.
 - The reference validator and sample files cover the approved rules.
+- The validator rejects malformed explicit `FormatVersion` declarations, including missing equals signs,
+  with `bad_format_version`. Packages without the key remain legacy.
 
 ### Draft 7 — 2026-12-17
 

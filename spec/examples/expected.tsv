@@ -35,6 +35,11 @@ invalid-mixed-characters.mod	invalid:all_with_characters
 invalid-empty-categories.mod	invalid:empty_list
 invalid-metadata-line.mod	invalid:bad_mod_dat_line
 invalid-format-version.mod	invalid:bad_format_version
+invalid-format-version-colon.mod	invalid:bad_format_version
+invalid-format-version-bare.mod	invalid:bad_format_version
+invalid-format-version-space.mod	invalid:bad_format_version
+invalid-format-version-colon-equals.mod	invalid:bad_format_version
+legacy-format-version-note.mod	legacy
 invalid-zip-compression.mod	invalid:unsupported_zip_compression
 unsupported-future-format.mod	unsupported-format:newer_format
 warning-tattoo-without-rules.mod	valid-with-warnings:no_rule_file
