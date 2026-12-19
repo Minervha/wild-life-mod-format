@@ -301,12 +301,12 @@ are in the [documentation](../docs/index.md).
 
 ## 8. Evolution
 
-The community can propose changes. The prototype keeps `FormatVersion = 1` across drafts and revisions.
-Use the draft number or repository commit to identify a prototype revision because its rules can change. The
-Oodle revision keeps FormatVersion 1. Packages from the earlier Zlib-based draft must be repacked with Oodle,
+The community can propose changes. All prototype drafts used `FormatVersion = 1`. The approved Format 1
+convention includes the Oodle revision of 2026-12-19. Use the repository commit to identify the revision tested.
+Packages from the earlier Zlib-based draft must be repacked with Oodle,
 preserving their `ModID` and increasing `ModVersion` for a new release. Older `.mod` packages without
 `FormatVersion` remain legacy.
 
-- After format 1 is final, new optional keys can be added: old readers ignore them.
+- New optional keys can be added to Format 1: old readers ignore them.
 - A change that old readers cannot ignore requires `FormatVersion = 2` and a new document.
 - A manager converting to its own internal format MUST NOT lose the keys of `mod.dat`.

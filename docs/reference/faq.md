@@ -13,8 +13,8 @@ discussed in the open, see [CONTRIBUTING](../../CONTRIBUTING.md).
 
 **Can the format change?**
 Yes. It can **evolve with the needs of the community**, and anyone can
-[propose a change](../../CONTRIBUTING.md). The prototype retains FormatVersion 1 during its revisions.
-Once the convention is final, incompatible changes require a new version. See the
+[propose a change](../../CONTRIBUTING.md). The approved Format 1 convention includes the Oodle revision.
+New optional keys can be added to Format 1. Incompatible changes require a new version. See the
 [specification, section 8](../../spec/wild-life-mod-format-1.md#8-evolution).
 
 **Do I need a specific application or website?**

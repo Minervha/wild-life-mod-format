@@ -3,10 +3,14 @@
 Changes to the Wild Life Mod Format and to this repository.
 
 The format has a version ([`FormatVersion`](docs/guides/mod-dat.md#formatversion)). Its prototype drafts and
-approved revisions are recorded here. Once the convention is final, optional additions may be made within
-Format 1 and incompatible changes require a new format version.
+approved revisions are recorded here. Optional additions may be made within the approved Format 1.
+Incompatible changes require a new format version.
 
 ## Format 1
+
+### Documentation clarification — 2026-12-19
+
+- Clarified that the approved Oodle revision is Format 1 and future incompatible changes require a new format version. Package rules and validator behaviour are unchanged.
 
 ### Oodle revision — 2026-12-19
 
