@@ -1,6 +1,6 @@
 # Wild Life Mod Format 1
 
-**Status:** Format 1, approved by Minervha on 2026-12-18. Archives use `FormatVersion = 1`.
+**Status:** Format 1, approved by Minervha on 2026-12-18, Oodle revision on 2026-12-19. Archives use `FormatVersion = 1`.
 **Scope:** how a Wild Life mod is packaged and described, so that any mod manager can read the same file.
 
 The key words MUST, MUST NOT, SHOULD and MAY are used as in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119).
@@ -109,16 +109,25 @@ Every pak of a mod MUST:
   and contain no empty, `.` or `..` component or drive prefix. Check the directory and shared-table paths
   without regard to case.
 
-Its files SHOULD be uncompressed or compressed with Zlib, which UnrealPak and repak both read. A manager MAY install
-the paks as they are, or unpack them to merge or filter their files: that is its choice.
+Writers SHOULD use Oodle compression. A compressed entry MUST use Oodle. Uncompressed entries are valid,
+including a pak that contains only uncompressed entries. Zlib and other pak compression methods are excluded
+from format 1. This restriction applies to the inner pak, independent of the ZIP compression allowed in section 2.
 
-Tools that make a conforming pak include UnrealPak (Unreal Engine 5.4) and repak (`repak pack --version V11`).
+Each of the five 32-byte compression name slots in the pak footer MUST be either all zero bytes (unused) or
+the ASCII name `Oodle` followed by zero padding. An entry with method index 0 is stored uncompressed. Any other
+method index MUST refer to one of the declared Oodle slots, numbered 1 to 5 in footer order. This applies to
+the sequential entries used by V8B and to both encoded and unencoded entries used by V10 and V11. Other named
+methods in the footer are invalid even if no entry references them.
+
+A manager MAY install the paks as they are, or unpack them to merge or filter their files. Its unpacking tool
+MUST support Oodle to read all conforming paks. Use repak with Oodle support (`repak pack --version V11
+--compression Oodle`) or UnrealPak (Unreal Engine 5.4) configured to produce a conforming Oodle pak.
 V8A and V8B both store the number 8 in the pak footer. Readers must distinguish their layouts. V8B has five
 compression name slots in the footer and a four-byte compression index in each sequential entry. V8A has
 four name slots and a one-byte compression index.
 
-V8A and V9 are excluded from format 1. Convert an existing pak of either variant to V11 before packaging a
-format 1 mod.
+V8A and V9 are excluded from format 1. Repack an existing pak of either variant, or one using a different codec,
+with V11 and Oodle before packaging a format 1 mod.
 
 ## 4. `mod.dat`
 
@@ -226,8 +235,8 @@ These rules are what keeps the format durable.
    - `ModVersion`, `SupportedWLVersions` may be missing or free-form; a value that cannot be read is "unknown";
    - `SupportedWLVersions = All Versions` means `All`; an engine version such as `UE5.4` means "unknown";
    - the rule files are at the root;
-   - the game files are loose under `WildLifeC/`, or in paks. Check their game compatibility before installing
-     legacy paks directly. Convert unsupported pak versions if needed;
+   - the game files are loose under `WildLifeC/`, or in paks. Legacy paks may use older codecs such as Zlib.
+     Check their game compatibility before installing them directly. Convert unsupported pak versions if needed;
    - the icon may be `icon.png`, `icon.jpeg` or `icon.webp`;
    - `Dependencies` and `Incompatibilities` may hold mod names instead of `ModID`s.
 4. **Dependencies:** a missing dependency SHOULD be reported to the player. Whether the manager blocks or installs
@@ -292,9 +301,11 @@ are in the [documentation](../docs/index.md).
 
 ## 8. Evolution
 
-The community can propose changes. The prototype keeps `FormatVersion = 1` across drafts. Use the draft
-number or repository commit to identify a prototype revision because its rules can change. Releases of
-the convention begin once format 1 is final. Older `.mod` packages without `FormatVersion` remain legacy.
+The community can propose changes. The prototype keeps `FormatVersion = 1` across drafts and revisions.
+Use the draft number or repository commit to identify a prototype revision because its rules can change. The
+Oodle revision keeps FormatVersion 1. Packages from the earlier Zlib-based draft must be repacked with Oodle,
+preserving their `ModID` and increasing `ModVersion` for a new release. Older `.mod` packages without
+`FormatVersion` remain legacy.
 
 - After format 1 is final, new optional keys can be added: old readers ignore them.
 - A change that old readers cannot ignore requires `FormatVersion = 2` and a new document.

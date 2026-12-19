@@ -57,6 +57,10 @@ The game files are in **paks**, in the `Paks/` folder. Install them as they are,
 needs the files: see [Installing mods](../guides/installing.md). A legacy mod may still carry loose files under
 `WildLifeC/`.
 
+Use the [pak rules](../../spec/wild-life-mod-format-1.md#33-pak-files) to check the version, compression names
+and entry method indices. Format 1 accepts Oodle as its only compression codec and also accepts stored entries.
+An unpacking tool needs Oodle support. Legacy packages may use earlier codecs such as Zlib.
+
 Rule files are the `.txt` files in [`AutoMod/`](../guides/rule-files.md). Older mods keep them at the root: **read both places**.
 
 ## 6. Check your reader

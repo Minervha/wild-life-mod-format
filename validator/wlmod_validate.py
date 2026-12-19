@@ -100,10 +100,33 @@ class _Reader:
         return self.take(n).decode("utf-8", "replace").rstrip("\0")
 
 
-def _entry_flags(r):
+def _oodle_slots(footer):
+    # Supported variants have five zero-padded, 32-byte compression name
+    # slots. Their position matters: method 0 is stored, method n uses slot n.
+    slots = set()
+    for number in range(1, 6):
+        start = 61 + (number - 1) * 32
+        name = footer[start:start + 32].rstrip(b"\0")
+        if not name:
+            continue
+        if name != b"Oodle":
+            raise PakError("unsupported_pak_compression",
+                           "format 1 only accepts Oodle compression. Repack with V11/Oodle.")
+        slots.add(number)
+    return slots
+
+
+def _check_compression_method(method, slots):
+    if method and method not in slots:
+        raise PakError("unsupported_pak_compression",
+                       f"pak compression method {method} does not refer to an Oodle slot. Repack with V11/Oodle.")
+
+
+def _entry_flags(r, slots):
     """Read the flags of an unencoded FPakEntry."""
     r.take(24)                       # offset, size, uncompressed size
     method = r.u32()
+    _check_compression_method(method, slots)
     r.take(20)                       # SHA-1
     if method:
         r.take(16 * r.u32())         # compression blocks
@@ -140,6 +163,7 @@ def list_pak(f, size):
                        f"{variant} is not allowed in format 1. Repack with V11.")
     if footer[16]:
         raise PakError("encrypted_pak", "the pak index is encrypted")
+    slots = _oodle_slots(footer)
     index_offset, index_size = struct.unpack_from("<QQ", footer, 25)
     end_of_data = size - footer_size
     r = _read_pak_index(f, index_offset, index_size, footer[41:61], end_of_data)
@@ -149,7 +173,7 @@ def list_pak(f, size):
     if variant == "V8B":
         for _ in range(count):
             name = r.fstring()
-            flags = _entry_flags(r)
+            flags = _entry_flags(r, slots)
             if not flags & 2:
                 names.append(name)
                 encrypted |= bool(flags & 1)
@@ -162,7 +186,7 @@ def list_pak(f, size):
         fdi_offset, fdi_size = r.u64(), r.u64()
         digest = r.take(20)
         encoded = r.take(r.u32())
-        unencoded_flags = [_entry_flags(r) for _ in range(r.u32())]
+        unencoded_flags = [_entry_flags(r, slots) for _ in range(r.u32())]
         d = _read_pak_index(f, fdi_offset, fdi_size, digest, end_of_data)
         for _ in range(d.u32()):
             folder = d.fstring()
@@ -176,7 +200,9 @@ def list_pak(f, size):
                 if at_entry >= 0:
                     if at_entry > len(encoded) - 4:
                         raise PakError("pak_unreadable", "invalid encoded pak entry offset")
-                    encrypted |= bool(struct.unpack_from("<I", encoded, at_entry)[0] & (1 << 22))
+                    bits = struct.unpack_from("<I", encoded, at_entry)[0]
+                    _check_compression_method((bits >> 23) & 0x3f, slots)
+                    encrypted |= bool(bits & (1 << 22))
                 else:
                     num = -at_entry - 1
                     if num >= len(unencoded_flags):

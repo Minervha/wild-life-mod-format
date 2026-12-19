@@ -33,11 +33,13 @@ under `WildLifeC/`. Two ways to install, both valid:
 A pak can be listed without unpacking it: read its index to check what a mod replaces before installing it. A format 1
 pak is never encrypted, so its index is always readable.
 
-Check the [pak version](../../spec/wild-life-mod-format-1.md#33-pak-files) before copying it into the game.
-Format 1 accepts V8B, V10 and V11. V8A and V9 must be repacked in V11 before they can be distributed as format 1.
+Check the [pak version and compression](../../spec/wild-life-mod-format-1.md#33-pak-files) before copying it
+into the game. Format 1 accepts V8B, V10 and V11 with Oodle as its only compression codec. Uncompressed entries
+are allowed. Use V11/Oodle when repacking V8A, V9 or a pak using Zlib for distribution as format 1.
+Any tool that unpacks format 1 needs an Oodle decoder.
 
-A legacy mod (no `FormatVersion`) may carry loose files under `WildLifeC/` instead: pack them yourself.
-Its old paks may also need conversion before mounting in the game.
+A legacy mod (no `FormatVersion`) may carry loose files under `WildLifeC/` or paks using older codecs such as
+Zlib. Its old paks may need conversion before mounting in the game.
 
 ## Rule files and shared tables
 

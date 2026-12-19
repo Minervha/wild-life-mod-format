@@ -13,7 +13,8 @@ discussed in the open, see [CONTRIBUTING](../../CONTRIBUTING.md).
 
 **Can the format change?**
 Yes. It can **evolve with the needs of the community**, and anyone can
-[propose a change](../../CONTRIBUTING.md). An evolution must not break the mods that already exist: see the
+[propose a change](../../CONTRIBUTING.md). The prototype retains FormatVersion 1 during its revisions.
+Once the convention is final, incompatible changes require a new version. See the
 [specification, section 8](../../spec/wild-life-mod-format-1.md#8-evolution).
 
 **Do I need a specific application or website?**
@@ -27,9 +28,15 @@ as it is not encrypted, its list of files can still be checked. See
 [Design decisions](../design-decisions.md).
 
 **I only have an old `.pak`. Can it become a `.mod`?**
-Check its version, readable directory index, encryption and paths against the
-[pak rules](../../spec/wild-life-mod-format-1.md#33-pak-files). Repack it if it contains shared tables. If the
-mod adds entries to those tables, provide the rules in `AutoMod/`. See [Scenarios](../scenarios.md).
+Check its version, compression, readable directory index, encryption and paths against the
+[pak rules](../../spec/wild-life-mod-format-1.md#33-pak-files). Repack it with V11/Oodle if it uses an
+excluded version or codec. Remove shared tables before repacking. If the mod adds entries to those tables,
+provide the rules in `AutoMod/`. See [Scenarios](../scenarios.md).
+
+**Do I need Oodle to package a mod?**
+Oodle is the required codec whenever a Format 1 pak uses compression. A pak may also contain stored entries.
+Use a pak tool with Oodle support, such as repak, to compress the assets. The outer `.mod` remains a ZIP file.
+Earlier Format 1 packages using Zlib need repacking. Legacy archives without `FormatVersion` remain supported.
 
 **Do I need a `ModID`?**
 No, but without it applications cannot recognise your updates. It takes ten seconds to generate. See

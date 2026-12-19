@@ -2,11 +2,21 @@
 
 Changes to the Wild Life Mod Format and to this repository.
 
-The format has a version ([`FormatVersion`](docs/guides/mod-dat.md#formatversion)). The prototype drafts
-are recorded here. Format 1 now permits additions that older readers can ignore, with incompatible changes
-requiring a new format version.
+The format has a version ([`FormatVersion`](docs/guides/mod-dat.md#formatversion)). Its prototype drafts and
+approved revisions are recorded here. Once the convention is final, optional additions may be made within
+Format 1 and incompatible changes require a new format version.
 
 ## Format 1
+
+### Oodle revision — 2026-12-19
+
+- Following Lucky's feedback, Oodle is the only permitted compression codec inside Format 1 paks. Writers
+  should use V11/Oodle. Uncompressed entries are valid.
+- The reference validator checks compression names and entry method indices for V8B, V10 and V11 and reports
+  `unsupported_pak_compression` for disallowed codecs or invalid method indices. Real repak samples cover Oodle,
+  Zlib, stored entries, and invalid index references.
+- Minervha retained `FormatVersion = 1` for the revision. Repack the previous Format 1 Zlib archives and
+  keep their `ModID`. Packages without `FormatVersion` remain legacy, including those using Zlib internally.
 
 ### Approved — 2026-12-18
 

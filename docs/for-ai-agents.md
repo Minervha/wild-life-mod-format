@@ -50,8 +50,11 @@ Rules you must not break:
 - Game files are in .pak files directly in Paks/ (match the folder name in any case). Format 1
   allows Unreal Engine pak versions V8B, V10 and V11. Writers should use V11. Every pak must
   be unencrypted, with its full directory index, holding only files under WildLifeC/.
-  Reject V8A and V9 in format 1. Check the version before installing a pak directly.
-- Legacy mods (no FormatVersion) may still carry loose files under WildLifeC/: accept them.
+  Oodle is the only allowed pak compression codec. Uncompressed entries are allowed. Validate the
+  declared compression slots and entry method indices (sequential, encoded and unencoded). Reject
+  V8A, V9, Zlib and other codecs in format 1. Check both version and compression before installing
+  a pak directly. An unpacking tool must support Oodle.
+- Legacy mods (no FormatVersion) may still carry loose files under WildLifeC/ or paks using Zlib: accept them.
 - Rule files are the .txt files directly in AutoMod/ (match the folder name in any case). Also read
   .txt files at the root: older mods keep them there.
 - Rule files are optional. A mod without any is assets-only: install its paks and change no
@@ -95,9 +98,10 @@ target mod manager that supports Format 1.
 What to produce:
 - A ZIP archive renamed to .mod, with mod.dat at its top level and my cooked game files packed in
   one pak, Paks/<ModName>_P.pak, at the exact path they have in the game under WildLifeC/.
-  Make the pak with repak (repak pack --version V11) or UnrealPak: use V11 where possible (V8B
-  and V10 are also allowed), uncompressed
-  or Zlib, no encryption, full directory index, mount point ../../../.
+  Make the pak with repak (repak pack --version V11 --compression Oodle) or UnrealPak configured to
+  write a conforming Oodle pak. Use V11 where possible (V8B and V10 are also allowed). Uncompressed
+  entries are permitted, Oodle is the only accepted pak compression codec. No encryption, full
+  directory index, mount point ../../../.
 - A mod.dat in UTF-8 without BOM with: FormatVersion = 1, ModID, ModName, ModAuthor, ModVersion,
   SupportedWLVersions, ModURL, Categories, Characters, Dependencies, Incompatibilities.
 

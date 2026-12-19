@@ -27,8 +27,11 @@ The validator reads pak indexes and JPEG headers. It does not decode all pak pay
 or render images. Its limits are 20,000 ZIP entries, 8 GiB total declared uncompressed ZIP size, a 200:1 overall
 expansion ratio, 1 MiB for `mod.dat`, 20 MiB for `icon.jpg` and 64 MiB per pak index.
 
-For format 1, the accepted pak versions are V8B, V10 and V11. New packages should use V11.
-`unsupported_pak_version` is returned for V8A or V9.
+For format 1, the accepted pak versions are V8B, V10 and V11. New packages should use V11/Oodle.
+`unsupported_pak_version` is returned for V8A or V9. `unsupported_pak_compression` is returned if the
+compression name slots declare another codec or if an entry references an invalid slot. Uncompressed
+entries are accepted. The validator checks the indices without an Oodle library. Its result does not
+prove the payload can be decoded.
 
 ## For app developers
 

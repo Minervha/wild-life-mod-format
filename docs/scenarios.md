@@ -27,7 +27,8 @@ and tell the player which one is applied ([spec 3.2](../spec/wild-life-mod-forma
 ## I only have an old `.pak`
 
 First check the [pak rules](../spec/wild-life-mod-format-1.md#33-pak-files). If it qualifies, put it in `Paks/`,
-write a [`mod.dat`](guides/mod-dat.md), and zip. If the pak only replaces or adds files,
+write a [`mod.dat`](guides/mod-dat.md), and zip. If it uses Zlib or another excluded codec, or an unsupported
+pak version, unpack it and repack it with V11/Oodle. If the pak only replaces or adds files,
 the result is an [assets-only](../spec/wild-life-mod-format-1.md#32-mods-without-rule-files) mod and needs no [rule file](guides/rule-files.md). A pak that ships the game's [merged row tables](../spec/wild-life-mod-format-1.md#31-merged-row-tables) must be
 repacked without them: those tables are forbidden ([spec 3.1](../spec/wild-life-mod-format-1.md#31-merged-row-tables)) and its entries must be written as rules instead.
 
@@ -65,6 +66,12 @@ Leave [`Characters`](guides/mod-dat.md#characters) empty: the mod targets no exi
 
 No [`FormatVersion`](guides/mod-dat.md#formatversion) means *legacy*: accept it, use [`ModID`](guides/mod-id-and-updates.md) only if it is a [UUID](guides/mod-id-and-updates.md#how-to-get-one), and treat
 unreadable versions as unknown ([spec 5](../spec/wild-life-mod-format-1.md#5-reader-rules)).
+
+## My earlier Format 1 mod has a Zlib pak
+
+Unpack the assets and repack with `repak pack --version V11 --compression Oodle`, preserving the game paths,
+AutoMod rules and metadata. Keep the same [`ModID`](guides/mod-id-and-updates.md) and raise `ModVersion`
+when publishing the replacement. `FormatVersion` stays `1`. Check the package with the current validator.
 
 ## An application uses its own internal package
 

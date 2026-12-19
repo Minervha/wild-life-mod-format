@@ -1,11 +1,15 @@
 """Build the sample .mod files of Wild Life Mod Format 1 next to this script.
 
-The rule files and assets are placeholders. The paks exercise the accepted
-versions and the excluded V8A and V9 variants.
-Run: python build_examples.py
+The rule files and assets are placeholders. The paks exercise supported
+versions, Oodle compression and excluded codecs/variants.
+Run: python build_examples.py --repak path/to/repak
 """
+import argparse
 import hashlib
+import shutil
 import struct
+import subprocess
+import tempfile
 import zipfile
 import zlib
 from pathlib import Path
@@ -80,19 +84,24 @@ def pak_footer(version, offset, index, compression, encrypted=False):
     return footer + compression
 
 
-def make_pak(files, encrypted=False, version=11):
+def make_pak(files, encrypted=False, version=11, unencoded=False):
     """An Unreal Engine V10 or V11 pak with a full directory index.
 
     files: {path under the mount point: bytes}. With encrypted=True the index is
     flagged as encrypted (and left readable): enough for a structural sample.
     """
     data, encoded, offsets = b"", b"", {}
+    unencoded_entries = []
     for path, content in files.items():
         sha = hashlib.sha1(content).digest()
         header = struct.pack("<QQQI", 0, len(content), len(content), 0) + sha + struct.pack("<BI", 0, 0)
-        offsets[path] = len(encoded)
-        # Encoded entry: offset, uncompressed size and size fit in 32 bits, no compression.
-        encoded += struct.pack("<III", 0xE0000000, len(data), len(content))
+        if unencoded:
+            offsets[path] = -len(unencoded_entries) - 1
+            unencoded_entries.append(struct.pack("<Q", len(data)) + header[8:])
+        else:
+            offsets[path] = len(encoded)
+            # Encoded entry: offset, uncompressed size and size fit in 32 bits, no compression.
+            encoded += struct.pack("<III", 0xE0000000, len(data), len(content))
         data += header + content
     folders = {}
     for path in files:
@@ -106,16 +115,78 @@ def make_pak(files, encrypted=False, version=11):
             fdi += fstring(name) + struct.pack("<i", offsets[path])
     index_offset = len(data)
     head = fstring("../../../") + struct.pack("<IQI", len(files), 0, 0)  # entries, hash seed, no path hash index
-    index_size = len(head) + 4 + 8 + 8 + 20 + 4 + len(encoded) + 4
+    index_size = len(head) + 4 + 8 + 8 + 20 + 4 + len(encoded) + 4 + sum(map(len, unencoded_entries))
     fdi_offset = index_offset + index_size
     index = head + struct.pack("<IQQ", 1, fdi_offset, len(fdi)) + hashlib.sha1(fdi).digest()
-    index += struct.pack("<I", len(encoded)) + encoded + struct.pack("<I", 0)
+    index += struct.pack("<I", len(encoded)) + encoded + struct.pack("<I", len(unencoded_entries))
+    index += b"".join(unencoded_entries)
     assert len(index) == index_size
     footer = pak_footer(version, index_offset, index, bytes(32 * 5), encrypted)
     return data + index + fdi + footer
 
 
-GAME_PAK = make_pak({ASSET: b"placeholder"})
+def repak_paks(repak):
+    """Use a real Oodle encoder rather than synthetic compressed payloads."""
+    out = {}
+    with tempfile.TemporaryDirectory(prefix="wlmod-examples-") as temp_dir:
+        root = Path(temp_dir)
+        source = root / "source"
+        asset = source / ASSET
+        asset.parent.mkdir(parents=True)
+        asset.write_bytes(b"placeholder asset\n" * 1024)
+        for version in ("V8B", "V10", "V11"):
+            for codec in ("Oodle", "Zlib"):
+                target = root / f"{version}-{codec}.pak"
+                subprocess.run([repak, "pack", "--quiet", "--version", version, "--compression", codec,
+                                "--mount-point", "../../../", str(source), str(target)], check=True)
+                out[(version, codec)] = target.read_bytes()
+                # The sample must actually exercise a compressed entry.
+                assert out[(version, codec)][-160:-128].rstrip(b"\0") == codec.encode("ascii")
+    return out
+
+
+def with_compression_slot(pak, slot, name):
+    data = bytearray(pak)
+    offset = len(data) - 160 + 32 * (slot - 1)
+    data[offset:offset + 32] = name.ljust(32, b"\0")
+    return bytes(data)
+
+
+def with_entry_method(pak, version, method, unencoded=False):
+    """Corrupt one actual entry index while retaining a valid index checksum."""
+    data = bytearray(pak)
+    footer = len(data) - 221
+    offset, size = struct.unpack_from("<QQ", data, footer + 25)
+    mount_length = struct.unpack_from("<i", data, offset)[0]
+    pos = offset + 4 + mount_length + 4  # mount and file count
+    if version == "V8B":
+        path_length = struct.unpack_from("<i", data, pos)[0]
+        pos += 4 + path_length + 24
+        struct.pack_into("<I", data, pos, method)
+    else:
+        pos += 8  # path hash seed
+        has_path_hash = struct.unpack_from("<I", data, pos)[0]
+        pos += 4 + (36 if has_path_hash else 0)
+        pos += 4 + 36  # full directory index present, offset, length, SHA-1
+        encoded_size = struct.unpack_from("<I", data, pos)[0]
+        pos += 4
+        if unencoded:
+            pos += encoded_size + 4 + 24  # encoded entries, unencoded count, offsets/sizes
+            struct.pack_into("<I", data, pos, method)
+        else:
+            bits = struct.unpack_from("<I", data, pos)[0]
+            struct.pack_into("<I", data, pos, (bits & ~(0x3f << 23)) | (method << 23))
+    data[footer + 41:footer + 61] = hashlib.sha1(data[offset:offset + size]).digest()
+    return bytes(data)
+
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--repak", default=shutil.which("repak"), help="repak CLI with Oodle support (or on PATH)")
+args = parser.parse_args()
+if not args.repak:
+    parser.error("--repak is needed to regenerate the compressed pak samples")
+CODEC_PAKS = repak_paks(str(Path(shutil.which(args.repak) or args.repak).resolve()))
+GAME_PAK = CODEC_PAKS[("V11", "Oodle")]
 
 
 def dat(fields):
@@ -190,7 +261,20 @@ EXPECTED = {
     "invalid-v8a-zlib.mod": "invalid:unsupported_pak_version",
     "invalid-v8a-raw.mod": "invalid:unsupported_pak_version",
     "valid-v8b.mod": "valid",
-    "valid-v8b-zlib.mod": "valid",
+    "valid-v8b-oodle.mod": "valid",
+    "valid-v10-oodle.mod": "valid",
+    "valid-v11-stored.mod": "valid",
+    "valid-v11-unencoded.mod": "valid",
+    "invalid-v8b-zlib.mod": "invalid:unsupported_pak_compression",
+    "invalid-v10-zlib.mod": "invalid:unsupported_pak_compression",
+    "invalid-v11-zlib.mod": "invalid:unsupported_pak_compression",
+    "invalid-pak-unused-codec.mod": "invalid:unsupported_pak_compression",
+    "invalid-pak-codec-name.mod": "invalid:unsupported_pak_compression",
+    "invalid-v8b-compression-index.mod": "invalid:unsupported_pak_compression",
+    "invalid-v10-compression-index.mod": "invalid:unsupported_pak_compression",
+    "invalid-v11-empty-compression-slot.mod": "invalid:unsupported_pak_compression",
+    "invalid-v11-unencoded-compression-index.mod": "invalid:unsupported_pak_compression",
+    "legacy-zlib-pak.mod": "legacy",
     "invalid-v9.mod": "invalid:unsupported_pak_version",
     "invalid-v9-zlib.mod": "invalid:unsupported_pak_version",
     "valid-v10.mod": "valid",
@@ -243,8 +327,21 @@ write("invalid-v8a-zlib.mod", FULL, extra={PAK: make_legacy_pak(
 write("invalid-v8a-raw.mod", FULL, extra={PAK: make_legacy_pak(
     {ASSET: b"placeholder"}, 8, short_compression=True)})
 write("valid-v8b.mod", FULL, extra={PAK: make_legacy_pak({ASSET: b"placeholder"}, 8)})
-write("valid-v8b-zlib.mod", FULL, extra={PAK: make_legacy_pak(
-    {ASSET: b"placeholder" * 20}, 8, compressed=True)})
+write("valid-v8b-oodle.mod", FULL, extra={PAK: CODEC_PAKS[("V8B", "Oodle")]})
+write("valid-v10-oodle.mod", FULL, extra={PAK: CODEC_PAKS[("V10", "Oodle")]})
+write("valid-v11-stored.mod", FULL, extra={PAK: make_pak({ASSET: b"placeholder"})})
+raw_unencoded = make_pak({ASSET: b"placeholder"}, unencoded=True)
+write("valid-v11-unencoded.mod", FULL, extra={PAK: raw_unencoded})
+for version in ("V8B", "V10", "V11"):
+    write(f"invalid-{version.lower()}-zlib.mod", FULL, extra={PAK: CODEC_PAKS[(version, "Zlib")]})
+write("invalid-pak-unused-codec.mod", FULL, extra={PAK: with_compression_slot(GAME_PAK, 5, b"Gzip")})
+write("invalid-pak-codec-name.mod", FULL, extra={PAK: with_compression_slot(GAME_PAK, 1, b"oodle")})
+write("invalid-v8b-compression-index.mod", FULL, extra={PAK: with_entry_method(CODEC_PAKS[("V8B", "Oodle")], "V8B", 6)})
+write("invalid-v10-compression-index.mod", FULL, extra={PAK: with_entry_method(CODEC_PAKS[("V10", "Oodle")], "V10", 63)})
+write("invalid-v11-empty-compression-slot.mod", FULL, extra={PAK: with_entry_method(GAME_PAK, "V11", 2)})
+write("invalid-v11-unencoded-compression-index.mod", FULL, extra={PAK: with_entry_method(raw_unencoded, "V11", 6, unencoded=True)})
+write("legacy-zlib-pak.mod", but(FULL, FormatVersion=None), extra={ROOT_RULE: RULE_TEXT,
+    PAK: CODEC_PAKS[("V11", "Zlib")]}, drop=(RULE,))
 write("invalid-v9.mod", FULL, extra={PAK: make_legacy_pak({ASSET: b"placeholder"}, 9)})
 write("invalid-v9-zlib.mod", FULL, extra={PAK: make_legacy_pak(
     {ASSET: b"placeholder" * 20}, 9, compressed=True)})

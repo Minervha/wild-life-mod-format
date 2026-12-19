@@ -43,8 +43,8 @@ Incompatibilities =
 
 **Required.** `1`.
 
-It tells readers which rules the file follows. Use `1` for the approved Format 1 convention. Older archives
-without this key are *legacy* and still need a readable
+It tells readers which rules the file follows. Use `1` for the approved Format 1 convention, including the
+Oodle revision. Older archives without this key are *legacy* and still need a readable
 ZIP and root `mod.dat`. See [reader rules](../../spec/wild-life-mod-format-1.md#5-reader-rules).
 
 ### `ModID`

@@ -38,8 +38,9 @@ An error makes the mod `invalid`.
 
 | Code | Meaning | Fix |
 |---|---|---|
-| `unsupported_pak_version` | A recognised pak version (V8A or V9) is excluded from format 1 | Unpack and repack with V11 |
-| `pak_unreadable` | A pak cannot be listed. The footer, supported version, index layout, checksum or entry offsets could be wrong | Rebuild it with UnrealPak or `repak pack --version V11` |
+| `unsupported_pak_version` | A recognised pak version (V8A or V9) is excluded from format 1 | Unpack and repack with V11/Oodle |
+| `unsupported_pak_compression` | A pak declares a codec other than Oodle or an entry refers to an absent or invalid compression slot | Unpack and repack with `repak pack --version V11 --compression Oodle` |
+| `pak_unreadable` | A pak cannot be listed. The footer, supported version, index layout, checksum or entry offsets could be wrong | Rebuild it with UnrealPak or `repak pack --version V11 --compression Oodle` |
 | `encrypted_pak` | A pak, or files in it, are encrypted | Rebuild it without encryption |
 | `empty_pak` | A pak holds no file | Rebuild it from your game files |
 | `pak_outside_wildlifec` | A file in a pak is not under `WildLifeC/` | Pack only the `WildLifeC/` folder, with the mount point `../../../` |

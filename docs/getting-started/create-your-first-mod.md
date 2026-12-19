@@ -19,14 +19,15 @@ Make a folder named after your mod, ending with `_P`, for example `MyOutfit_P`. 
 in a `WildLifeC/` folder that mirrors the game: a file the game reads at `WildLifeC/Content/Mods/MyOutfit/…` goes at
 `MyOutfit_P/WildLifeC/Content/Mods/MyOutfit/…`. Then pack that folder into **one pak**.
 
-With [repak](https://github.com/trumank/repak):
+With [repak](https://github.com/trumank/repak) and its Oodle support:
 
 ```
-repak pack --version V11 MyOutfit_P
+repak pack --version V11 --compression Oodle MyOutfit_P
 ```
 
 It writes `MyOutfit_P.pak` next to the folder, with the mount point `../../../` the game expects. UnrealPak (Unreal
-Engine 5.4) can make the pak too. Use V11 (the recommended version). V8B and V10 are also allowed.
+Engine 5.4) can make a conforming Oodle pak too. V11 is the recommended version. V8B and V10 are also allowed.
+Oodle is the only accepted compression codec inside the pak. A pak may also contain uncompressed entries.
 Keep its full directory index and leave encryption off. See the [pak rules](../../spec/wild-life-mod-format-1.md#33-pak-files).
 
 ## 2. Make the folder

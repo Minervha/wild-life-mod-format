@@ -31,7 +31,7 @@ A `.mod` is a plain ZIP archive. You can make one with a pak tool, any ZIP tool 
 ## The format in one minute
 
 - **A ZIP with a pak inside.** The game files travel in a `.pak` in `Paks/`. Format 1 accepts V8B, V10 and
-  V11. V11 is recommended for new packages.
+  V11. V11 with Oodle compression is recommended for new packages. Stored entries are also allowed.
 - **[`mod.dat`](docs/guides/mod-dat.md)** describes the mod in plain `Key = Value` lines.
 - **[`ModID`](docs/guides/mod-id-and-updates.md)** is a random [UUID](docs/guides/mod-id-and-updates.md#how-to-get-one) that never changes: it is how applications recognise an update.
 - **[`SupportedWLVersions`](docs/guides/mod-dat.md#supportedwlversions)** lists the [exact game builds](docs/guides/game-builds.md) the mod was tested on. A build that is not listed is a
@@ -41,9 +41,10 @@ A `.mod` is a plain ZIP archive. You can make one with a pak tool, any ZIP tool 
 
 ## Status
 
-Format 1 was approved by Minervha on 2026-12-18. Archives declare `FormatVersion = 1`. Record the repository
-commit when testing an implementation. Minervha Studio 1.2.8 implements Format 1. Check the current available
-release and whether your target manager supports the convention. See the [changelog](CHANGELOG.md).
+Format 1 was approved by Minervha on 2026-12-18 and revised to use Oodle on 2026-12-19. Archives declare
+`FormatVersion = 1`. Record the repository commit when testing an implementation. Check the available release
+of your target manager for support of this revision. Earlier Format 1 paks using Zlib need to be repacked.
+See the [changelog](CHANGELOG.md).
 The format can evolve with the needs of the community: see [how to propose a change](CONTRIBUTING.md).
 Proposed by Minervha and discussed with other mod manager authors.
 

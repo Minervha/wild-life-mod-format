@@ -31,6 +31,7 @@
 | [`ModVersion`](mod-dat.md#modversion) is higher than the last one you published | Otherwise applications see nothing new |
 | Every build in [`SupportedWLVersions`](mod-dat.md#supportedwlversions) is one you tested | Players trust this line |
 | At least one pak directly in `Paks/` | One pak per mod is recommended. Programs and nested archives are forbidden |
+| Paks use V11/Oodle where possible | Format 1 allows only Oodle-compressed or stored entries. Repack Zlib archives before publishing |
 | No copy of the game's [shared tables](../../spec/wild-life-mod-format-1.md#31-merged-row-tables) | It would erase other mods' content. Use a [rule file](rule-files.md) |
 | Each new entry in a shared table has a usable rule | Install it and verify that the entry appears in the game |
 

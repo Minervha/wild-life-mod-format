@@ -30,9 +30,14 @@ packed.
   `2026.09.25_Shipping_Full_Build_1`, the same mod loaded with those three versions. V8A failed to load
   its assets with or without Zlib. V9 triggered a startup assertion about the unsupported frozen-index version.
   The earlier draft 6 accepted both. An older pak of either variant needs to be repacked before packaging as format 1.
+- The Oodle revision (2026-12-19) permits only Oodle for compressed pak entries. Lucky recommended it for
+  compression ratio and speed. A local comparison of three real mods using repak 0.2.3 found 4.5–13.2% smaller
+  pak files with Oodle, with faster extraction in those tests. Compression itself took longer. Writers should
+  use V11/Oodle. Stored entries remain valid.
 
-**Cost.** A creator needs a tool to make the pak (UnrealPak, repak, or a mod manager that does it). Changing one
-file of a mod means rebuilding its pak.
+**Cost.** A creator needs a pak tool with Oodle support to compress the assets. A manager that unpacks mods
+needs Oodle decoding. Changing one file of a mod means rebuilding its pak. Earlier Format 1 paks using Zlib
+need to be repacked for this revision. Legacy archives without `FormatVersion` remain supported.
 
 **Earlier choice (drafts 1 to 4): loose files only.** It was set aside:
 - "A pak is opaque": not true of an unencrypted pak, whose index lists every file.
@@ -125,9 +130,10 @@ for the mod itself, must be updated before format 1 mods reach them.
 ## 13. Keep format 1 during prototyping
 
 **Choice.** All prototype drafts used `FormatVersion = 1`. Minervha approved the draft 7 convention on
-2026-12-18. Record the repository commit in test results. Older `.mod` files without a format version stay
-readable as legacy. New mods use the convention once their tools support it.
-**Cost.** Early prototype archives may need conversion to the approved layout.
+2026-12-18 and revised its compression rule on 2026-12-19 while retaining `FormatVersion = 1`. Record the
+repository commit in test results. Older `.mod` files without a format version stay readable as legacy.
+New mods use the convention once their tools support it.
+**Cost.** Early prototype archives may need conversion to the approved layout, including the Oodle repack.
 
 ---
 
