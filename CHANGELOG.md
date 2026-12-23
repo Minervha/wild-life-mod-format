@@ -8,6 +8,14 @@ Incompatible changes require a new format version.
 
 ## Format 1
 
+### Sandbox props revision — 2026-12-23
+
+- `DT_SandboxProps` joins the [merged row tables](spec/wild-life-mod-format-1.md#31-merged-row-tables) a mod must not ship. A format 1
+  mod that contains it was valid and is now refused with `ships_row_datatable`: describe its props in a rule file.
+- New [category](docs/guides/mod-dat.md#categories) `Prop`. Readers that do not know it treat it as `Other`.
+- The [`Props` variant](docs/guides/rule-files.md#props) of WLMM rule files is documented. The format does not define the content of rule files.
+- Two sample files: `valid-props.mod` and `invalid-props-datatable.mod`.
+
 ### Documentation clarification — 2026-12-19
 
 - Clarified that the approved Oodle revision is Format 1 and future incompatible changes require a new format version. Package rules and validator behaviour are unchanged.

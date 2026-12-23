@@ -50,7 +50,7 @@ Your name and the mod's name go in [`ModAuthor`](../guides/mod-dat.md#modauthor)
 Not necessarily. The warning means "not tested on this build". Test it, add the [build name](../guides/game-builds.md), publish.
 
 **My mod installs but nothing shows up in game.**
-Most often an outfit, hair or character without its rule file. See [Rule files](../guides/rule-files.md).
+Most often an outfit, hair, character or prop without its rule file. See [Rule files](../guides/rule-files.md).
 
 ## For app developers
 

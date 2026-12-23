@@ -107,7 +107,8 @@ A player on another known build gets a warning. Use `All` on its own for a mod t
 | `Skin` | `Pubic Hair` | `Eyes` |
 | `Eyeliner` | `Eyeshadow` | `Lipstick` |
 | `Tanlines` | `Tattoo` | `Fur` |
-| `Audio` | `Character` | `Other` |
+| `Audio` | `Character` | `Prop` |
+| `Other` | | |
 
 Case does not matter. A value that is not in the list is read as `Other`.
 

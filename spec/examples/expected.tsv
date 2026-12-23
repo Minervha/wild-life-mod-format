@@ -56,3 +56,5 @@ legacy-format-version-note.mod	legacy
 invalid-zip-compression.mod	invalid:unsupported_zip_compression
 unsupported-future-format.mod	unsupported-format:newer_format
 warning-tattoo-without-rules.mod	valid-with-warnings:no_rule_file
+valid-props.mod	valid
+invalid-props-datatable.mod	invalid:ships_row_datatable

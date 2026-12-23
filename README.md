@@ -41,7 +41,8 @@ A `.mod` is a plain ZIP archive. You can make one with a pak tool, any ZIP tool 
 
 ## Status
 
-Format 1 was approved by Minervha on 2026-12-18 and revised to use Oodle on 2026-12-19. Archives declare
+Format 1 was approved by Minervha on 2026-12-18 and revised to use Oodle on 2026-12-19
+and to cover Sandbox props on 2026-12-23. Archives declare
 `FormatVersion = 1`. Record the repository commit when testing an implementation. Check the available release
 of your target manager for support of this revision. Earlier Format 1 paks using Zlib need to be repacked.
 See the [changelog](CHANGELOG.md).

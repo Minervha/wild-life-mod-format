@@ -135,6 +135,15 @@ repository commit in test results. Older `.mod` files without a format version s
 New mods use the convention once their tools support it.
 **Cost.** Early prototype archives may need conversion to the approved layout, including the Oodle repack.
 
+## 14. Sandbox props are described like outfits
+
+**Problem.** WLMM and Minervha Studio build the Sandbox props table from [rule files](guides/rule-files.md#props). The
+convention did not know that table: a mod could ship its own copy, erase the props of every other mod and still be valid.
+**Options.** Leave the table out; warn about it; forbid it like the other [shared tables](../spec/wild-life-mod-format-1.md#31-merged-row-tables).
+**Choice.** Forbid it, and add the category `Prop`. `FormatVersion` stays `1`: the layout does not change, and a reader
+that does not know `Prop` treats it as `Other`.
+**Cost.** A format 1 mod that ships `DT_SandboxProps` becomes invalid. Its author must describe the props in a rule file.
+
 ---
 
 **Related:** [Scenarios](scenarios.md) · [Changelog](../CHANGELOG.md)

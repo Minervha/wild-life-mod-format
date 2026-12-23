@@ -78,6 +78,8 @@ Three valid samples are also available as plain folders in [`unpacked/`](unpacke
 | `invalid-zip-compression.mod` | invalid | ZIP entries using Bzip2 |
 | `unsupported-future-format.mod` | unsupported-format | `FormatVersion = 2` with a layout that a format 1 validator cannot check |
 | `warning-tattoo-without-rules.mod` | valid-with-warnings | A tattoo with no rule file |
+| `valid-props.mod` | valid | A [Sandbox prop](../../docs/guides/rule-files.md#props), category `Prop`, no character |
+| `invalid-props-datatable.mod` | invalid | A copy of the props table, inside the pak, next to a rule file |
 
 Each message is explained in [Validator messages](../../docs/reference/validator-codes.md).
 

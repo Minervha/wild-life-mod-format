@@ -21,6 +21,12 @@ PAK = "Paks/Example_P.pak"
 RULE = "AutoMod/Example.txt"
 ROOT_RULE = "Example.txt"  # where mods made before format 1 keep it
 RULE_TEXT = "# placeholder rule file\n"
+PROPS_RULE_TEXT = """ModName: Example
+Author: Example
+Variant: Props
+NameMap: Example_Prop,/Game/Mods/Example/SK_Example,SK_Example
+Prop: Example_Prop | Example Prop | Assorted | None | None | /Game/Mods/Example/SK_Example | None | 0,0,0 | 0,0,0 | True | 0,0,0 | 0,0,0 | 32,32,32 | None | None | True
+"""
 # A 512 × 512 baseline grayscale JPEG. Its 4096 identical blocks each use two zero bits.
 JPEG = bytes.fromhex(
     "ffd8ffe000104a46494600010100000100010000ffdb004300080606070605080707070909080a0c140d0c0b0b"
@@ -296,6 +302,8 @@ EXPECTED = {
     "invalid-zip-compression.mod": "invalid:unsupported_zip_compression",
     "unsupported-future-format.mod": "unsupported-format:newer_format",
     "warning-tattoo-without-rules.mod": "valid-with-warnings:no_rule_file",
+    "valid-props.mod": "valid",
+    "invalid-props-datatable.mod": "invalid:ships_row_datatable",
 }
 
 write("valid-minimal.mod", MINIMAL)
@@ -372,6 +380,10 @@ for name, declaration in {
 write("invalid-zip-compression.mod", FULL, compression=zipfile.ZIP_BZIP2)
 write("unsupported-future-format.mod", but(FULL, FormatVersion="2"), drop=(RULE, PAK))
 write("warning-tattoo-without-rules.mod", but(FULL, Categories="Tattoo", Characters=""), drop=(RULE,))
+write("valid-props.mod", but(FULL, Categories="Prop", Characters=""), extra={RULE: PROPS_RULE_TEXT})
+write("invalid-props-datatable.mod", but(FULL, Categories="Prop", Characters=""), extra={
+    RULE: PROPS_RULE_TEXT, PAK: make_pak({
+        ASSET: b"placeholder", "WildLifeC/Content/DataTables/Sandbox/DT_SandboxProps.uasset": b"table"})})
 
 (HERE / "expected.tsv").write_bytes("".join(f"{n}\t{v}\n" for n, v in EXPECTED.items()).encode("utf-8"))
 print(f"{len(EXPECTED)} examples written to {HERE}")

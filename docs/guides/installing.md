@@ -43,7 +43,7 @@ Zlib. Its old paks may need conversion before mounting in the game.
 
 ## Rule files and shared tables
 
-Some game tables are shared by all mods: the lists of outfits, customisation options, tattoos and characters. No
+Some game tables are shared by all mods: the lists of outfits, customisation options, tattoos, characters and Sandbox props. No
 mod may ship its own copy of them. Instead:
 
 1. Take the tables of the installed build (see [Game builds](game-builds.md)).

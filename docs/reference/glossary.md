@@ -17,7 +17,7 @@ The words used in these pages.
 | **`.pak`** | The archive format of Unreal Engine, the one the game loads. A format 1 mod carries one or more paks in `Paks/` |
 | **Reader / writer** | A program that reads `.mod` files / a program that produces them |
 | **Rule file** | A `.txt` in the `AutoMod/` folder of a mod that describes entries to add to the game's shared tables |
-| **Shared tables** | The game tables every mod contributes to: outfits, customisation options, tattoos, characters |
+| **Shared tables** | The game tables every mod contributes to: outfits, customisation options, tattoos, characters, Sandbox props |
 | **[Specification](../../spec/wild-life-mod-format-1.md)** | The normative text of the format. Guides explain it; it wins in case of disagreement |
 | **UUID** | A universally unique identifier. Version 4 means "random" |
 | **[Verdict](validator-codes.md)** | The outcome of validation: valid, valid with warnings, legacy, invalid or unsupported format |

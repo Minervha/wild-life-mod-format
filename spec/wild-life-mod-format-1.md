@@ -1,6 +1,6 @@
 # Wild Life Mod Format 1
 
-**Status:** Format 1, approved by Minervha on 2026-12-18, Oodle revision on 2026-12-19. Archives use `FormatVersion = 1`.
+**Status:** Format 1, approved by Minervha on 2026-12-18, Oodle revision on 2026-12-19, Sandbox props revision on 2026-12-23. Archives use `FormatVersion = 1`.
 **Scope:** how a Wild Life mod is packaged and described, so that any mod manager can read the same file.
 
 The key words MUST, MUST NOT, SHOULD and MAY are used as in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119).
@@ -74,21 +74,22 @@ WildLifeC/Content/DataTables/NPC/DT_GameCharacterOutfits
 WildLifeC/Content/DataTables/NPC/DT_GameCharacterCustomization
 WildLifeC/Content/DataTables/NPC/DT_NPCStaticData
 WildLifeC/Content/DataTables/NPC/DT_NPCData_Sandbox
+WildLifeC/Content/DataTables/Sandbox/DT_SandboxProps
 ```
 
 A mod describes its entries in its `.txt` rules instead.
 
 ### 3.2 Mods without rule files
 
-Rule files tell a manager which entries to add to the game's tables: a new outfit, a hairstyle, a character.
+Rule files tell a manager which entries to add to the game's tables: a new outfit, a hairstyle, a character, a Sandbox prop.
 Some mods add nothing to those tables: an in-game interface, replaced textures or sounds, an old mod that only
 exists as a pak. Such a mod has **no rule files** and is called *assets-only*.
 
 - A manager installs the paks of an assets-only mod as they are and changes no table for it.
 - There is no "ignore me" rule file. The absence of rule files is the signal.
 - A mod without rule files whose `Categories` normally need rules (`Outfit`, `Hair`, `Beard`, `Skin`,
-  `Pubic Hair`, `Eyes`, `Eyeliner`, `Eyeshadow`, `Lipstick`, `Tanlines`, `Tattoo`, `Fur`, `Character`) is *valid with
-  warnings*: the author most likely forgot the file.
+  `Pubic Hair`, `Eyes`, `Eyeliner`, `Eyeshadow`, `Lipstick`, `Tanlines`, `Tattoo`, `Fur`, `Character`, `Prop`) is
+  *valid with warnings*: the author most likely forgot the file.
 - An assets-only mod usually replaces files of the game. When two enabled mods provide the same path under
   `WildLifeC/`, only one can win: a manager SHOULD tell the player.
 
@@ -211,7 +212,7 @@ What the mod is. The list MUST contain at least one value after trimming and dro
 are compared case-insensitively:
 
 `Outfit`, `Hair`, `Beard`, `Skin`, `Pubic Hair`, `Eyes`, `Eyeliner`, `Eyeshadow`, `Lipstick`, `Tanlines`, `Tattoo`, `Fur`,
-`Audio`, `Character`, `Other`
+`Audio`, `Character`, `Prop`, `Other`
 
 A reader that meets a value it does not know treats it as `Other`.
 
@@ -302,7 +303,7 @@ are in the [documentation](../docs/index.md).
 ## 8. Evolution
 
 The community can propose changes. All prototype drafts used `FormatVersion = 1`. The approved Format 1
-convention includes the Oodle revision of 2026-12-19. Use the repository commit to identify the revision tested.
+convention includes the Oodle revision of 2026-12-19 and the Sandbox props revision of 2026-12-23. Use the repository commit to identify the revision tested.
 Packages from the earlier Zlib-based draft must be repacked with Oodle,
 preserving their `ModID` and increasing `ModVersion` for a new release. Older `.mod` packages without
 `FormatVersion` remain legacy.

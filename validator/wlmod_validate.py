@@ -30,7 +30,7 @@ FORMAT_VERSION_RE = re.compile(r"[1-9][0-9]*")
 MALFORMED_FORMAT_VERSION_RE = re.compile(
     r"^[ \t]*FormatVersion(?:[ \t]+[^=\n]*|[ \t]*:[^\n]*)?[ \t]*$", re.MULTILINE)
 CATEGORIES = {"outfit", "hair", "beard", "skin", "pubic hair", "eyes", "eyeliner",
-              "eyeshadow", "lipstick", "tanlines", "tattoo", "fur", "audio", "character", "other"}
+              "eyeshadow", "lipstick", "tanlines", "tattoo", "fur", "audio", "character", "prop", "other"}
 NEED_RULES = CATEGORIES - {"audio", "other"}
 
 IOSTORE_EXT = (".utoc", ".ucas")
@@ -45,6 +45,7 @@ ROW_TABLES = {
     "wildlifec/content/datatables/npc/dt_gamecharactercustomization",
     "wildlifec/content/datatables/npc/dt_npcstaticdata",
     "wildlifec/content/datatables/npc/dt_npcdata_sandbox",
+    "wildlifec/content/datatables/sandbox/dt_sandboxprops",
 }
 
 # Limits for untrusted archives.

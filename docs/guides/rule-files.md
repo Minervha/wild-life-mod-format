@@ -48,6 +48,7 @@ Variant: Add
 | `Tattoo` | A tattoo (not tied to a character) | `NameMap`, `[TATTOO_…]` keys |
 | `Character` | A new character | `[CHARACTER_…]` keys |
 | `Outfit Set` | Shares one character's outfits with another | `[OUTFITS_FROM]`, `[OUTFITS_TO]` |
+| `Props` | Props in the Sandbox menu (not tied to a character) | `NameMap`, one `Prop:` line per prop |
 
 `NameMap` is a comma-separated list of the asset names the entry refers to.
 
@@ -88,6 +89,21 @@ and fourth values for `Hair` when supplied.
 
 `[CHARACTER_ID]`, `[CHARACTER_DISPLAY_NAME]`, `[CHARACTER_BASE]`, `[CHARACTER_MESH_PATH]`, `[CHARACTER_MESH_NAME]`,
 and optionally `[CHARACTER_NPC_TEMPLATE]`, `[CHARACTER_PROFILE]`, `[CHARACTER_OUTFITS]`.
+
+### `Props`
+
+One `Prop:` line per prop, as many as needed in one file. This is the syntax WLMM writes.
+
+```
+ModName: Picnic
+Author: Your Name
+Variant: Props
+NameMap: Picnic_Meat,/Game/Mods/Picnic/T_Meat,T_Meat,/Game/Mods/Picnic/SM_Meat,SM_Meat
+Prop: Picnic_Meat | Fried Meat | Food | /Game/Mods/Picnic/T_Meat | /Game/Mods/Picnic/SM_Meat | None | None | 0,0,0 | 0,0,0 | True | 0,0,0 | 0,0,0 | 32,32,32 | None | None | True
+```
+
+A line holds 16 values in this order, separated by vertical bars. Write `None` for an asset the prop does not use. The values
+are explained in [`Prop` values](#prop-values).
 
 ## Field values
 
@@ -186,6 +202,35 @@ A sum of these values:
 - `[CHARACTER_NPC_TEMPLATE]`: optional, the existing sandbox character whose settings are copied. Defaults to the base.
 - `[CHARACTER_PROFILE]`: optional, the name of an appearance profile.
 - `[CHARACTER_OUTFITS]`: optional, the outfit list to use: a character's name or a list name. Empty keeps the base's list.
+
+### `Prop` values
+
+| # | Value | Meaning |
+|---|---|---|
+| 1 | ID | The name of the row. Saved scenes find the prop by it: never change it once published |
+| 2 | Name | The name shown to the player. It cannot contain a vertical bar or a colon |
+| 3 | Category | The kind of prop, one of the game's names below |
+| 4 | Icon | A texture |
+| 5 | Mesh | A static mesh |
+| 6 | Skeletal mesh | A skeletal mesh |
+| 7 | Actor | An actor. No prop of the game uses it |
+| 8 | Pivot offset | `x,y,z` |
+| 9 | Placement offset | `x,y,z` |
+| 10 | Placement collision | `True` or `False` |
+| 11 | Collision box offset | `x,y,z` |
+| 12 | Collision box rotation | `pitch,yaw,roll` |
+| 13 | Collision box extents | `x,y,z`. `32,32,32` on most props of the game |
+| 14 | Blueprint | The path of the blueprint that runs the prop |
+| 15 | Blueprint class | Its name followed by `_C` |
+| 16 | Distance field lighting | `True` or `False` |
+
+- **Paths** are package paths, such as `/Game/Mods/Picnic/SM_Meat`. The asset has the name of the last part.
+- **Numbers** use a decimal point: `0.5`, never `0,5`. The comma separates the three values.
+- **Categories:** `Rocks`, `Decorations`, `Flora`, `Furniture`, `Food`, `Assorted`, `Effects`, `Lights`,
+  `Architecture`, `Prototype`, `Weapons`, `Automation`, `UI`.
+- **Put the name of the mod in the ID** (`Picnic_Meat`). An ID that already exists in the game replaces that prop.
+- **Observed:** a prop appears with or without a blueprint. `BP_SandboxProp_XPropBase`, the most common one in the
+  game, only shows a static mesh: a skeletal mesh on it is invisible.
 
 ## Not established yet
 
