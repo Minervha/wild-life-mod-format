@@ -18,7 +18,7 @@ import urllib.request
 import zipfile
 import zlib
 
-BUILDS_URL = "https://minervha.shop/api/datatables/manifest"
+BUILDS_URL = "https://minervha.net/api/datatables/manifest"
 
 REQUIRED = ("FormatVersion", "ModName", "ModVersion",
             "SupportedWLVersions", "Categories", "Characters")

@@ -17,7 +17,7 @@ tell whether a mod survives a game update; the build does.
 ## The public build list
 
 ```
-GET https://minervha.shop/api/datatables/manifest
+GET https://minervha.net/api/datatables/manifest
 ```
 
 ```json
@@ -40,7 +40,7 @@ GET https://minervha.shop/api/datatables/manifest
 ## The tables of a build
 
 ```
-https://minervha.shop/api/datatables/<name>.zip
+https://minervha.net/api/datatables/<name>.zip
 ```
 
 The archive holds the game tables of that build. Check it against the `checksum` of the list. Any application may

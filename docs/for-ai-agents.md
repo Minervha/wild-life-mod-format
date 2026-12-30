@@ -110,7 +110,7 @@ Rules:
   If I already have one, reuse it. Never copy it from another mod.
 - ModVersion: three numbers, for example 1.0.0. Higher than my previous release.
 - SupportedWLVersions: only build names I confirm I tested, copied exactly from
-  https://minervha.shop/api/datatables/manifest . Do not guess. Use "All" only if I say so.
+  https://minervha.net/api/datatables/manifest . Do not guess. Use "All" only if I say so.
 - Categories and Characters: use the values listed in the mod.dat guide. Ask me if unsure.
 - Put rules that add entries to the shared tables directly in AutoMod/. Omit rules for a mod
   that only adds or replaces game files. Ask me before authoring a rule.

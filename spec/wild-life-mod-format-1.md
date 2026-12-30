@@ -258,7 +258,7 @@ These rules are what keeps the format durable.
 The reference list of build names is public:
 
 ```
-GET https://minervha.shop/api/datatables/manifest
+GET https://minervha.net/api/datatables/manifest
 ```
 
 ```json
@@ -266,7 +266,7 @@ GET https://minervha.shop/api/datatables/manifest
                 "checksum": "sha256:…", "created_at": "2026-03-27T12:58:46Z" } ] }
 ```
 
-Each build's game data tables can be downloaded at `https://minervha.shop/api/datatables/<name>.zip` and checked
+Each build's game data tables can be downloaded at `https://minervha.net/api/datatables/<name>.zip` and checked
 against `checksum`. Any application may use them.
 
 A build name starts with the build date, `YYYY.MM.DD`.
@@ -290,7 +290,7 @@ ModName = Black Dress
 ModAuthor = Minervha
 ModVersion = 1.0.0
 SupportedWLVersions = 2026.03.26_Shipping_Full_Build_1
-ModURL = https://minervha.shop
+ModURL = https://minervha.net
 Categories = Outfit
 Characters = Maya,Tanya
 Dependencies =

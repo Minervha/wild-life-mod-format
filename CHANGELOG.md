@@ -8,6 +8,11 @@ Incompatible changes require a new format version.
 
 ## Format 1
 
+### New website address — 2026-12-30
+
+- Minervha moved to `minervha.net`. The build list, the game data tables, the examples and the reference validator use it.
+- Package rules are unchanged. Existing mods stay valid, including those whose `ModURL` points to `minervha.shop`.
+
 ### Sandbox props revision — 2026-12-23
 
 - `DT_SandboxProps` joins the [merged row tables](spec/wild-life-mod-format-1.md#31-merged-row-tables) a mod must not ship. A format 1
